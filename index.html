@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.6";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.6"></script>
-<script src="bikedate-runtime.js?v=3.6"></script>
-<script src="basemap-online.js?v=3.6"></script>
+<script>/*BDV*/(function(){var V="3.7";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.7"></script>
+<script src="bikedate-runtime.js?v=3.7"></script>
+<script src="basemap-online.js?v=3.7"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -147,7 +147,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.6 · solo Drive</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.7 · solo Drive</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -282,6 +282,7 @@ tr.busy td{opacity:.5}
 #mapc{height:min(60vh,420px)}#fitc{height:220px;margin-top:10px}
 #mapc{touch-action:pan-y}.mapw{position:relative}
 .heatc{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;font-size:14px}.heatc label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}.heatc input{width:20px;height:20px;accent-color:#2f6fde}
+.yleg{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut)}.yleg span{display:inline-flex;align-items:center;gap:5px}.yleg i{display:inline-block;width:18px;height:4px;border-radius:2px}
 #heatmsg{flex:1 1 220px}#heatmsg b{display:block}#heatbar{margin-top:6px}#heatbar[hidden]{display:none}
 .mini{display:block;width:100%;height:220px;border:1px solid var(--line);border-radius:10px;margin:8px 0 0;cursor:grab}.mini[hidden],.mini[hidden]+.minz{display:none}
 .minz{display:flex;gap:6px;justify-content:flex-end;margin:6px 0 8px}.minz button{min-height:36px;min-width:40px;padding:0 12px;font-weight:600;font-size:14px}
@@ -327,7 +328,7 @@ tr.busy td{opacity:.5}
 </script>
 
 <div class="coach" id="coach">
- <div class="card"><div class="rhead"><h3>Recorrido</h3><span class="gpxb"><a id="gpxlink" hidden target="_blank" rel="noopener">Exportar GPX</a><button id="gpxbtn" hidden>GPX completo (.zip)</button></span></div><div class="mapw"><canvas id="mapc" role="img" aria-label="Trazado GPS de la salida"></canvas><div class="mapz"><button data-z="in" aria-label="Acercar">+</button><button data-z="out" aria-label="Alejar">−</button><button data-z="fit">Ver todo</button><button data-z="seg" hidden>Ir al segmento</button></div></div><div class="leg" id="mapleg"></div><p class="mut sm mapst" role="status" hidden style="margin:6px 0 0"></p><div class="heatc"><label><input type="checkbox" id="mapon"> Mapa</label><label><input type="checkbox" id="heaton"> Mis caminos frecuentes</label><select id="heatyr" aria-label="Año de los caminos frecuentes" hidden style="min-height:36px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><option value="">Todos los años</option></select><button id="heatbtn">Crear capa</button><div id="heatmsg" class="mut" role="status"><span></span><div class="pbar" id="heatbar" hidden><i></i></div></div></div></div>
+ <div class="card"><div class="rhead"><h3>Recorrido</h3><span class="gpxb"><a id="gpxlink" hidden target="_blank" rel="noopener">Exportar GPX</a><button id="gpxbtn" hidden>GPX completo (.zip)</button></span></div><div class="mapw"><canvas id="mapc" role="img" aria-label="Trazado GPS de la salida"></canvas><div class="mapz"><button data-z="in" aria-label="Acercar">+</button><button data-z="out" aria-label="Alejar">−</button><button data-z="fit">Ver todo</button><button data-z="seg" hidden>Ir al segmento</button></div></div><div class="leg" id="mapleg"></div><p class="mut sm mapst" role="status" hidden style="margin:6px 0 0"></p><div class="heatc"><label><input type="checkbox" id="mapon"> Mapa</label><label><input type="checkbox" id="heaton"> Mis caminos frecuentes</label><select id="heatyr" aria-label="Año de los caminos frecuentes" hidden style="min-height:36px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><option value="">Todos los años</option></select><label><input type="checkbox" id="heatcol"> Colores por año</label><button id="heatbtn">Crear capa</button><div id="heatleg" class="yleg" hidden></div><div id="heatmsg" class="mut" role="status"><span></span><div class="pbar" id="heatbar" hidden><i></i></div></div></div></div>
 <style>
 #segprog{margin:4px 0 10px}#segprog[hidden]{display:none}#segprog b{display:block;font-size:15px;margin-bottom:6px}
 #segform{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#segform[hidden]{display:none}
@@ -547,17 +548,23 @@ function hadd(id,poly,y){if(HIDS.has(id))return false;const f=hdec(poly);if(f.le
  if(!(a1-a0<5&&b1-b0<5))return false;HIDS.add(id);HEAT.push({b:[a0,a1,b0,b1],p:new Float32Array(f),y:+y||0});return true}
 let HY=0,HFC=null;try{HY=+localStorage.getItem('entrenos-heaty')||0}catch(e){}
 function heatList(){if(!HY)return HEAT;if(!HFC||HFC.y!==HY||HFC.n!==HEAT.length)HFC={y:HY,n:HEAT.length,l:HEAT.filter(t=>t.y===HY)};return HFC.l}
-function heatDraw(x,X,Y,W,H,lw){if(!HON||!HEAT.length)return;const HL=heatList();x.save();x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.strokeStyle=HCOL;x.globalAlpha=HL.length>400?.1:.16;const q=[0,0];
- for(const t of HL){const b=t.b;q[0]=b[1];q[1]=b[2];const xa=X(q),ya=Y(q);q[0]=b[0];q[1]=b[3];const xb=X(q),yb=Y(q);if(xb<-5||xa>W+5||yb<-5||ya>H+5)continue;
+let HCM=false;try{HCM=localStorage.getItem('entrenos-heatcol')==='1'}catch(e){}
+let HYR=null;const heatYears=()=>{if(!HYR||HYR.n!==HEAT.length){const ys=[...new Set(HEAT.map(t=>t.y).filter(Boolean))].sort((a,b)=>a-b);HYR={n:HEAT.length,ys}}return HYR.ys};
+function yColor(y){const ys=heatYears();if(!ys.length)return HCOL;const a=ys[0],b=ys[ys.length-1],f=b>a?(y-a)/(b-a):1;return 'hsl('+Math.round(255-f*245)+',78%,48%)'}
+function heatLeg(){const ys=heatYears().filter(y=>!HY||y===HY).reverse();const h=HCM&&ys.length?ys.map(y=>'<span><i style="background:'+yColor(y)+'"></i>'+y+'</span>').join(''):'';
+ for(const id of ['heatleg','rtheatleg']){const e=document.getElementById(id);if(e){e.innerHTML=h;e.hidden=!h}}
+ for(const id of ['heatcol','rtheatcol']){const c=document.getElementById(id);if(c)c.checked=HCM}}
+function heatDraw(x,X,Y,W,H,lw){if(!HON||!HEAT.length)return;const HL=heatList();x.save();x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.strokeStyle=HCOL;x.globalAlpha=HCM?(HL.length>400?.22:.35):(HL.length>400?.1:.16);const q=[0,0];
+ for(const t of HL){if(HCM)x.strokeStyle=yColor(t.y);const b=t.b;q[0]=b[1];q[1]=b[2];const xa=X(q),ya=Y(q);q[0]=b[0];q[1]=b[3];const xb=X(q),yb=Y(q);if(xb<-5||xa>W+5||yb<-5||ya>H+5)continue;
   if(xb-xa<1.5&&yb-ya<1.5)continue;const p=t.p;x.beginPath();q[0]=p[0];q[1]=p[1];x.moveTo(X(q),Y(q));for(let i=2;i<p.length;i+=2){q[0]=p[i];q[1]=p[i+1];x.lineTo(X(q),Y(q))}x.stroke()}
  x.restore()}
 window.BASEMAP&&window.BASEMAP.listen(()=>{try{CUR&&drawMap(CUR.a)}catch(e){}for(const [c,v] of MINI)if(!c.hidden)drawMini(c,v[0],v[1],v[2])});
-window.HEATAPI={tracks:()=>heatList(),year:()=>HY,setYear:y=>{HY=+y||0;try{localStorage.setItem('entrenos-heaty',String(HY))}catch(x){}heatYui();heatRedraw()},build:()=>heatBuild(),on:()=>HON,set:v=>{HON=!!v;try{localStorage.setItem('entrenos-heat',HON?'1':'0')}catch(x){}const c=document.getElementById('heaton');if(c)c.checked=HON;heatRedraw()}};
+window.HEATAPI={tracks:()=>heatList(),colors:()=>HCM,setColors:v=>{HCM=!!v;try{localStorage.setItem('entrenos-heatcol',HCM?'1':'0')}catch(x){}heatLeg();heatRedraw()},year:()=>HY,setYear:y=>{HY=+y||0;try{localStorage.setItem('entrenos-heaty',String(HY))}catch(x){}heatYui();heatRedraw()},build:()=>heatBuild(),on:()=>HON,set:v=>{HON=!!v;try{localStorage.setItem('entrenos-heat',HON?'1':'0')}catch(x){}const c=document.getElementById('heaton');if(c)c.checked=HON;heatRedraw()}};
 function heatRedraw(){try{heatYui()}catch(e){}document.dispatchEvent(new Event('heat-upd'));try{CUR&&drawMap(CUR.a)}catch(e){}for(const [c,v] of MINI)if(!c.hidden)drawMini(c,v[0],v[1],v[2])}
 function hmsg(t,f){const m=document.getElementById('heatmsg'),b=document.getElementById('heatbar');if(!m)return;m.firstElementChild.innerHTML=t||'';b.hidden=f===undefined;if(f!==undefined){b.classList.toggle('ind',f==null);b.firstElementChild.style.width=f==null?'':Math.round(Math.max(.03,Math.min(1,f))*100)+'%'}}
-function heatYui(){const yrs=[...new Set(HEAT.map(t=>t.y).filter(Boolean))].sort((a,b)=>b-a);if(HY&&!yrs.includes(HY)&&HEAT.length&&HMETA.done)HY=0;
+function heatYui(){heatLeg();const yrs=[...new Set(HEAT.map(t=>t.y).filter(Boolean))].sort((a,b)=>b-a);if(HY&&!yrs.includes(HY)&&HEAT.length&&HMETA.done)HY=0;
  for(const id of ['heatyr','rtheatyr']){const sl=document.getElementById(id);if(!sl)continue;const cur=String(HY||'');const h='<option value="">Todos los años</option>'+yrs.map(y=>'<option value="'+y+'">'+y+'</option>').join('');if(sl.dataset.h!==h){sl.innerHTML=h;sl.dataset.h=h}sl.value=cur;sl.hidden=!yrs.length}}
-document.addEventListener('change',e=>{if(e.target.id==='heatyr'||e.target.id==='rtheatyr'){window.HEATAPI.setYear(e.target.value)}});
+document.addEventListener('change',e=>{if(e.target.id==='heatyr'||e.target.id==='rtheatyr'){window.HEATAPI.setYear(e.target.value)}if(e.target.id==='heatcol'||e.target.id==='rtheatcol'){window.HEATAPI.setColors(e.target.checked)}});
 function hui(){heatYui();const b=document.getElementById('heatbtn'),c=document.getElementById('heaton');if(!b)return;c.checked=HON;b.disabled=HBUSY;b.textContent=HEAT.length?'Actualizar':'Crear capa';
  if(!HBUSY)hmsg(HEAT.length?HEAT.length.toLocaleString('es-ES')+' salidas en la capa'+(HMETA.done?'':' · falta leer parte del historial: pulsa Actualizar'):'Pinta de fondo todas tus salidas para ver por dónde pasas más. '+(window.BD_ONLINE?'Lee tus FIT de Drive una vez (tarda un rato) y lo guarda.':'Lee tu historial de Strava una vez y lo guarda.')+'')}
 async function hsave(){if(!HC)return;for(const k of [...HDIRTY]){HDIRTY.delete(k);try{await HC.doc(k).set({m:HD[k]})}catch(e){}}}
@@ -1074,7 +1081,7 @@ body.rtlock{overflow:hidden}
   <p class="mut sm rtintro">Toca el mapa para añadir puntos. «Carreteras» sigue las carreteras del mapa (marca «Pistas y senderos» para gravel o MTB); «Mis caminos» va solo por donde ya has rodado; «Línea recta» une los puntos directamente. Arrastra un punto para moverlo o tócalo para seleccionarlo.</p>
   <div class="rtbar">
    <div class="seg" role="group" aria-label="Cómo unir los puntos"><button data-m="osm" aria-pressed="true">Carreteras</button><button data-m="snap" aria-pressed="false">Mis caminos</button><button data-m="line" aria-pressed="false">Línea recta</button></div><label class="rtck"><input type="checkbox" id="rtpis"> Pistas y senderos</label>
-   <label class="rtck"><input type="checkbox" id="rtmapon" checked> Mapa</label><label class="rtck"><input type="checkbox" id="rthon" checked> Ver mis caminos</label><select id="rtheatyr" aria-label="Año de mis caminos" hidden style="min-height:36px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><option value="">Todos los años</option></select><button data-a="del" disabled>Quitar punto</button><button data-a="loop">Cerrar bucle</button><button data-a="rev">Invertir</button><button data-a="load" class="rti" aria-expanded="false" aria-controls="rtload"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Cargar track</button><form class="rtgo2" id="rtgo"><input id="rtq" type="search" placeholder="Ir a una población…" aria-label="Ir a una población" autocomplete="off"><button>Ir</button></form>
+   <label class="rtck"><input type="checkbox" id="rtmapon" checked> Mapa</label><label class="rtck"><input type="checkbox" id="rthon" checked> Ver mis caminos</label><select id="rtheatyr" aria-label="Año de mis caminos" hidden style="min-height:36px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><option value="">Todos los años</option></select><label class="rtck"><input type="checkbox" id="rtheatcol"> Colores por año</label><span id="rtheatleg" class="yleg" hidden style="flex:1 1 100%"></span><button data-a="del" disabled>Quitar punto</button><button data-a="loop">Cerrar bucle</button><button data-a="rev">Invertir</button><button data-a="load" class="rti" aria-expanded="false" aria-controls="rtload"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Cargar track</button><form class="rtgo2" id="rtgo"><input id="rtq" type="search" placeholder="Ir a una población…" aria-label="Ir a una población" autocomplete="off"><button>Ir</button></form>
   </div>
   <div class="rtload" id="rtload" hidden><span class="mut sm">Cargar un track para editarlo:</span><button data-a="ldact" id="rtldact">Salida abierta</button><label class="rtfile"><input type="file" id="rtfile" accept=".gpx,.fit,.gz,application/gpx+xml">Archivo GPX o FIT</label><button data-a="ldx" aria-label="Cerrar">✕</button></div>
   <div class="rtmw"><canvas id="rtmap" role="img" aria-label="Mapa para trazar la ruta"></canvas>
@@ -1110,9 +1117,9 @@ let HC=null,HV=null,HT=0;
 function heatLayer(){if(!W)return;HC=HC||document.createElement('canvas');HC.width=cv.width;HC.height=cv.height;const x=HC.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,W,H);HV={lat:V.lat,lng:V.lng,s:V.s};
  const kx=KX()*V.s,ky=KY*V.s,cx=W/2,cy=H/2,lo0=V.lng,la0=V.lat;if(window.BASEMAP)window.BASEMAP.draw(x,p=>cx+(p[1]-lo0)*kx,p=>cy-(p[0]-la0)*ky,W,H,{trails:PIS&&MODE==='osm'});
  const T=tracks();if(!T.length||(window.HEATAPI&&window.HEATAPI.on&&!window.HEATAPI.on()))return;
- x.strokeStyle='#2f6fde';x.globalAlpha=T.length>400?.13:.2;x.lineWidth=V.s>.15?3:2;x.lineCap='round';x.lineJoin='round';
+ x.strokeStyle='#2f6fde';x.globalAlpha=HCM?(T.length>400?.26:.4):(T.length>400?.13:.2);x.lineWidth=V.s>.15?3:2;x.lineCap='round';x.lineJoin='round';
  for(const t of T){const b=t.b,xa=cx+(b[2]-lo0)*kx,xb=cx+(b[3]-lo0)*kx,ya=cy-(b[1]-la0)*ky,yb=cy-(b[0]-la0)*ky;if(xb<-4||xa>W+4||yb<-4||ya>H+4)continue;if(xb-xa<1&&yb-ya<1)continue;
-  const p=t.p;x.beginPath();x.moveTo(cx+(p[1]-lo0)*kx,cy-(p[0]-la0)*ky);for(let i=2;i<p.length;i+=2)x.lineTo(cx+(p[i+1]-lo0)*kx,cy-(p[i]-la0)*ky);x.stroke()}}
+  if(HCM)x.strokeStyle=yColor(t.y);const p=t.p;x.beginPath();x.moveTo(cx+(p[1]-lo0)*kx,cy-(p[0]-la0)*ky);for(let i=2;i<p.length;i+=2)x.lineTo(cx+(p[i+1]-lo0)*kx,cy-(p[i]-la0)*ky);x.stroke()}}
 function view(){draw();clearTimeout(HT);HT=setTimeout(()=>{heatLayer();draw()},160)}
 /* ---------- dibujo ---------- */
 let PREV=null;
