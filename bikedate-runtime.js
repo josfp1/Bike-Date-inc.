@@ -1,3 +1,4 @@
+/* © 2026 José Fuentes Puig. Todos los derechos reservados. Prohibida su copia, modificación o redistribución sin permiso escrito. Ver LICENSE. */
 /* Bike Date inc. · versión online (solo Google Drive).
    Sustituye el entorno de Claude (window.claude) por:
    - almacenamiento local del navegador (IndexedDB) en lugar de la base de datos del artefacto,

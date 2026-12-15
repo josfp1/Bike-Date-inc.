@@ -1,0 +1,33 @@
+Copyright (c) 2026 José Fuentes Puig. Todos los derechos reservados.
+Copyright (c) 2026 José Fuentes Puig. All rights reserved.
+
+ES
+Este software ("Bike Date inc.") y su código fuente son propiedad exclusiva de
+José Fuentes Puig. Aunque el código sea visible públicamente en este repositorio
+o en la web publicada, NO se concede ninguna licencia de uso, copia, modificación,
+distribución, publicación, alojamiento propio ni creación de obras derivadas, ni
+total ni parcialmente, sin permiso previo y por escrito del titular.
+
+Se permite únicamente ver el código en el navegador o en GitHub, y usar la
+aplicación publicada con fines personales y no comerciales.
+
+EN
+This software ("Bike Date inc.") and its source code are the exclusive property of
+José Fuentes Puig. Although the code is publicly viewable in this repository or on
+the published website, NO license is granted to use, copy, modify, distribute,
+publish, self-host or create derivative works from it, in whole or in part,
+without the prior written permission of the copyright holder.
+
+Viewing the code in a browser or on GitHub, and using the published application
+for personal, non-commercial purposes, is permitted.
+
+Componentes de terceros / Third-party components
+Esta aplicación incluye o utiliza componentes de terceros que conservan sus propias
+licencias y condiciones: el SDK FIT de Garmin (lectura de archivos .fit), los datos
+de mapa de OpenStreetMap (© OpenStreetMap contributors, ODbL), las teselas de
+elevación Terrarium (AWS Open Data / Mapzen) y la API de Google Drive / Google
+Identity Services. Nada en este aviso modifica esas licencias.
+This application includes or uses third-party components that keep their own
+licenses and terms: the Garmin FIT SDK, OpenStreetMap data (© OpenStreetMap
+contributors, ODbL), Terrarium elevation tiles (AWS Open Data / Mapzen) and the
+Google Drive API / Google Identity Services. Nothing here changes those licenses.

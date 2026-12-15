@@ -1,3 +1,4 @@
+/* © 2026 José Fuentes Puig. Todos los derechos reservados. Prohibida su copia, modificación o redistribución sin permiso escrito. Ver LICENSE. */
 /* Mapa base en línea para toda España (y el mundo): sin archivos propios.
    - Fondo: teselas estándar de OpenStreetMap (© OpenStreetMap contributors, sin clave).
    - Altura del terreno: teselas Terrarium (AWS Open Data / Mapzen, basadas en SRTM y otras fuentes).
