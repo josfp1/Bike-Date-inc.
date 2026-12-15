@@ -1,5 +1,5 @@
 /* Mapa base en línea para toda España (y el mundo): sin archivos propios.
-   - Fondo: teselas de CARTO (datos © OpenStreetMap contributors, © CARTO).
+   - Fondo: teselas estándar de OpenStreetMap (© OpenStreetMap contributors, sin clave).
    - Altura del terreno: teselas Terrarium (AWS Open Data / Mapzen, basadas en SRTM y otras fuentes).
    - Carreteras para el creador de rutas: Overpass API (OpenStreetMap). */
 (() => {
@@ -19,8 +19,7 @@
   function tile(z, x, y, dk) {
     const n = 1 << z; x = ((x % n) + n) % n;
     if (y < 0 || y >= n) return null;
-    const r = (window.devicePixelRatio || 1) > 1.5 ? '@2x' : '';
-    const url = 'https://' + 'abcd'[(x + y) & 3] + '.basemaps.cartocdn.com/' + (dk ? 'dark_all' : 'rastertiles/voyager') + '/' + z + '/' + x + '/' + y + r + '.png';
+    const url = 'https://tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png';
     let e = TC.get(url);
     if (!e) {
       e = { ok: false, im: new Image() };
@@ -53,7 +52,7 @@
       x.drawImage(e.im, px, py, qx - px + 0.7, qy - py + 0.7);
     }
     x.font = '10px system-ui, sans-serif'; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
-    const at = '© OpenStreetMap contributors © CARTO';
+    const at = '© OpenStreetMap contributors';
     x.strokeStyle = dk ? 'rgba(20,22,25,.9)' : 'rgba(255,255,255,.9)'; x.lineWidth = 3; x.strokeText(at, W - 6, H - 5);
     x.fillStyle = dk ? '#d7d3cb' : '#33302b'; x.fillText(at, W - 6, H - 5); x.textAlign = 'left';
     x.restore();

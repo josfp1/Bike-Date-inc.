@@ -215,9 +215,12 @@
   const DRIVE = {
     async search_files(inp) {
       const { q, anc } = toQ(inp.query || '');
-      const u = API + '?q=' + encodeURIComponent(q) + '&fields=' + encodeURIComponent('files(id,name,size,mimeType,parents)') +
-        '&pageSize=' + Math.min(+inp.pageSize || 10, 100) + '&supportsAllDrives=true&includeItemsFromAllDrives=true';
-      let files = ((await (await gfetch(u)).json()).files) || [];
+      const want = +inp.pageSize || 10; let files = [], tok = '', n = 0;
+      do {
+        const u = API + '?q=' + encodeURIComponent(q) + '&fields=' + encodeURIComponent('nextPageToken,files(id,name,size,mimeType,parents)') +
+          '&pageSize=' + Math.min(want, 100) + '&supportsAllDrives=true&includeItemsFromAllDrives=true' + (tok ? '&pageToken=' + encodeURIComponent(tok) : '');
+        const j = await (await gfetch(u)).json(); files = files.concat(j.files || []); tok = j.nextPageToken || ''; n++;
+      } while (tok && files.length < want && n < 30);
       if (anc) { const keep = []; for (const f of files) if (await under(f.parents, anc)) keep.push(f); files = keep; }
       return { files: files.map(f => ({ id: f.id, title: f.name, fileSize: f.size ? +f.size : undefined, mimeType: f.mimeType })) };
     },

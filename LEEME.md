@@ -5,7 +5,7 @@ Misma app, pero **sin Strava**: lee tu historial desde la carpeta **Bike Date FI
 No contiene ningún dato tuyo: tu historial se queda en tu Drive y en la memoria de tu navegador.
 
 **Mapa de toda España (y el mundo) en línea**: no hay que subir archivos de OpenStreetMap. La app descarga las teselas del mapa
-(OpenStreetMap vía CARTO), las carreteras para el creador de rutas (Overpass) y la altitud (Terrarium) cuando hacen falta. Necesita internet.
+(OpenStreetMap, sin clave), las carreteras para el creador de rutas (Overpass) y la altitud (Terrarium) cuando hacen falta. Necesita internet.
 
 ## 1. Crear el acceso a Google Drive (una sola vez, ~10 min)
 
@@ -68,5 +68,7 @@ Hace falta para que *tu* página pueda leer *tu* Drive. Es gratis y no necesita 
 
 ## Mapa en línea: límites
 
-- Fuentes: © OpenStreetMap contributors © CARTO · Overpass API (carreteras) · Terrarium/AWS (altitud). Son servicios gratuitos de terceros; si uno falla o va lento,
+- Fuentes: © OpenStreetMap contributors · Overpass API (carreteras) · Terrarium/AWS (altitud). Son servicios gratuitos de terceros; si uno falla o va lento,
   el mapa o el ajuste a carreteras puede tardar o no aparecer (el creador de rutas puede usar línea recta). En áreas muy grandes Overpass puede rechazar la consulta: acerca el zoom.
+- Las teselas son las públicas de OpenStreetMap (uso personal y ligero, según su política). Si algún día quisieras uso intensivo, habría que cambiar a un proveedor con clave propia.
+- **Salidas nuevas:** el botón «Buscar FIT nuevos en Drive» lee la carpeta `nuevas` (por ejemplo la que rellena FitnessSyncer), ignora las ya conocidas o duplicadas y añade el resto.
