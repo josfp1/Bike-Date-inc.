@@ -166,7 +166,7 @@
       const tc = google.accounts.oauth2.initTokenClient({
         client_id: cid, scope: CFG.scope,
         callback: r => {
-          if (r && r.access_token) { token = r.access_token; exp = Date.now() + (+r.expires_in || 3600) * 1000; LS.set('bd-signed', '1'); bar(); res(token); }
+          if (r && r.access_token) { token = r.access_token; exp = Date.now() + (+r.expires_in || 3600) * 1000; LS.set('bd-signed', '1'); bar(); res(token); try { document.dispatchEvent(new Event('bd-connected')); } catch (e) {} }
           else rej({ code: 'consent_required', message: 'Google no ha dado acceso (' + ((r && r.error) || 'sin respuesta') + ').' });
         },
         error_callback: e => rej({ code: 'consent_required', message: 'No se completó el inicio de sesión de Google (' + ((e && e.type) || 'cancelado') + ').' })
@@ -261,7 +261,7 @@
       }
     }
   };
-  window.BIKEDATE_ONLINE = { getToken, clientId, kvScan, kvGet, kvSet, DB, DRIVE, toQ };
+  window.BIKEDATE_ONLINE = { isConnected: () => !!(token && Date.now() < exp - 60000), getToken, clientId, kvScan, kvGet, kvSet, DB, DRIVE, toQ };
 
   /* ---------- barra de conexión con Google ---------- */
   function bar() {
