@@ -8,10 +8,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.2";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.2"></script>
-<script src="bikedate-runtime.js?v=3.2"></script>
-<script src="basemap-online.js?v=3.2"></script>
+<script>/*BDV*/(function(){var V="3.3";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.3"></script>
+<script src="bikedate-runtime.js?v=3.3"></script>
+<script src="basemap-online.js?v=3.3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -143,7 +143,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.2 · solo Drive</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.3 · solo Drive</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -322,7 +322,7 @@ tr.busy td{opacity:.5}
 </script>
 
 <div class="coach" id="coach">
- <div class="card"><div class="rhead"><h3>Recorrido</h3><span class="gpxb"><a id="gpxlink" hidden target="_blank" rel="noopener">Exportar GPX</a><button id="gpxbtn" hidden>GPX completo (.zip)</button></span></div><div class="mapw"><canvas id="mapc" role="img" aria-label="Trazado GPS de la salida"></canvas><div class="mapz"><button data-z="in" aria-label="Acercar">+</button><button data-z="out" aria-label="Alejar">−</button><button data-z="fit">Ver todo</button><button data-z="seg" hidden>Ir al segmento</button></div></div><div class="leg" id="mapleg"></div><p class="mut sm mapst" role="status" hidden style="margin:6px 0 0"></p><div class="heatc"><label><input type="checkbox" id="mapon"> Mapa</label><label><input type="checkbox" id="heaton"> Mis caminos frecuentes</label><button id="heatbtn">Crear capa</button><div id="heatmsg" class="mut" role="status"><span></span><div class="pbar" id="heatbar" hidden><i></i></div></div></div></div>
+ <div class="card"><div class="rhead"><h3>Recorrido</h3><span class="gpxb"><a id="gpxlink" hidden target="_blank" rel="noopener">Exportar GPX</a><button id="gpxbtn" hidden>GPX completo (.zip)</button></span></div><div class="mapw"><canvas id="mapc" role="img" aria-label="Trazado GPS de la salida"></canvas><div class="mapz"><button data-z="in" aria-label="Acercar">+</button><button data-z="out" aria-label="Alejar">−</button><button data-z="fit">Ver todo</button><button data-z="seg" hidden>Ir al segmento</button></div></div><div class="leg" id="mapleg"></div><p class="mut sm mapst" role="status" hidden style="margin:6px 0 0"></p><div class="heatc"><label><input type="checkbox" id="mapon"> Mapa</label><label><input type="checkbox" id="heaton"> Mis caminos frecuentes</label><select id="heatyr" aria-label="Año de los caminos frecuentes" hidden style="min-height:36px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><option value="">Todos los años</option></select><button id="heatbtn">Crear capa</button><div id="heatmsg" class="mut" role="status"><span></span><div class="pbar" id="heatbar" hidden><i></i></div></div></div></div>
 <style>
 #segprog{margin:4px 0 10px}#segprog[hidden]{display:none}#segprog b{display:block;font-size:15px;margin-bottom:6px}
 #segform{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#segform[hidden]{display:none}
@@ -538,17 +538,22 @@ function msg(x,W,H,t){x.clearRect(0,0,W,H);x.fillStyle=col('--mut');x.font='14px
 const HCOL='#2f6fde';let HEAT=[],HIDS=new Set(),HD={},HDIRTY=new Set(),HMETA={},HC=null,HBUSY=false,HON=true;
 try{HON=localStorage.getItem('entrenos-heat')!=='0'}catch(e){}
 function hdec(s){const o=[];let i=0,la=0,lo=0;s=String(s||'');while(i<s.length){let b,sh=0,r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32&&i<=s.length);la+=r&1?~(r>>1):r>>1;sh=0;r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32&&i<=s.length);lo+=r&1?~(r>>1):r>>1;o.push(la/1e5,lo/1e5)}return o}
-function hadd(id,poly){if(HIDS.has(id))return false;const f=hdec(poly);if(f.length<4)return false;let a0=90,a1=-90,b0=180,b1=-180;for(let i=0;i<f.length;i+=2){a0=Math.min(a0,f[i]);a1=Math.max(a1,f[i]);b0=Math.min(b0,f[i+1]);b1=Math.max(b1,f[i+1])}
- if(!(a1-a0<5&&b1-b0<5))return false;HIDS.add(id);HEAT.push({b:[a0,a1,b0,b1],p:new Float32Array(f)});return true}
-function heatDraw(x,X,Y,W,H,lw){if(!HON||!HEAT.length)return;x.save();x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.strokeStyle=HCOL;x.globalAlpha=HEAT.length>400?.1:.16;const q=[0,0];
- for(const t of HEAT){const b=t.b;q[0]=b[1];q[1]=b[2];const xa=X(q),ya=Y(q);q[0]=b[0];q[1]=b[3];const xb=X(q),yb=Y(q);if(xb<-5||xa>W+5||yb<-5||ya>H+5)continue;
+function hadd(id,poly,y){if(HIDS.has(id))return false;const f=hdec(poly);if(f.length<4)return false;let a0=90,a1=-90,b0=180,b1=-180;for(let i=0;i<f.length;i+=2){a0=Math.min(a0,f[i]);a1=Math.max(a1,f[i]);b0=Math.min(b0,f[i+1]);b1=Math.max(b1,f[i+1])}
+ if(!(a1-a0<5&&b1-b0<5))return false;HIDS.add(id);HEAT.push({b:[a0,a1,b0,b1],p:new Float32Array(f),y:+y||0});return true}
+let HY=0,HFC=null;try{HY=+localStorage.getItem('entrenos-heaty')||0}catch(e){}
+function heatList(){if(!HY)return HEAT;if(!HFC||HFC.y!==HY||HFC.n!==HEAT.length)HFC={y:HY,n:HEAT.length,l:HEAT.filter(t=>t.y===HY)};return HFC.l}
+function heatDraw(x,X,Y,W,H,lw){if(!HON||!HEAT.length)return;const HL=heatList();x.save();x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.strokeStyle=HCOL;x.globalAlpha=HL.length>400?.1:.16;const q=[0,0];
+ for(const t of HL){const b=t.b;q[0]=b[1];q[1]=b[2];const xa=X(q),ya=Y(q);q[0]=b[0];q[1]=b[3];const xb=X(q),yb=Y(q);if(xb<-5||xa>W+5||yb<-5||ya>H+5)continue;
   if(xb-xa<1.5&&yb-ya<1.5)continue;const p=t.p;x.beginPath();q[0]=p[0];q[1]=p[1];x.moveTo(X(q),Y(q));for(let i=2;i<p.length;i+=2){q[0]=p[i];q[1]=p[i+1];x.lineTo(X(q),Y(q))}x.stroke()}
  x.restore()}
 window.BASEMAP&&window.BASEMAP.listen(()=>{try{CUR&&drawMap(CUR.a)}catch(e){}for(const [c,v] of MINI)if(!c.hidden)drawMini(c,v[0],v[1],v[2])});
-window.HEATAPI={tracks:()=>HEAT,build:()=>heatBuild(),on:()=>HON,set:v=>{HON=!!v;try{localStorage.setItem('entrenos-heat',HON?'1':'0')}catch(x){}const c=document.getElementById('heaton');if(c)c.checked=HON;heatRedraw()}};
-function heatRedraw(){document.dispatchEvent(new Event('heat-upd'));try{CUR&&drawMap(CUR.a)}catch(e){}for(const [c,v] of MINI)if(!c.hidden)drawMini(c,v[0],v[1],v[2])}
+window.HEATAPI={tracks:()=>heatList(),year:()=>HY,setYear:y=>{HY=+y||0;try{localStorage.setItem('entrenos-heaty',String(HY))}catch(x){}heatYui();heatRedraw()},build:()=>heatBuild(),on:()=>HON,set:v=>{HON=!!v;try{localStorage.setItem('entrenos-heat',HON?'1':'0')}catch(x){}const c=document.getElementById('heaton');if(c)c.checked=HON;heatRedraw()}};
+function heatRedraw(){try{heatYui()}catch(e){}document.dispatchEvent(new Event('heat-upd'));try{CUR&&drawMap(CUR.a)}catch(e){}for(const [c,v] of MINI)if(!c.hidden)drawMini(c,v[0],v[1],v[2])}
 function hmsg(t,f){const m=document.getElementById('heatmsg'),b=document.getElementById('heatbar');if(!m)return;m.firstElementChild.innerHTML=t||'';b.hidden=f===undefined;if(f!==undefined){b.classList.toggle('ind',f==null);b.firstElementChild.style.width=f==null?'':Math.round(Math.max(.03,Math.min(1,f))*100)+'%'}}
-function hui(){const b=document.getElementById('heatbtn'),c=document.getElementById('heaton');if(!b)return;c.checked=HON;b.disabled=HBUSY;b.textContent=HEAT.length?'Actualizar':'Crear capa';
+function heatYui(){const yrs=[...new Set(HEAT.map(t=>t.y).filter(Boolean))].sort((a,b)=>b-a);if(HY&&!yrs.includes(HY)&&HEAT.length&&HMETA.done)HY=0;
+ for(const id of ['heatyr','rtheatyr']){const sl=document.getElementById(id);if(!sl)continue;const cur=String(HY||'');const h='<option value="">Todos los años</option>'+yrs.map(y=>'<option value="'+y+'">'+y+'</option>').join('');if(sl.dataset.h!==h){sl.innerHTML=h;sl.dataset.h=h}sl.value=cur;sl.hidden=!yrs.length}}
+document.addEventListener('change',e=>{if(e.target.id==='heatyr'||e.target.id==='rtheatyr'){window.HEATAPI.setYear(e.target.value)}});
+function hui(){heatYui();const b=document.getElementById('heatbtn'),c=document.getElementById('heaton');if(!b)return;c.checked=HON;b.disabled=HBUSY;b.textContent=HEAT.length?'Actualizar':'Crear capa';
  if(!HBUSY)hmsg(HEAT.length?HEAT.length.toLocaleString('es-ES')+' salidas en la capa'+(HMETA.done?'':' · falta leer parte del historial: pulsa Actualizar'):'Pinta de fondo todas tus salidas para ver por dónde pasas más. '+(window.BD_ONLINE?'Lee tus FIT de Drive una vez (tarda un rato) y lo guarda.':'Lee tu historial de Strava una vez y lo guarda.')+'')}
 async function hsave(){if(!HC)return;for(const k of [...HDIRTY]){HDIRTY.delete(k);try{await HC.doc(k).set({m:HD[k]})}catch(e){}}}
 const hkey=m=>{const s=String(m.start_local||'');return 'h'+(s.slice(0,4)||'0000')+'q'+(Math.floor(((+s.slice(5,7)||1)-1)/3)+1)};
@@ -565,7 +570,7 @@ async function heatBuildDrive(){const E=G();if(HBUSY||!E||!E.DRV)return;
   let i=0,sv=0,stop=false;const total=L.length;if(!total){HMETA.done=true;if(HC)HC.doc('meta').set({done:true,n:HEAT.length}).catch(()=>{});hmsg('<b>Capa al día.</b> '+HEAT.length.toLocaleString('es-ES')+' salidas en la capa.');return}
   const work=async()=>{while(!stop){const m=L[i++];if(!m)return;const id=String(m.id);
     try{const pts=await E.DRV.route(id);
-     if(pts&&pts.length>3){const red=Z.reduce(pts,400);if(red.length>=4){const poly=Z.penc(red);if(hadd(id,poly)){const k=hkey(m);(HD[k]=HD[k]||{})[id]=poly;HDIRTY.add(k);add++}else HSKIP.add(id)}else{HSKIP.add(id);skip++}}
+     if(pts&&pts.length>3){const red=Z.reduce(pts,400);if(red.length>=4){const poly=Z.penc(red);if(hadd(id,poly,+String(m.start_local||'').slice(0,4))){const k=hkey(m);(HD[k]=HD[k]||{})[id]=poly;HDIRTY.add(k);add++}else HSKIP.add(id)}else{HSKIP.add(id);skip++}}
      else{HSKIP.add(id);skip++}}
     catch(e){err++;if(err>12){stop=true}}
     const dn=Math.min(i,total);if(dn%6===0||dn===total){hmsg('<b>Leyendo FIT de Drive para la capa: '+dn.toLocaleString('es-ES')+' de '+total.toLocaleString('es-ES')+'</b> · puedes seguir usando la app; si la cierras, continúa donde lo dejó.',dn/total)}
@@ -580,7 +585,7 @@ async function heatBuild(){const E=G();if(window.BD_ONLINE)return heatBuildDrive
  try{if(full){try{const t=await E.call('search_activities',{first:1},{staleTime:3600000,gcTime:86400000});np=Math.ceil((+(t&&t.total_count)||0)/100)}catch(e){}}
   do{pg++;hmsg('<b>Leyendo tus salidas para la capa: página '+pg+(np?' de '+np:'')+'</b>',full&&np?(pg-1)/np:null);
    const r=await E.call('list_activities',Object.assign({first:100,include_polyline:true},cur?{after:cur}:{}),{staleTime:full?3600000:300000,gcTime:86400000}),L=(r&&r.activities)||[];
-   let known=false,nw=0;for(const m of L){const id=String(m.id);if(HIDS.has(id)){known=true;continue}if(!E.isRide(m.sport_type)||/Virtual/.test(m.sport_type)||!m.reduced_polyline)continue;if(hadd(id,m.reduced_polyline)){const k=hkey(m);(HD[k]=HD[k]||{})[id]=m.reduced_polyline;HDIRTY.add(k);nw++}}
+   let known=false,nw=0;for(const m of L){const id=String(m.id);if(HIDS.has(id)){known=true;continue}if(!E.isRide(m.sport_type)||/Virtual/.test(m.sport_type)||!m.reduced_polyline)continue;if(hadd(id,m.reduced_polyline,+String(m.start_local||'').slice(0,4))){const k=hkey(m);(HD[k]=HD[k]||{})[id]=m.reduced_polyline;HDIRTY.add(k);nw++}}
    add+=nw;if(nw){heatRedraw();await hsave()}cur=r&&r.has_next_page?r.end_cursor:null;if(!full&&known)break}while(cur&&pg<120);
   if(!cur||!full){HMETA.done=true;if(HC)HC.doc('meta').set({done:true,n:HEAT.length}).catch(()=>{})}
   HBUSY=false;hui();if(add||full)hmsg((add?'<b>'+add.toLocaleString('es-ES')+' salidas añadidas.</b> ':'<b>Capa al día.</b> ')+HEAT.length.toLocaleString('es-ES')+' salidas en la capa.'+(HC?'':' No se ha podido guardar: abre la app desde claude.ai para conservarla.'))}
@@ -592,7 +597,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='heaton')return;HON=e.ta
  for(let i=0;i<100&&!G();i++)await new Promise(r=>setTimeout(r,100));
  if(db&&uid){HC=db.collection('data/users/'+uid+'/cache/heat');hmsg('<b>Cargando tus caminos…</b>',null);
   try{const q=await Promise.race([HC.get(),new Promise(r=>setTimeout(()=>r(null),10000))]),ds=(q&&q.docs)||[];
-   for(const d of ds){const v=typeof d.data==='function'?d.data():d;if(d.id==='meta'){HMETA=v||{};continue}if(d.id==='skip'){HSKIP=new Set(String(v&&v.j||'').split(',').filter(Boolean));continue}if(v&&v.m&&typeof v.m==='object'){HD[d.id]=v.m;for(const id in v.m)hadd(id,v.m[id])}}}catch(e){}}
+   for(const d of ds){const v=typeof d.data==='function'?d.data():d;if(d.id==='meta'){HMETA=v||{};continue}if(d.id==='skip'){HSKIP=new Set(String(v&&v.j||'').split(',').filter(Boolean));continue}if(v&&v.m&&typeof v.m==='object'){HD[d.id]=v.m;for(const id in v.m)hadd(id,v.m[id],+String(d.id).slice(1,5))}}}catch(e){}}
  hui();if(HEAT.length)heatRedraw();if(HEAT.length&&HMETA.done&&!window.BD_ONLINE)heatBuild()})();
 
 function drawMini(c,a,hl,mk){const [x,W,H]=cv(c),R=a&&a.route,v=MZ.get(c)||{k:1,x:0,y:0};x.clearRect(0,0,W,H);if(W<10)return;if(!R||R.length<2){msg(x,W,H,'Esta salida no tiene GPS.');return}
@@ -1064,7 +1069,7 @@ body.rtlock{overflow:hidden}
   <p class="mut sm rtintro">Toca el mapa para añadir puntos. «Carreteras» sigue las carreteras del mapa (marca «Pistas y senderos» para gravel o MTB); «Mis caminos» va solo por donde ya has rodado; «Línea recta» une los puntos directamente. Arrastra un punto para moverlo o tócalo para seleccionarlo.</p>
   <div class="rtbar">
    <div class="seg" role="group" aria-label="Cómo unir los puntos"><button data-m="osm" aria-pressed="true">Carreteras</button><button data-m="snap" aria-pressed="false">Mis caminos</button><button data-m="line" aria-pressed="false">Línea recta</button></div><label class="rtck"><input type="checkbox" id="rtpis"> Pistas y senderos</label>
-   <label class="rtck"><input type="checkbox" id="rtmapon" checked> Mapa</label><label class="rtck"><input type="checkbox" id="rthon" checked> Ver mis caminos</label><button data-a="del" disabled>Quitar punto</button><button data-a="loop">Cerrar bucle</button><button data-a="rev">Invertir</button><button data-a="load" class="rti" aria-expanded="false" aria-controls="rtload"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Cargar track</button><form class="rtgo2" id="rtgo"><input id="rtq" type="search" placeholder="Ir a una población…" aria-label="Ir a una población" autocomplete="off"><button>Ir</button></form>
+   <label class="rtck"><input type="checkbox" id="rtmapon" checked> Mapa</label><label class="rtck"><input type="checkbox" id="rthon" checked> Ver mis caminos</label><select id="rtheatyr" aria-label="Año de mis caminos" hidden style="min-height:36px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><option value="">Todos los años</option></select><button data-a="del" disabled>Quitar punto</button><button data-a="loop">Cerrar bucle</button><button data-a="rev">Invertir</button><button data-a="load" class="rti" aria-expanded="false" aria-controls="rtload"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Cargar track</button><form class="rtgo2" id="rtgo"><input id="rtq" type="search" placeholder="Ir a una población…" aria-label="Ir a una población" autocomplete="off"><button>Ir</button></form>
   </div>
   <div class="rtload" id="rtload" hidden><span class="mut sm">Cargar un track para editarlo:</span><button data-a="ldact" id="rtldact">Salida abierta</button><label class="rtfile"><input type="file" id="rtfile" accept=".gpx,.fit,.gz,application/gpx+xml">Archivo GPX o FIT</label><button data-a="ldx" aria-label="Cerrar">✕</button></div>
   <div class="rtmw"><canvas id="rtmap" role="img" aria-label="Mapa para trazar la ruta"></canvas>
