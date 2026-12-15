@@ -72,3 +72,11 @@ Hace falta para que *tu* página pueda leer *tu* Drive. Es gratis y no necesita 
   el mapa o el ajuste a carreteras puede tardar o no aparecer (el creador de rutas puede usar línea recta). En áreas muy grandes Overpass puede rechazar la consulta: acerca el zoom.
 - Las teselas son las públicas de OpenStreetMap (uso personal y ligero, según su política). Si algún día quisieras uso intensivo, habría que cambiar a un proveedor con clave propia.
 - **Salidas nuevas:** el botón «Buscar FIT nuevos en Drive» lee la carpeta `nuevas` (por ejemplo la que rellena FitnessSyncer), ignora las ya conocidas o duplicadas y añade el resto.
+
+## Otra persona con sus propios entrenos
+
+1. Añade su Gmail en Google Cloud → **Público → Usuarios de prueba**.
+2. Esa persona crea en **su** Google Drive una carpeta llamada exactamente `Bike Date FIT` con una subcarpeta `nuevas`, y deja ahí sus FIT (a mano o con FitnessSyncer).
+3. Abre la misma dirección web, pega el ID de cliente, pulsa **Conectar Google Drive** con su cuenta y luego **Leer historial de Drive** y **Buscar FIT nuevos en Drive**.
+   Sin `activities.csv` el historial empieza vacío y se forma con los FIT de `nuevas`.
+Sus datos (objetivos, bicis, salidas quitadas) quedan en su navegador, separados de los tuyos. No compartáis la carpeta si cada uno quiere sus propios datos.
