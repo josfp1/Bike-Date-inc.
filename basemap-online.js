@@ -1,0 +1,136 @@
+/* Mapa base en línea para toda España (y el mundo): sin archivos propios.
+   - Fondo: teselas de CARTO (datos © OpenStreetMap contributors, © CARTO).
+   - Altura del terreno: teselas Terrarium (AWS Open Data / Mapzen, basadas en SRTM y otras fuentes).
+   - Carreteras para el creador de rutas: Overpass API (OpenStreetMap). */
+(() => {
+  'use strict';
+  const RAD = Math.PI / 180, L = new Set(), TC = new Map();
+  let ON = true, pend = 0;
+  try { ON = localStorage.getItem('entrenos-map') !== '0'; } catch (e) {}
+  const notify = () => { if (pend) return; pend = requestAnimationFrame(() => { pend = 0; for (const f of L) { try { f(); } catch (e) {} } }); };
+  const dark = () => { const t = document.documentElement.getAttribute('data-theme'); return t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); };
+
+  /* ----- geometría de teselas (Mercator) ----- */
+  const tileX = (lng, z) => (lng + 180) / 360 * (1 << z);
+  const tileY = (lat, z) => { const s = Math.sin(Math.max(-85.05, Math.min(85.05, lat)) * RAD); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * (1 << z); };
+  const lngOf = (x, z) => x / (1 << z) * 360 - 180;
+  const latOf = (y, z) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / (1 << z)))) / RAD;
+
+  function tile(z, x, y, dk) {
+    const n = 1 << z; x = ((x % n) + n) % n;
+    if (y < 0 || y >= n) return null;
+    const r = (window.devicePixelRatio || 1) > 1.5 ? '@2x' : '';
+    const url = 'https://' + 'abcd'[(x + y) & 3] + '.basemaps.cartocdn.com/' + (dk ? 'dark_all' : 'rastertiles/voyager') + '/' + z + '/' + x + '/' + y + r + '.png';
+    let e = TC.get(url);
+    if (!e) {
+      e = { ok: false, im: new Image() };
+      e.im.onload = () => { e.ok = true; notify(); };
+      e.im.onerror = () => { e.err = true; };
+      e.im.src = url; TC.set(url, e);
+      if (TC.size > 500) TC.delete(TC.keys().next().value);
+    }
+    return e;
+  }
+
+  function draw(x, X, Y, W, H) {
+    if (!ON) return false;
+    const bx = X([0, 0]), ax = X([0, 1]) - bx, by = Y([0, 0]), ay = Y([1, 0]) - by;
+    if (!(ax > 0) || !(ay < 0)) return false;
+    const lo0 = -bx / ax, lo1 = (W - bx) / ax, la1 = -by / ay, la0 = (H - by) / ay, dk = dark();
+    let z = Math.max(2, Math.min(18, Math.ceil(Math.log2(ax * 360 / 256) - 0.3)));
+    let x0, x1, y0, y1;
+    for (;;) {
+      x0 = Math.floor(tileX(lo0, z)); x1 = Math.floor(tileX(lo1, z)); y0 = Math.floor(tileY(la1, z)); y1 = Math.floor(tileY(la0, z));
+      if ((x1 - x0 + 1) * (y1 - y0 + 1) <= 90 || z <= 2) break;
+      z--;
+    }
+    x.save();
+    x.fillStyle = dk ? '#1c1f23' : '#eae6df'; x.fillRect(0, 0, W, H);
+    for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+      const e = tile(z, tx, ty, dk); if (!e || !e.ok) continue;
+      const nw = [latOf(ty, z), lngOf(tx, z)], se = [latOf(ty + 1, z), lngOf(tx + 1, z)];
+      const px = X(nw), py = Y(nw), qx = X(se), qy = Y(se);
+      x.drawImage(e.im, px, py, qx - px + 0.7, qy - py + 0.7);
+    }
+    x.font = '10px system-ui, sans-serif'; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
+    const at = '© OpenStreetMap contributors © CARTO';
+    x.strokeStyle = dk ? 'rgba(20,22,25,.9)' : 'rgba(255,255,255,.9)'; x.lineWidth = 3; x.strokeText(at, W - 6, H - 5);
+    x.fillStyle = dk ? '#d7d3cb' : '#33302b'; x.fillText(at, W - 6, H - 5); x.textAlign = 'left';
+    x.restore();
+    return true;
+  }
+
+  /* ----- carreteras (Overpass) para el creador de rutas ----- */
+  const HW = { p: ['primary', 'primary_link'], s: ['secondary', 'secondary_link'], t: ['tertiary', 'tertiary_link'], u: ['unclassified', 'road'],
+    r: ['residential', 'living_street', 'service'], c: ['cycleway'], k: ['track'], a: ['path', 'bridleway'] };
+  const OVP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  const LC = new Map();
+  async function lines(box, cls) {
+    const use = cls.filter(c => HW[c]); if (!use.length) return [];
+    const s = box[0], n = box[1], w = box[2], e = box[3];
+    const key = [s, n, w, e].map(v => v.toFixed(3)).join(',') + '|' + use.join('');
+    if (LC.has(key)) return LC.get(key);
+    const rev = {}; for (const c of use) for (const h of HW[c]) rev[h] = c;
+    const q = '[out:json][timeout:60];way["highway"~"^(' + Object.keys(rev).join('|') + ')$"](' + s.toFixed(5) + ',' + w.toFixed(5) + ',' + n.toFixed(5) + ',' + e.toFixed(5) + ');out geom;';
+    let last = null;
+    for (const u of OVP) {
+      try {
+        const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
+        if (!r.ok) { last = 'http ' + r.status; continue; }
+        const j = await r.json(), out = [];
+        for (const wy of j.elements || []) {
+          const g = wy.geometry, c = rev[wy.tags && wy.tags.highway]; if (!g || g.length < 2 || !c) continue;
+          const f = new Float64Array(g.length * 2); for (let i = 0; i < g.length; i++) { f[2 * i] = g[i].lat; f[2 * i + 1] = g[i].lon; }
+          out.push({ f, c });
+        }
+        LC.set(key, out); if (LC.size > 6) LC.delete(LC.keys().next().value);
+        return out;
+      } catch (err) { last = String(err && err.message || err); }
+    }
+    console.warn('Overpass no disponible:', last);
+    return [];
+  }
+
+  /* ----- altura del terreno (Terrarium z12) ----- */
+  window.ELEV = (() => {
+    const Z = 12, T = new Map(), PR = new Map(), terr = (r, g, b) => r * 256 + g + b / 256 - 32768;
+    function load(k) {
+      if (PR.has(k)) return PR.get(k);
+      const [x, y] = k.split('_').map(Number);
+      const p = new Promise(res => {
+        const im = new Image(); im.crossOrigin = 'anonymous';
+        im.onload = () => {
+          try {
+            const c = document.createElement('canvas'); c.width = c.height = 256;
+            const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
+            const d = g.getImageData(0, 0, 256, 256).data, h = new Float32Array(65536);
+            for (let i = 0; i < 65536; i++) h[i] = terr(d[4 * i], d[4 * i + 1], d[4 * i + 2]);
+            T.set(k, h);
+          } catch (e) { T.set(k, null); }
+          res();
+        };
+        im.onerror = () => { T.set(k, null); res(); };
+        im.src = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/' + Z + '/' + x + '/' + y + '.png';
+      });
+      PR.set(k, p); return p;
+    }
+    function at(la, lo) {
+      const fx = tileX(lo, Z), fy = tileY(la, Z), X = Math.floor(fx), Y = Math.floor(fy), h = T.get(X + '_' + Y);
+      if (!h) return NaN;
+      const px = (fx - X) * 255, py = (fy - Y) * 255, i = Math.min(254, Math.floor(py)), j = Math.min(254, Math.floor(px)), ay = py - i, ax = px - j, g = (r, c) => h[r * 256 + c];
+      return g(i, j) * (1 - ax) * (1 - ay) + g(i, j + 1) * ax * (1 - ay) + g(i + 1, j) * (1 - ax) * ay + g(i + 1, j + 1) * ax * ay;
+    }
+    async function ensure(P) {
+      const ks = new Set(); for (const p of P) ks.add(Math.floor(tileX(p[1], Z)) + '_' + Math.floor(tileY(p[0], Z)));
+      await Promise.all([...ks].map(load));
+    }
+    return { at, ensure, covers: () => true, _terr: terr };
+  })();
+
+  window.BASEMAP = {
+    draw, lines, status: () => 'ok', listen: f => L.add(f), on: () => ON, has: () => true,
+    set: v => { ON = !!v; try { localStorage.setItem('entrenos-map', ON ? '1' : '0'); } catch (e) {} notify(); document.dispatchEvent(new Event('map-upd')); },
+    _t: { tileX, tileY, lngOf, latOf }
+  };
+  addEventListener('load', () => { for (const el of document.querySelectorAll('.mapst')) { el.textContent = ''; el.hidden = true; } });
+})();

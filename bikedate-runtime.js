@@ -1,0 +1,287 @@
+/* Bike Date inc. · versión online (solo Google Drive).
+   Sustituye el entorno de Claude (window.claude) por:
+   - almacenamiento local del navegador (IndexedDB) en lugar de la base de datos del artefacto,
+   - acceso a Google Drive con tu propio inicio de sesión de Google (OAuth),
+   - descargas y subida de imágenes locales. */
+(() => {
+  'use strict';
+  const CFG = Object.assign({ clientId: '', scope: 'https://www.googleapis.com/auth/drive' }, window.BIKEDATE_CONFIG || {});
+  const LS = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* ---------- almacenamiento: IndexedDB con respaldo en memoria ---------- */
+  const MEM = { docs: new Map(), blobs: new Map() };
+  let dbp = null;
+  function idb() {
+    if (dbp) return dbp;
+    dbp = new Promise(res => {
+      try {
+        const r = indexedDB.open('bikedate', 1);
+        r.onupgradeneeded = () => { r.result.createObjectStore('docs'); r.result.createObjectStore('blobs'); };
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => res(null);
+        r.onblocked = () => res(null);
+      } catch (e) { res(null); }
+    });
+    return dbp;
+  }
+  const rq = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  async function kvGet(store, key) {
+    const d = await idb();
+    if (!d) return MEM[store].get(key);
+    return rq(d.transaction(store).objectStore(store).get(key));
+  }
+  async function kvSet(store, key, val) {
+    const d = await idb();
+    if (!d) { MEM[store].set(key, val); return; }
+    await rq(d.transaction(store, 'readwrite').objectStore(store).put(val, key));
+  }
+  async function kvDel(store, key) {
+    const d = await idb();
+    if (!d) { MEM[store].delete(key); return; }
+    await rq(d.transaction(store, 'readwrite').objectStore(store).delete(key));
+  }
+  async function kvScan(store, prefix) {
+    const d = await idb(), out = [];
+    if (!d) {
+      for (const [k, v] of MEM[store]) if (k.startsWith(prefix)) out.push([k, v]);
+      return out;
+    }
+    return new Promise((res, rej) => {
+      const range = IDBKeyRange.bound(prefix, prefix + '￿');
+      const c = d.transaction(store).objectStore(store).openCursor(range);
+      c.onsuccess = () => { const cur = c.result; if (cur) { out.push([cur.key, cur.value]); cur.continue(); } else res(out); };
+      c.onerror = () => rej(c.error);
+    });
+  }
+
+  /* ---------- «db»: documentos y colecciones locales ---------- */
+  const LIS = new Map(); // ruta de colección -> funciones a avisar
+  const snap = (id, raw) => {
+    const has = raw != null, obj = has ? JSON.parse(raw) : undefined;
+    return { id, exists: has, metadata: { fromCache: false }, data: () => (has ? JSON.parse(JSON.stringify(obj)) : undefined) };
+  };
+  async function colSnap(path) {
+    const pre = path + '/', rows = await kvScan('docs', pre);
+    const docs = rows.filter(([k]) => k.indexOf('/', pre.length) < 0).map(([k, v]) => snap(k.slice(pre.length), v));
+    return { docs, empty: !docs.length, size: docs.length, metadata: { fromCache: false } };
+  }
+  async function notify(path) {
+    const l = LIS.get(path);
+    if (!l || !l.size) return;
+    let s; try { s = await colSnap(path); } catch (e) { return; }
+    for (const f of [...l]) { try { f(s); } catch (e) {} }
+  }
+  function docRef(colPath, id) {
+    const key = colPath + '/' + id;
+    return {
+      id, path: key,
+      async get() { return snap(id, await kvGet('docs', key)); },
+      async set(data) { await kvSet('docs', key, JSON.stringify(data)); notify(colPath); },
+      async update(patch) {
+        const old = await kvGet('docs', key);
+        await kvSet('docs', key, JSON.stringify(Object.assign(old ? JSON.parse(old) : {}, patch)));
+        notify(colPath);
+      },
+      async delete() { await kvDel('docs', key); notify(colPath); }
+    };
+  }
+  function colRef(path) {
+    return {
+      path,
+      doc: id => docRef(path, id),
+      get: () => colSnap(path),
+      onSnapshot(cb, err) {
+        if (!LIS.has(path)) LIS.set(path, new Set());
+        LIS.get(path).add(cb);
+        colSnap(path).then(cb, e => { try { err && err(e); } catch (x) {} });
+        return () => LIS.get(path).delete(cb);
+      }
+    };
+  }
+  const DB = {
+    collection: colRef,
+    doc(path) { const i = path.lastIndexOf('/'); return docRef(path.slice(0, i), path.slice(i + 1)); }
+  };
+  const USER = {
+    id: async () => 'local', me: async () => ({ id: 'local' }),
+    isOwner: async () => true, canEdit: async () => true, can: async () => true, profiles: async () => ({})
+  };
+
+  /* ---------- descargas ---------- */
+  const DOWNLOADS = {
+    async save({ filename, data }) {
+      const blob = data instanceof Blob ? data : new Blob([data]);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = filename || 'archivo';
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      return { saved: true };
+    }
+  };
+
+  /* ---------- imágenes subidas (mapas) ---------- */
+  const BLOBURLS = new Map();
+  window.BLOBURL = id => BLOBURLS.get(id) || null;
+  window.BLOBREADY = (async () => {
+    try {
+      for (const [k, v] of await kvScan('blobs', '')) if (v instanceof Blob) BLOBURLS.set(k, URL.createObjectURL(v));
+    } catch (e) {}
+  })();
+  const ASSETS = {
+    async upload(blob) {
+      const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+      await kvSet('blobs', id, blob);
+      const url = URL.createObjectURL(blob); BLOBURLS.set(id, url);
+      return { id, url, sizeBytes: blob.size, contentType: blob.type };
+    },
+    async delete(id) { await kvDel('blobs', id); BLOBURLS.delete(id); },
+    async list() { return { assets: [], usage: {} }; }
+  };
+
+  /* ---------- Google: inicio de sesión (OAuth, solo en el navegador) ---------- */
+  let token = null, exp = 0, gis = null;
+  const clientId = () => CFG.clientId || LS.get('bd-client-id') || '';
+  function loadGis() {
+    if (gis) return gis;
+    gis = new Promise((res, rej) => {
+      if (window.google && google.accounts && google.accounts.oauth2) return res();
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+      s.onload = () => res();
+      s.onerror = () => { gis = null; rej({ code: 'upstream_error', message: 'No se pudo cargar el inicio de sesión de Google (¿sin conexión?).' }); };
+      document.head.appendChild(s);
+    });
+    return gis;
+  }
+  async function getToken() {
+    if (token && Date.now() < exp - 60000) return token;
+    const cid = clientId();
+    if (!cid) throw { code: 'consent_required', message: 'Falta el ID de cliente de Google. Pégalo en la barra de arriba («Conectar Google Drive»).' };
+    await loadGis();
+    return new Promise((res, rej) => {
+      const tc = google.accounts.oauth2.initTokenClient({
+        client_id: cid, scope: CFG.scope,
+        callback: r => {
+          if (r && r.access_token) { token = r.access_token; exp = Date.now() + (+r.expires_in || 3600) * 1000; LS.set('bd-signed', '1'); bar(); res(token); }
+          else rej({ code: 'consent_required', message: 'Google no ha dado acceso (' + ((r && r.error) || 'sin respuesta') + ').' });
+        },
+        error_callback: e => rej({ code: 'consent_required', message: 'No se completó el inicio de sesión de Google (' + ((e && e.type) || 'cancelado') + ').' })
+      });
+      tc.requestAccessToken({ prompt: LS.get('bd-signed') ? '' : 'consent' });
+    });
+  }
+
+  /* ---------- Google Drive (API REST) con la misma interfaz que usaba la app ---------- */
+  const API = 'https://www.googleapis.com/drive/v3/files', UP = 'https://www.googleapis.com/upload/drive/v3/files';
+  async function gfetch(url, opt) {
+    const t = await getToken();
+    const r = await fetch(url, Object.assign({}, opt, { headers: Object.assign({}, opt && opt.headers, { Authorization: 'Bearer ' + t }) }));
+    if (r.status === 401) { token = null; exp = 0; throw { code: 'consent_required', message: 'La sesión de Google ha caducado. Vuelve a dar acceso.' }; }
+    if (!r.ok) {
+      let m = ''; try { m = (await r.json()).error.message; } catch (e) {}
+      throw { code: 'tool_error', message: 'Google Drive (' + r.status + '): ' + m };
+    }
+    return r;
+  }
+  const PARENTS = new Map();
+  async function parentsOf(id) {
+    if (PARENTS.has(id)) return PARENTS.get(id);
+    const r = await gfetch(API + '/' + encodeURIComponent(id) + '?fields=parents&supportsAllDrives=true');
+    const p = ((await r.json()).parents) || [];
+    PARENTS.set(id, p); return p;
+  }
+  async function under(fileParents, anc) {
+    let level = fileParents || [];
+    for (let d = 0; d < 8 && level.length; d++) {
+      if (level.includes(anc)) return true;
+      const next = [];
+      for (const p of level) next.push(...await parentsOf(p));
+      level = next;
+    }
+    return false;
+  }
+  function toQ(q) {
+    let anc = null;
+    q = String(q).replace(/\s+and\s+'((?:[^'\\]|\\.)*)'\s+in\s+ancestors/i, (m, id) => { anc = id.replace(/\\(.)/g, '$1'); return ''; });
+    q = q.replace(/\btitle\s*=/g, 'name =').replace(/\bparentId\s*=\s*('(?:[^'\\]|\\.)*')/g, '$1 in parents');
+    return { q, anc };
+  }
+  const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+  const unb64 = s => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+  const DRIVE = {
+    async search_files(inp) {
+      const { q, anc } = toQ(inp.query || '');
+      const u = API + '?q=' + encodeURIComponent(q) + '&fields=' + encodeURIComponent('files(id,name,size,mimeType,parents)') +
+        '&pageSize=' + Math.min(+inp.pageSize || 10, 100) + '&supportsAllDrives=true&includeItemsFromAllDrives=true';
+      let files = ((await (await gfetch(u)).json()).files) || [];
+      if (anc) { const keep = []; for (const f of files) if (await under(f.parents, anc)) keep.push(f); files = keep; }
+      return { files: files.map(f => ({ id: f.id, title: f.name, fileSize: f.size ? +f.size : undefined, mimeType: f.mimeType })) };
+    },
+    async download_file_content(inp) {
+      const r = await gfetch(API + '/' + encodeURIComponent(inp.fileId) + '?alt=media&supportsAllDrives=true');
+      return { base64Content: b64(new Uint8Array(await r.arrayBuffer())) };
+    },
+    async create_file(inp) {
+      const meta = { name: inp.title, parents: inp.parentId ? [inp.parentId] : undefined, mimeType: inp.contentMimeType };
+      if (inp.contentMimeType === 'application/vnd.google-apps.folder' || !inp.base64Content) {
+        const r = await gfetch(API + '?supportsAllDrives=true&fields=id,name', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(meta) });
+        const j = await r.json(); return { id: j.id, title: j.name };
+      }
+      const bd = 'bd' + Math.random().toString(36).slice(2);
+      const body = new Blob(['--' + bd + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify(meta) + '\r\n--' + bd + '\r\nContent-Type: ' + (inp.contentMimeType || 'application/octet-stream') + '\r\n\r\n', unb64(inp.base64Content), '\r\n--' + bd + '--']);
+      const r = await gfetch(UP + '?uploadType=multipart&supportsAllDrives=true&fields=id,name', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + bd }, body });
+      const j = await r.json(); return { id: j.id, title: j.name };
+    }
+  };
+  const MCP = {
+    async callTool(server, tool, input) {
+      if (server === 'Google Drive' && DRIVE[tool]) return { payload: await DRIVE[tool](input || {}) };
+      throw { code: 'server_not_connected', message: 'Esta versión solo usa Google Drive (sin Strava).' };
+    },
+    async listTools() { return []; },
+    async describeTool() { throw { code: 'unavailable' }; }
+  };
+
+  window.claude = {
+    async use(name) {
+      switch (name) {
+        case 'db': return DB;
+        case 'user': return USER;
+        case 'downloads': return DOWNLOADS;
+        case 'assets': return ASSETS;
+        case 'mcp': return MCP;
+        default: return null; // sample, desktop, etc.: no existen fuera de Claude
+      }
+    }
+  };
+  window.BIKEDATE_ONLINE = { getToken, clientId, kvScan, kvGet, kvSet, DB, DRIVE, toQ };
+
+  /* ---------- barra de conexión con Google ---------- */
+  function bar() {
+    const b = document.getElementById('bdbar'); if (!b) return;
+    const ok = token && Date.now() < exp - 60000, has = !!clientId();
+    b.querySelector('[data-s]').textContent = ok ? 'Conectado a Google Drive' : has ? 'Google Drive sin conectar' : 'Falta el ID de cliente de Google';
+    b.querySelector('[data-go]').textContent = ok ? 'Reconectar' : 'Conectar Google Drive';
+  }
+  function mountBar() {
+    if (document.getElementById('bdbar')) return;
+    const b = document.createElement('div');
+    b.id = 'bdbar';
+    b.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;background:#21252a;color:#dfe2e5;font:14px system-ui,sans-serif';
+    b.innerHTML = '<b data-s></b><button data-go type="button" style="min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #fc4c02;background:#fc4c02;color:#fff;font:inherit;font-weight:600;cursor:pointer"></button>' +
+      '<details style="margin-left:auto"><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center">ID de cliente</summary>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><input data-cid type="text" placeholder="xxxxxxxx.apps.googleusercontent.com" style="min-height:40px;padding:0 8px;border-radius:8px;border:1px solid #555;width:min(420px,80vw);font:inherit">' +
+      '<button data-save type="button" style="min-height:40px;padding:0 12px;border-radius:8px;font:inherit;cursor:pointer">Guardar</button></div></details>';
+    document.body.insertBefore(b, document.body.firstChild);
+    b.querySelector('[data-cid]').value = clientId();
+    b.querySelector('[data-save]').onclick = () => { LS.set('bd-client-id', b.querySelector('[data-cid]').value.trim()); bar(); };
+    b.querySelector('[data-go]').onclick = () => getToken().then(() => { document.dispatchEvent(new Event('bd-connected')); }).catch(e => alert((e && e.message) || 'No se pudo conectar con Google.'));
+    if (!clientId()) b.querySelector('details').open = true;
+    bar();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountBar); else mountBar();
+})();
