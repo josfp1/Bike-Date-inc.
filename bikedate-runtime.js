@@ -261,6 +261,7 @@
       }
     }
   };
+  window.BD_ONLINE = true;
   window.BIKEDATE_ONLINE = { isConnected: () => !!(token && Date.now() < exp - 60000), getToken, clientId, kvScan, kvGet, kvSet, DB, DRIVE, toQ };
 
   /* ---------- barra de conexión con Google ---------- */

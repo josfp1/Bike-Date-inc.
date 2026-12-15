@@ -107,7 +107,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 1.3 · solo Drive</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 1.4 · solo Drive</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -485,10 +485,34 @@ window.HEATAPI={tracks:()=>HEAT,build:()=>heatBuild(),on:()=>HON,set:v=>{HON=!!v
 function heatRedraw(){document.dispatchEvent(new Event('heat-upd'));try{CUR&&drawMap(CUR.a)}catch(e){}for(const [c,v] of MINI)if(!c.hidden)drawMini(c,v[0],v[1],v[2])}
 function hmsg(t,f){const m=document.getElementById('heatmsg'),b=document.getElementById('heatbar');if(!m)return;m.firstElementChild.innerHTML=t||'';b.hidden=f===undefined;if(f!==undefined){b.classList.toggle('ind',f==null);b.firstElementChild.style.width=f==null?'':Math.round(Math.max(.03,Math.min(1,f))*100)+'%'}}
 function hui(){const b=document.getElementById('heatbtn'),c=document.getElementById('heaton');if(!b)return;c.checked=HON;b.disabled=HBUSY;b.textContent=HEAT.length?'Actualizar':'Crear capa';
- if(!HBUSY)hmsg(HEAT.length?HEAT.length.toLocaleString('es-ES')+' salidas en la capa'+(HMETA.done?'':' · falta leer parte del historial: pulsa Actualizar'):'Pinta de fondo todas tus salidas para ver por dónde pasas más. Lee tu historial de Strava una vez y lo guarda.')}
+ if(!HBUSY)hmsg(HEAT.length?HEAT.length.toLocaleString('es-ES')+' salidas en la capa'+(HMETA.done?'':' · falta leer parte del historial: pulsa Actualizar'):'Pinta de fondo todas tus salidas para ver por dónde pasas más. '+(window.BD_ONLINE?'Lee tus FIT de Drive una vez (tarda un rato) y lo guarda.':'Lee tu historial de Strava una vez y lo guarda.')+'')}
 async function hsave(){if(!HC)return;for(const k of [...HDIRTY]){HDIRTY.delete(k);try{await HC.doc(k).set({m:HD[k]})}catch(e){}}}
 const hkey=m=>{const s=String(m.start_local||'');return 'h'+(s.slice(0,4)||'0000')+'q'+(Math.floor(((+s.slice(5,7)||1)-1)/3)+1)};
-async function heatBuild(){const E=G();if(HBUSY||!E)return;HBUSY=true;hui();const full=!HMETA.done;let cur=null,pg=0,np=0,add=0;
+
+/* capa de caminos frecuentes desde los FIT de Drive (sin Strava) */
+let HSKIP=new Set();
+async function hskipSave(){if(HC)try{await HC.doc('skip').set({j:[...HSKIP].join(',')})}catch(e){}}
+async function heatBuildDrive(){const E=G();if(HBUSY||!E||!E.DRV)return;
+ const ob=window.BIKEDATE_ONLINE;HBUSY=true;hui();let add=0,skip=0,err=0;
+ try{if(ob&&!ob.isConnected())await ob.getToken();
+  if(!E.DRV.ready()){hmsg('<b>Primero lee tu historial de Drive</b> en la pestaña Feed («Actualizar desde Drive») y vuelve a pulsar.');return}
+  const Z=window.ZWAPI,L=E.DRV.metas().filter(m=>m.sport_type!=='VirtualRide'&&!HIDS.has(String(m.id))&&!HSKIP.has(String(m.id)));
+  if(!Z||!Z.reduce){hmsg('<b>La capa no está lista todavía.</b> Recarga la página.');return}
+  let i=0,sv=0,stop=false;const total=L.length;if(!total){HMETA.done=true;if(HC)HC.doc('meta').set({done:true,n:HEAT.length}).catch(()=>{});hmsg('<b>Capa al día.</b> '+HEAT.length.toLocaleString('es-ES')+' salidas en la capa.');return}
+  const work=async()=>{while(!stop){const m=L[i++];if(!m)return;const id=String(m.id);
+    try{const pts=await E.DRV.route(id);
+     if(pts&&pts.length>3){const red=Z.reduce(pts,400);if(red.length>=4){const poly=Z.penc(red);if(hadd(id,poly)){const k=hkey(m);(HD[k]=HD[k]||{})[id]=poly;HDIRTY.add(k);add++}else HSKIP.add(id)}else{HSKIP.add(id);skip++}}
+     else{HSKIP.add(id);skip++}}
+    catch(e){err++;if(err>12){stop=true}}
+    const dn=Math.min(i,total);if(dn%6===0||dn===total){hmsg('<b>Leyendo FIT de Drive para la capa: '+dn.toLocaleString('es-ES')+' de '+total.toLocaleString('es-ES')+'</b> · puedes seguir usando la app; si la cierras, continúa donde lo dejó.',dn/total)}
+    if(add-sv>=25){sv=add;heatRedraw();await hsave();await hskipSave()}}};
+  await Promise.all([work(),work(),work()]);
+  heatRedraw();await hsave();await hskipSave();
+  if(!stop){HMETA.done=true;if(HC)HC.doc('meta').set({done:true,n:HEAT.length}).catch(()=>{})}
+  hmsg((stop?'<b>Se detuvo por errores de lectura.</b> Lo leído queda guardado; vuelve a pulsar Actualizar. ':'<b>'+add.toLocaleString('es-ES')+' salidas añadidas.</b> ')+HEAT.length.toLocaleString('es-ES')+' salidas en la capa'+(skip?' · '+skip.toLocaleString('es-ES')+' sin GPS o sin FIT (se omiten)':'')+'.')
+ }catch(e){hmsg('<b>No se pudo completar</b> ('+G().esc(String((e&&(e.message||e.code))||'error').slice(0,80))+'). Lo leído queda guardado; pulsa Actualizar para seguir.')}
+ finally{HBUSY=false;const b=document.getElementById('heatbtn');if(b){b.disabled=false;b.textContent=HEAT.length?'Actualizar':'Crear capa'}}}
+async function heatBuild(){const E=G();if(window.BD_ONLINE)return heatBuildDrive();if(HBUSY||!E)return;HBUSY=true;hui();const full=!HMETA.done;let cur=null,pg=0,np=0,add=0;
  try{if(full){try{const t=await E.call('search_activities',{first:1},{staleTime:3600000,gcTime:86400000});np=Math.ceil((+(t&&t.total_count)||0)/100)}catch(e){}}
   do{pg++;hmsg('<b>Leyendo tus salidas para la capa: página '+pg+(np?' de '+np:'')+'</b>',full&&np?(pg-1)/np:null);
    const r=await E.call('list_activities',Object.assign({first:100,include_polyline:true},cur?{after:cur}:{}),{staleTime:full?3600000:300000,gcTime:86400000}),L=(r&&r.activities)||[];
@@ -504,8 +528,8 @@ document.addEventListener('change',e=>{if(e.target.id!=='heaton')return;HON=e.ta
  for(let i=0;i<100&&!G();i++)await new Promise(r=>setTimeout(r,100));
  if(db&&uid){HC=db.collection('data/users/'+uid+'/cache/heat');hmsg('<b>Cargando tus caminos…</b>',null);
   try{const q=await Promise.race([HC.get(),new Promise(r=>setTimeout(()=>r(null),10000))]),ds=(q&&q.docs)||[];
-   for(const d of ds){const v=typeof d.data==='function'?d.data():d;if(d.id==='meta'){HMETA=v||{};continue}if(v&&v.m&&typeof v.m==='object'){HD[d.id]=v.m;for(const id in v.m)hadd(id,v.m[id])}}}catch(e){}}
- hui();if(HEAT.length)heatRedraw();if(HEAT.length&&HMETA.done)heatBuild()})();
+   for(const d of ds){const v=typeof d.data==='function'?d.data():d;if(d.id==='meta'){HMETA=v||{};continue}if(d.id==='skip'){HSKIP=new Set(String(v&&v.j||'').split(',').filter(Boolean));continue}if(v&&v.m&&typeof v.m==='object'){HD[d.id]=v.m;for(const id in v.m)hadd(id,v.m[id])}}}catch(e){}}
+ hui();if(HEAT.length)heatRedraw();if(HEAT.length&&HMETA.done&&!window.BD_ONLINE)heatBuild()})();
 
 function drawMini(c,a,hl,mk){const [x,W,H]=cv(c),R=a&&a.route,v=MZ.get(c)||{k:1,x:0,y:0};x.clearRect(0,0,W,H);if(W<10)return;if(!R||R.length<2){msg(x,W,H,'Esta salida no tiene GPS.');return}
  const B=hl&&hl.length>1?hl:mk?mk:R;let la0=90,la1=-90,lo0=180,lo1=-180;for(const p of B){la0=Math.min(la0,p[0]);la1=Math.max(la1,p[0]);lo0=Math.min(lo0,p[1]);lo1=Math.max(lo1,p[1])}
