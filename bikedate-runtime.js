@@ -107,8 +107,11 @@
     collection: colRef,
     doc(path) { const i = path.lastIndexOf('/'); return docRef(path.slice(0, i), path.slice(i + 1)); }
   };
+  /* Cada cuenta de Google tiene sus datos locales separados: «local» es la primera cuenta que se conectó
+     (conserva lo que ya había) y las demás usan «u_<id de la cuenta>». */
+  const UID = LS.get('bd-uid') || 'local';
   const USER = {
-    id: async () => 'local', me: async () => ({ id: 'local' }),
+    id: async () => UID, me: async () => ({ id: UID }),
     isOwner: async () => true, canEdit: async () => true, can: async () => true, profiles: async () => ({})
   };
 
@@ -158,22 +161,68 @@
     });
     return gis;
   }
-  async function getToken() {
-    if (token && Date.now() < exp - 60000) return token;
-    const cid = clientId();
-    if (!cid) throw { code: 'consent_required', message: 'Falta el ID de cliente de Google. Pégalo en la barra de arriba («Conectar Google Drive»).' };
-    await loadGis();
-    return new Promise((res, rej) => {
-      const tc = google.accounts.oauth2.initTokenClient({
-        client_id: cid, scope: CFG.scope,
-        callback: r => {
-          if (r && r.access_token) { token = r.access_token; exp = Date.now() + (+r.expires_in || 3600) * 1000; LS.set('bd-signed', '1'); bar(); res(token); try { document.dispatchEvent(new Event('bd-connected')); } catch (e) {} }
-          else rej({ code: 'consent_required', message: 'Google no ha dado acceso (' + ((r && r.error) || 'sin respuesta') + ').' });
-        },
-        error_callback: e => rej({ code: 'consent_required', message: 'No se completó el inicio de sesión de Google (' + ((e && e.type) || 'cancelado') + ').' })
+  let INFLIGHT = null, ACCT = null;
+  try { ACCT = JSON.parse(LS.get('bd-acct-info') || 'null'); } catch (e) {}
+  function getToken(opt) {
+    if (token && Date.now() < exp - 60000 && !(opt && opt.select)) return Promise.resolve(token);
+    if (INFLIGHT && !(opt && opt.select)) return INFLIGHT;
+    const p = (async () => {
+      const cid = clientId();
+      if (!cid) throw { code: 'consent_required', message: 'Falta el ID de cliente de Google. Pégalo en la barra de arriba («Conectar Google Drive»).' };
+      await loadGis();
+      return new Promise((res, rej) => {
+        const tc = google.accounts.oauth2.initTokenClient({
+          client_id: cid, scope: CFG.scope,
+          callback: r => {
+            if (r && r.access_token) {
+              token = r.access_token; exp = Date.now() + (+r.expires_in || 3600) * 1000; LS.set('bd-signed', '1');
+              identify().then(() => { bar(); res(token); try { document.dispatchEvent(new Event('bd-connected')); } catch (e) {} });
+            } else rej({ code: 'consent_required', message: 'Google no ha dado acceso (' + ((r && r.error) || 'sin respuesta') + ').' });
+          },
+          error_callback: e => rej({ code: 'consent_required', message: 'No se completó el inicio de sesión de Google (' + ((e && e.type) || 'cancelado') + ').' })
+        });
+        const o = { prompt: (opt && opt.select) ? 'select_account' : LS.get('bd-signed') ? '' : 'consent' };
+        if (ACCT && ACCT.email && !(opt && opt.select)) o.hint = ACCT.email;
+        tc.requestAccessToken(o);
       });
-      tc.requestAccessToken({ prompt: LS.get('bd-signed') ? '' : 'consent' });
-    });
+    })();
+    INFLIGHT = p; const clr = () => { if (INFLIGHT === p) INFLIGHT = null; }; p.then(clr, clr);
+    return p;
+  }
+  /* quién es la cuenta conectada (Drive «about», sin pedir más permisos) y separación de datos por cuenta */
+  async function identify() {
+    try {
+      const r = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(displayName,emailAddress,photoLink,permissionId)', { headers: { Authorization: 'Bearer ' + token } });
+      if (!r.ok) return;
+      const u = (await r.json()).user || {};
+      ACCT = { name: u.displayName || '', email: u.emailAddress || '', photo: u.photoLink || '', pid: u.permissionId || u.emailAddress || '' };
+      LS.set('bd-acct-info', JSON.stringify(ACCT));
+      let map = {}; try { map = JSON.parse(LS.get('bd-accts') || '{}') || {}; } catch (e) {}
+      if (!map[ACCT.pid]) { map[ACCT.pid] = Object.keys(map).length ? 'u_' + String(ACCT.pid).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) : (LS.get('bd-uid') || 'local'); LS.set('bd-accts', JSON.stringify(map)); }
+      if (map[ACCT.pid] !== UID) {
+        LS.set('bd-uid', map[ACCT.pid]);
+        const b = document.getElementById('bdbar'); if (b) b.querySelector('[data-s]').textContent = 'Cambiando a la cuenta ' + (ACCT.email || '') + '…';
+        setTimeout(() => location.reload(), 400);
+      }
+    } catch (e) {}
+  }
+  /* conexión automática: en silencio al abrir y antes de que caduque; si el navegador exige un gesto, en el primer toque */
+  let SILENT_FAILED = false, GEST = false;
+  function silent() {
+    if (!LS.get('bd-signed') || !clientId() || (token && Date.now() < exp - 5 * 60000)) return;
+    getToken().then(() => { SILENT_FAILED = false; }, () => { SILENT_FAILED = true; });
+  }
+  function startAuto() {
+    if (!LS.get('bd-signed') || !clientId()) return;
+    setTimeout(silent, 700);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') silent(); });
+    setInterval(silent, 5 * 60000);
+    const g = e => {
+      if (GEST || !SILENT_FAILED || (token && Date.now() < exp - 60000)) return;
+      if (e.target && e.target.closest && e.target.closest('input,select,textarea,#bdbar')) return;
+      GEST = true; getToken().catch(() => {}).finally(() => { GEST = false; });
+    };
+    document.addEventListener('pointerdown', g, true);
   }
 
   /* ---------- Google Drive (API REST) con la misma interfaz que usaba la app ---------- */
@@ -269,15 +318,19 @@
   function bar() {
     const b = document.getElementById('bdbar'); if (!b) return;
     const ok = token && Date.now() < exp - 60000, has = !!clientId();
-    b.querySelector('[data-s]').textContent = ok ? 'Conectado a Google Drive' : has ? 'Google Drive sin conectar' : 'Falta el ID de cliente de Google';
+    const s = b.querySelector('[data-s]'), who = ACCT && (ACCT.name || ACCT.email);
+    s.textContent = ok ? ('Conectado a Google Drive' + (who ? ' · ' + who : '')) : has ? ('Google Drive sin conectar' + (who ? ' · última cuenta: ' + who : '')) : 'Falta el ID de cliente de Google';
+    const im = b.querySelector('[data-av]');
+    if (ACCT && ACCT.photo) { im.src = ACCT.photo; im.hidden = false; } else im.hidden = true;
     b.querySelector('[data-go]').textContent = ok ? 'Reconectar' : 'Conectar Google Drive';
+    const sw = b.querySelector('[data-sw]'); if (sw) sw.hidden = !has;
   }
   function mountBar() {
     if (document.getElementById('bdbar')) return;
     const b = document.createElement('div');
     b.id = 'bdbar';
     b.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;background:#21252a;color:#dfe2e5;font:14px system-ui,sans-serif';
-    b.innerHTML = '<b data-s></b><button data-go type="button" style="min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #fc4c02;background:#fc4c02;color:#fff;font:inherit;font-weight:600;cursor:pointer"></button>' +
+    b.innerHTML = '<img data-av hidden referrerpolicy="no-referrer" alt="" width="28" height="28" style="border-radius:50%"><b data-s></b><button data-go type="button" style="min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #fc4c02;background:#fc4c02;color:#fff;font:inherit;font-weight:600;cursor:pointer"></button><button data-sw type="button" title="Entrar con otra cuenta de Google" style="min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #555;background:none;color:inherit;font:inherit;cursor:pointer">Cambiar cuenta</button>' +
       '<details style="margin-left:auto"><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center">ID de cliente</summary>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><input data-cid type="text" placeholder="xxxxxxxx.apps.googleusercontent.com" style="min-height:40px;padding:0 8px;border-radius:8px;border:1px solid #555;width:min(420px,80vw);font:inherit">' +
       '<button data-save type="button" style="min-height:40px;padding:0 12px;border-radius:8px;font:inherit;cursor:pointer">Guardar</button></div></details>';
@@ -285,8 +338,9 @@
     b.querySelector('[data-cid]').value = clientId();
     b.querySelector('[data-save]').onclick = () => { LS.set('bd-client-id', b.querySelector('[data-cid]').value.trim()); bar(); };
     b.querySelector('[data-go]').onclick = () => getToken().then(() => { document.dispatchEvent(new Event('bd-connected')); }).catch(e => alert((e && e.message) || 'No se pudo conectar con Google.'));
+    b.querySelector('[data-sw]').onclick = () => getToken({ select: true }).catch(e => alert((e && e.message) || 'No se pudo cambiar de cuenta.'));
     if (!clientId()) b.querySelector('details').open = true;
-    bar();
+    bar(); startAuto();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountBar); else mountBar();
 })();
