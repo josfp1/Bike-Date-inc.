@@ -206,6 +206,28 @@
       }
     } catch (e) {}
   }
+  /* foto de perfil: la que subes tú (por cuenta, solo en este dispositivo) o, si no, la de Google */
+  const PK = () => 'bd-photo-' + UID;
+  window.BD_PHOTO = {
+    get() { return LS.get(PK()) || (ACCT && ACCT.photo) || ''; },
+    custom() { return !!LS.get(PK()); },
+    clear() { LS.del(PK()); changed(); },
+    set(file) {
+      return new Promise((res, rej) => {
+        if (!file || !/^image\//.test(file.type)) return rej(new Error('Elige una imagen (JPG, PNG…).'));
+        const u = URL.createObjectURL(file), im = new Image();
+        im.onload = () => {
+          const n = 256, c = document.createElement('canvas'); c.width = c.height = n;
+          const x = c.getContext('2d'), m = Math.min(im.naturalWidth, im.naturalHeight), sx = (im.naturalWidth - m) / 2, sy = (im.naturalHeight - m) / 2;
+          x.drawImage(im, sx, sy, m, m, 0, 0, n, n); URL.revokeObjectURL(u);
+          try { LS.set(PK(), c.toDataURL('image/jpeg', 0.85)); changed(); res(); } catch (e) { rej(new Error('No se pudo guardar la foto.')); }
+        };
+        im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('No pude leer esa imagen.')); };
+        im.src = u;
+      });
+    }
+  };
+  function changed() { try { bar(); document.dispatchEvent(new Event('bd-photo')); } catch (e) {} }
   /* conexión automática: en silencio al abrir y antes de que caduque; si el navegador exige un gesto, en el primer toque */
   let SILENT_FAILED = false, GEST = false;
   function silent() {
@@ -321,7 +343,8 @@
     const s = b.querySelector('[data-s]'), who = ACCT && (ACCT.name || ACCT.email);
     s.textContent = ok ? ('Conectado a Google Drive' + (who ? ' · ' + who : '')) : has ? ('Google Drive sin conectar' + (who ? ' · última cuenta: ' + who : '')) : 'Falta el ID de cliente de Google';
     const im = b.querySelector('[data-av]');
-    if (ACCT && ACCT.photo) { im.src = ACCT.photo; im.hidden = false; } else im.hidden = true;
+    const ph = window.BD_PHOTO && window.BD_PHOTO.get();
+    if (ph) { im.src = ph; im.hidden = false; } else im.hidden = true;
     b.querySelector('[data-go]').textContent = ok ? 'Reconectar' : 'Conectar Google Drive';
     const sw = b.querySelector('[data-sw]'); if (sw) sw.hidden = !has;
   }
