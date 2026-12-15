@@ -86,6 +86,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;
 .fdchips button[aria-pressed=true]{background:#fc4c02;border-color:#fc4c02;color:#fff}
 #fdyear .seg{margin:0 0 8px}#fdyc{width:100%;height:150px;display:block}
 .fdyl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.76rem;color:var(--mut);margin-top:6px}.fdyl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.fdyl b{color:var(--ink);font-weight:600}
+
+.fdcol{min-width:0;display:flex;flex-direction:column;gap:14px}
+.fdtool{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fdtool input,.fdtool select{min-height:40px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;min-width:0}
+.fdtool input{flex:1 1 160px}.fdtool select{flex:0 1 150px}.fdcnt{font-size:.8rem;color:var(--mut);margin-left:auto}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -117,7 +122,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 1.9 · solo Drive</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 2.0 · solo Drive</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -2809,7 +2814,8 @@ document.addEventListener('en-render',()=>{});})();
 (()=>{const wrap=document.getElementById('feedwrap');if(!wrap)return;
 const EN=()=>window.EN,D=()=>EN()&&EN().DRV,OB=()=>window.BIKEDATE_ONLINE;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PAGE=10;let SHOWN=PAGE,LIST=[];
+const PAGE=10;let SHOWN=PAGE,LIST=[],BASEL=[];let QS='',YS='',BS='';
+const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const LSg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let CAT=LSg('entrenos-fdcat')||'all',MET=LSg('entrenos-fdmet')==='h'?'h':'km';
 const CATS=[['all','Todas'],['virtual','Zwift'],['road','Carretera'],['gravel','Gravel'],['mtb','MTB']];
@@ -2858,7 +2864,7 @@ function card(m){const d=pd(m.start_local),s=m.summary||{},virt=m.sport_type==='
    '<div class="fdm"><div><small>Distancia</small><b>'+nf((s.distance||0)/1000,2)+' km</b></div><div><small>Desnivel</small><b>'+Math.round(s.elevation_gain||0)+' m</b></div><div><small>Tiempo</small><b>'+fT(s.moving_time)+'</b></div></div>'+
    (extra.length?'<div class="fdm2">'+extra.map(t=>'<span>'+t+'</span>').join('')+'</div>':'')+
    '<div class="fdmap" data-id="'+esc(m.id)+'"><canvas></canvas>'+(virt?'<span class="vt">Virtual</span>':'')+'</div></article>'}
-function side(){const L=LIST,now=new Date(),y=now.getFullYear(),mon=new Date(now);mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+function side(){const L=BASEL,now=new Date(),y=now.getFullYear(),mon=new Date(now);mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
   let kmY=0,kmW=0;const days=Array(7).fill(0);for(const m of L){const d=pd(m.start_local),km=((m.summary||{}).distance||0)/1000;if(d.getFullYear()===y)kmY+=km;if(d>=mon){kmW+=km;days[(d.getDay()+6)%7]+=km}}
   const last=L[0];
   return'<div class="card" id="fdcats"><h3>Tipo de actividad</h3><div class="fdchips">'+CATS.map(c=>'<button type="button" data-cat="'+c[0]+'" aria-pressed="'+(CAT===c[0])+'">'+c[1]+'</button>').join('')+'</div></div><div class="card" id="fdsumm"><h3>Mis salidas</h3><div class="fdst"><div><b>'+L.length.toLocaleString('es-ES')+'</b><span>Actividades</span></div><div><b>'+nf(kmY,0)+'</b><span>km en '+y+'</span></div></div>'+
@@ -2868,7 +2874,7 @@ function side(){const L=LIST,now=new Date(),y=now.getFullYear(),mon=new Date(now
 function drawYear(){const cv=document.getElementById('fdyc');if(!cv)return;const W=cv.clientWidth||250,H=150,dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
   const cs=getComputedStyle(document.documentElement),col=n=>cs.getPropertyValue(n).trim()||'#888';
   const now=new Date(),cy=now.getFullYear(),by={};
-  for(const m of LIST){const d=pd(m.start_local);if(isNaN(d))continue;const y=d.getFullYear(),s=m.summary||{},v=MET==='km'?(s.distance||0)/1000:(s.moving_time||0)/3600,i=Math.floor((Date.UTC(y,d.getMonth(),d.getDate())-Date.UTC(y,0,1))/864e5);(by[y]=by[y]||new Float64Array(367))[i]+=v}
+  for(const m of BASEL){const d=pd(m.start_local);if(isNaN(d))continue;const y=d.getFullYear(),s=m.summary||{},v=MET==='km'?(s.distance||0)/1000:(s.moving_time||0)/3600,i=Math.floor((Date.UTC(y,d.getMonth(),d.getDate())-Date.UTC(y,0,1))/864e5);(by[y]=by[y]||new Float64Array(367))[i]+=v}
   const ys=Object.keys(by).map(Number).sort((a,b)=>b-a).slice(0,4),L=document.getElementById('fdyl');
   if(!ys.length){x.fillStyle=col('--mut');x.font='12px system-ui,sans-serif';x.fillText('Sin datos',10,20);if(L)L.textContent='';return}
   const cum={};let top=0;for(const y of ys){const a=by[y],c=new Float64Array(367);let s=0;const last=y===cy?Math.floor((Date.UTC(cy,now.getMonth(),now.getDate())-Date.UTC(cy,0,1))/864e5):365;for(let i=0;i<=last;i++){s+=a[i];c[i]=s}cum[y]={c,last,tot:s};top=Math.max(top,s)}
@@ -2882,11 +2888,16 @@ function drawYear(){const cv=document.getElementById('fdyc');if(!cv)return;const
 function actions(){return'<div class="card" id="fddrive"><h3>Drive</h3><div style="display:flex;flex-direction:column;gap:8px"><button type="button" id="fdsync">Actualizar desde Drive</button><button type="button" id="fdnew">Buscar FIT nuevos en Drive</button><button type="button" id="fdup">Subir un FIT a Drive</button></div><p class="mut sm" id="fdstat" style="margin:10px 0 0;min-height:1.2em"></p></div>'}
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
-function build(){const d=D(),ALLM=d&&d.ready()?d.metas():[];LIST=CAT==='all'?ALLM:ALLM.filter(m=>catOf(m)===CAT);
+function applyF(){const q=nrm(QS).trim();return BASEL.filter(m=>(!YS||String(m.start_local).slice(0,4)===YS)&&(!BS||m.bike===BS)&&(!q||nrm(m.name).includes(q)))}
+function toolbar(){const ys=[...new Set(BASEL.map(m=>String(m.start_local).slice(0,4)))].sort().reverse(),bc={};for(const m of BASEL)if(m.bike)bc[m.bike]=(bc[m.bike]||0)+1;const bs=Object.keys(bc).sort((a,b)=>bc[b]-bc[a]);
+  return'<div class="fdtool"><input id="fdq" type="search" placeholder="Buscar por nombre" value="'+esc(QS)+'" aria-label="Buscar por nombre"><select id="fdy" aria-label="Año"><option value="">Todos los años</option>'+ys.map(y=>'<option'+(y===YS?' selected':'')+'>'+y+'</option>').join('')+'</select><select id="fdb" aria-label="Bici"><option value="">Todas las bicis</option>'+bs.map(b=>'<option'+(b===BS?' selected':'')+' value="'+esc(b)+'">'+esc(b)+'</option>').join('')+'</select><span class="fdcnt" id="fdcnt"></span></div>'}
+function refilter(){LIST=applyF();SHOWN=PAGE;const f=document.getElementById('fdfeed');if(!f)return;f.innerHTML='';const c=document.getElementById('fdcnt');if(c)c.textContent=LIST.length.toLocaleString('es-ES')+' salida'+(LIST.length===1?'':'s');
+  if(!LIST.length){f.innerHTML='<div class="card"><p class="mut" style="margin:0">Ninguna salida coincide con los filtros.</p></div>';return}more(true)}
+function build(){const d=D(),ALLM=d&&d.ready()?d.metas():[];BASEL=CAT==='all'?ALLM:ALLM.filter(m=>catOf(m)===CAT);if(YS&&!BASEL.some(m=>String(m.start_local).slice(0,4)===YS))YS='';if(BS&&!BASEL.some(m=>m.bike===BS))BS='';LIST=applyF();
   if(!ALLM.length){wrap.innerHTML=empty();return}
-  wrap.innerHTML='<div class="fdgrid"><aside class="fdside">'+side()+actions()+'</aside><div class="fdfeed" id="fdfeed"></div></div>';
-  more(true);drawYear()}
-function more(first){const f=document.getElementById('fdfeed');if(!f)return;const from=first?0:f.querySelectorAll('.fdc').length,to=Math.min(SHOWN,LIST.length);
+  wrap.innerHTML='<div class="fdgrid"><aside class="fdside">'+side()+actions()+'</aside><div class="fdcol">'+toolbar()+'<div class="fdfeed" id="fdfeed"></div></div></div>';
+  refilter();drawYear()}
+function more(first){if(first&&!LIST.length)return;const f=document.getElementById('fdfeed');if(!f)return;const from=first?0:f.querySelectorAll('.fdc').length,to=Math.min(SHOWN,LIST.length);
   f.querySelector('.fdmore')?.remove();let html='';for(let i=from;i<to;i++)html+=card(LIST[i]);f.insertAdjacentHTML('beforeend',html);
   for(const b of f.querySelectorAll('.fdmap:not([data-w])')){b.dataset.w='1';if(IO)IO.observe(b);else enqueue(b)}
   if(to<LIST.length)f.insertAdjacentHTML('beforeend','<button type="button" class="fdmore" id="fdmore">Mostrar más ('+(LIST.length-to)+')</button>')}
@@ -2899,6 +2910,8 @@ wrap.addEventListener('click',async e=>{
   if(e.target.closest('#fdnew')){try{const ob=OB();if(ob&&!ob.isConnected())await ob.getToken();document.getElementById('fnew')?.click()}catch(x){}return}
   if(e.target.closest('#fdgo')){const ob=OB();try{if(ob&&!ob.isConnected())await ob.getToken();document.getElementById('fsync')?.click()}catch(x){}return}
   const c=e.target.closest('[data-open]');if(c&&D()&&D().open){await D().open(c.dataset.open);if(window.SHOWTAB){window.SHOWTAB('act');window.scrollTo({top:0})}}});
+let qT=0;wrap.addEventListener('input',e=>{if(e.target.id==='fdq'){QS=e.target.value;clearTimeout(qT);qT=setTimeout(refilter,180)}});
+wrap.addEventListener('change',e=>{if(e.target.id==='fdy'){YS=e.target.value;refilter()}else if(e.target.id==='fdb'){BS=e.target.value;refilter()}});
 wrap.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open]')){e.preventDefault();e.target.click()}});
 /* sentinela de scroll infinito */
 if('IntersectionObserver' in window){new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){const b=document.getElementById('fdmore');if(b&&b.offsetParent)b.click()}},{rootMargin:'400px'}).observe(wrap)}
