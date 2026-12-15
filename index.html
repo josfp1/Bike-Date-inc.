@@ -125,7 +125,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 2.2 · solo Drive</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 2.3 · solo Drive</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -2239,7 +2239,7 @@ S.acts=[makeSample()];S.cur=0;renderAll();
   {rs.id='act-rec';const ez=ENT.find(e=>/Zonas de potencia/.test(e.textContent));if(ez)ez.id='act-ent';gs.id='act-mar';
    if(TOPB){const nv=document.createElement('div');nv.className='wrap actnav';nv.innerHTML='<button type="button" id="actback">← Volver al feed</button><span class="actchips"><button type="button" data-go="act-rec">Recorrido</button><button type="button" data-go="act-ent">Entreno</button><button type="button" data-go="act-mar">Marchas</button></span>';TOPB.insertBefore(nv,TOPB.firstChild);
     nv.addEventListener('click',e=>{if(e.target.closest('#actback')){show('feed');window.scrollTo({top:0});return}const g=e.target.closest('[data-go]');const t=g&&document.getElementById(g.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})}}
-  let t0='feed';try{t0=localStorage.getItem('entrenos-tab')||'feed'}catch(e){}show(t0);
+  show('feed');
   {let mg=null;try{mg=localStorage.getItem('entrenos-fold-ent')}catch(e){}if(!mg){for(const [cd,t] of TG)if(ENT.some(e=>e.contains(cd))){const k=(cd.querySelector('.khd')||{}).textContent||'';t(/marcha/i.test(k))}try{localStorage.setItem('entrenos-fold-ent','1')}catch(e){}}
    let m2=null;try{m2=localStorage.getItem('entrenos-fold-mar')}catch(e){}if(!m2){for(const [cd,t] of TG)if(gs.contains(cd))t(false);try{localStorage.setItem('entrenos-fold-mar','1')}catch(e){}}
    let m3=null;try{m3=localStorage.getItem('entrenos-fold-gc')}catch(e){}if(!m3){for(const [cd,t] of TG)if(cd.id==='gccard'||cd.id==='prcard')t(false);try{localStorage.setItem('entrenos-fold-gc','1')}catch(e){}}
