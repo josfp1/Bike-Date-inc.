@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.8";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.8"></script>
-<script src="bikedate-runtime.js?v=3.8"></script>
-<script src="basemap-online.js?v=3.8"></script>
+<script>/*BDV*/(function(){var V="3.9";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.9"></script>
+<script src="bikedate-runtime.js?v=3.9"></script>
+<script src="basemap-online.js?v=3.9"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -72,6 +72,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;
 .fdh{padding:14px 16px 4px}.fdh small{display:block;color:var(--mut);font-size:.78rem}
 .fdh{position:relative}.fdh h3{margin:2px 0 0;font-size:1.2rem;line-height:1.25;padding-right:36px}
 .fdren{position:absolute;right:10px;top:10px;min-height:32px;min-width:32px;padding:0;border-radius:8px;border:1px solid transparent;background:none;color:var(--mut);font-size:1rem;cursor:pointer}.fdren:hover,.fdren:focus-visible{border-color:var(--line);color:var(--ink)}
+.fddel{position:absolute;right:46px;top:10px;min-height:32px;min-width:32px;padding:0 6px;border-radius:8px;border:1px solid transparent;background:none;color:var(--mut);font-size:.95rem;cursor:pointer}.fddel:hover,.fddel:focus-visible{border-color:var(--line);color:#d33}.fddel[data-arm]{border-color:#d33;background:#d33;color:#fff;font-size:.8rem;font-weight:600}
+.fdh .fdren{right:10px}.fdh h3{padding-right:84px!important}
 .fdrin{width:100%;font:inherit;font-size:1.1rem;font-weight:600;padding:4px 8px;margin-top:2px;border:1px solid #fc4c02;border-radius:8px;background:var(--card);color:var(--ink);box-sizing:border-box}
 .fdm{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .fdm>div{padding:7px 4px 8px;text-align:center;border-left:1px solid var(--line);min-width:0}.fdm>div:first-child{border-left:0}
@@ -147,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.8 · solo Drive</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.9 · solo Drive</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -2624,7 +2626,7 @@ async function routeOf(id){const r=ST.rows.find(x=>x[0]===id);if(!r)return null;
 document.addEventListener('en-render',()=>{try{const a=EN.S.acts[EN.S.cur],h=$('#aname');if(!h)return;if(a&&a.fid&&ST.names[a.fid]){a.name=ST.names[a.fid];h.textContent=a.name}
   let b=$('#aren');if(!b){b=document.createElement('button');b.type='button';b.id='aren';b.textContent='✎';b.title='Renombrar actividad';b.setAttribute('aria-label','Renombrar actividad');b.style.cssText='margin-left:10px;min-height:32px;min-width:32px;padding:0;border-radius:8px;font-size:1rem';h.after(b);b.addEventListener('click',async()=>{const A=EN.S.acts[EN.S.cur];if(!A||!A.fid)return;const v=prompt('Nuevo nombre de la actividad',A.name||'');if(v&&v.trim()){await renameAct(A.fid,v);A.name=v.trim();$('#aname').textContent=A.name}})}
   b.hidden=!(a&&a.fid)}catch(e){}});
-EN.DRV={on:()=>MODE!=='strava',ready:()=>ST.rows.length>0,metas,disc:typeOf,sel,setType,ensure,errText:ferr,route:routeOf,open:openFit,rename:renameAct};
+EN.DRV={on:()=>MODE!=='strava',ready:()=>ST.rows.length>0,metas,disc:typeOf,sel,setType,ensure,errText:ferr,route:routeOf,open:openFit,rename:renameAct,remove:id=>{ST.hide.add(String(id));saveHide();mergeRows();fillYears();render();EN.changed&&EN.changed();document.dispatchEvent(new Event('en-src'))},hiddenN:()=>ST.hide.size,restore:()=>{ST.hide.clear();saveHide();mergeRows();fillYears();render();EN.changed&&EN.changed();document.dispatchEvent(new Event('en-src'))}};
 
 /* ---------- selector de fuente ---------- */
 function setMode(m){MODE=m;try{localStorage.setItem('entrenos-src',m)}catch(e){}
@@ -2952,7 +2954,7 @@ async function pump(){const ob=OB();if(!ob||!ob.isConnected())return;while(busy<
 const IO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){IO.unobserve(e.target);enqueue(e.target)}},{rootMargin:'300px'}):null;
 function card(m){const d=pd(m.start_local),s=m.summary||{},virt=m.sport_type==='VirtualRide';IDX.set(String(m.id),m);
   const dk=(s.distance||0)/1000,mt=s.moving_time||0,vm=mt>0?dk/(mt/3600):0,P=m.w>0;
-  return'<article class="fdc" tabindex="0" data-open="'+esc(m.id)+'"><div class="fdh"><small>'+esc(fD(d))+' · '+(virt?'Ciclismo virtual':'Ciclismo')+'</small><h3>'+esc(m.name||'Salida')+'</h3><button type="button" class="fdren" data-ren="'+esc(m.id)+'" title="Renombrar actividad" aria-label="Renombrar actividad">✎</button></div>'+
+  return'<article class="fdc" tabindex="0" data-open="'+esc(m.id)+'"><div class="fdh"><small>'+esc(fD(d))+' · '+(virt?'Ciclismo virtual':'Ciclismo')+'</small><h3>'+esc(m.name||'Salida')+'</h3><button type="button" class="fddel" data-del="'+esc(m.id)+'" title="Quitar actividad" aria-label="Quitar actividad">🗑</button><button type="button" class="fdren" data-ren="'+esc(m.id)+'" title="Renombrar actividad" aria-label="Renombrar actividad">✎</button></div>'+
    '<div class="fdm"><div><small>Distancia</small><b>'+nf(dk,1)+'<i>km</i></b></div><div><small>Desnivel</small><b>'+Math.round(s.elevation_gain||0)+'<i>m</i></b></div><div><small>Tiempo</small><b>'+fT(mt)+'</b></div><div class="vm"><small>Vel. media</small><b>'+(vm>0?nf(vm,1):'—')+'<i>km/h</i></b></div><div class="pw"><small>Potencia</small><b>'+(P?Math.round(m.w)+'<i>W</i>':'—')+'</b></div></div>'+
    (m.bike?'<div class="fdbk">Bici <b>'+esc(m.bike)+'</b></div>':'')+
    '<div class="fdmap" data-id="'+esc(m.id)+'"><canvas></canvas>'+(virt?'<span class="vt">Virtual</span>':'')+'</div></article>'}
@@ -2960,7 +2962,7 @@ function side(){const L=BASEL,now=new Date(),y=now.getFullYear(),mon=new Date(no
   let kmY=0,kmW=0;const days=Array(7).fill(0);for(const m of L){const d=pd(m.start_local),km=((m.summary||{}).distance||0)/1000;if(d.getFullYear()===y)kmY+=km;if(d>=mon){kmW+=km;days[(d.getDay()+6)%7]+=km}}
   const last=L[0];
   return'<div class="card" id="fdcats"><h3>Tipo de actividad</h3><div class="fdchips">'+CATS.map(c=>'<button type="button" data-cat="'+c[0]+'" aria-pressed="'+(CAT===c[0])+'">'+c[1]+'</button>').join('')+'</div></div><div class="card" id="fdsumm"><h3 style="margin-bottom:6px">Mis salidas</h3><div class="fdst"><div><b>'+L.length.toLocaleString('es-ES')+'</b><span>Actividades</span></div><div><b>'+nf(kmY,0)+'</b><span>km en '+y+'</span></div></div>'+
-   (last?'<p class="mut sm" style="margin:6px 0 0;font-size:.72rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Última: <b>'+esc(last.name||'Salida')+'</b> · '+esc(pd(last.start_local).toLocaleDateString('es-ES',{day:'numeric',month:'short'}))+'</p>':'')+'</div>'+
+   (last?'<p class="mut sm" style="margin:6px 0 0;font-size:.72rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Última: <b>'+esc(last.name||'Salida')+'</b> · '+esc(pd(last.start_local).toLocaleDateString('es-ES',{day:'numeric',month:'short'}))+'</p>':'')+(D()&&D().hiddenN&&D().hiddenN()?'<p class="mut sm" style="margin:6px 0 0;font-size:.72rem"><button type="button" id="fdrest" style="min-height:28px;padding:0 8px;font-size:.72rem">Restaurar quitadas ('+D().hiddenN()+')</button></p>':'')+'</div>'+
    '<div class="card" id="fdweek"><h3>Esta semana</h3><div class="fdst"><div><b>'+nf(kmW,0)+'</b><span>km</span></div></div><div class="fdwk">'+'LMXJVSD'.split('').map((c,i)=>'<span>'+c+'<i class="'+(days[i]>0?'on':'')+'">'+(days[i]>0?Math.round(days[i]):'')+'</i></span>').join('')+'</div></div>'+
    '<div id="fdgoal"></div>'}
 let GOC=null;const STASH=document.createElement('div');STASH.hidden=true;document.body.appendChild(STASH);
@@ -3007,6 +3009,8 @@ wrap.addEventListener('click',async e=>{
   if(e.target.closest('#fdup')){try{const ob=OB();if(ob&&!ob.isConnected())await ob.getToken();document.getElementById('ffit')?.click()}catch(x){}return}
   if(e.target.closest('#fdnew')){try{const ob=OB();if(ob&&!ob.isConnected())await ob.getToken();document.getElementById('fnew')?.click()}catch(x){}return}
   if(e.target.closest('#fdgo')){const ob=OB();try{if(ob&&!ob.isConnected())await ob.getToken();document.getElementById('fsync')?.click()}catch(x){}return}
+  const db=e.target.closest('[data-del]');if(db){e.stopPropagation();if(db.dataset.arm){clearTimeout(db._t);D()&&D().remove&&D().remove(db.dataset.del);return}db.dataset.arm='1';db.textContent='¿Quitar?';clearTimeout(db._t);db._t=setTimeout(()=>{delete db.dataset.arm;db.textContent='🗑'},3500);return}
+  if(e.target.closest('#fdrest')){D()&&D().restore&&D().restore();return}
   const rb=e.target.closest('[data-ren]');if(rb){e.stopPropagation();const art=rb.closest('.fdh'),h=art&&art.querySelector('h3');if(!h||art.querySelector('input'))return;const id=rb.dataset.ren,old=h.textContent,inp=document.createElement('input');inp.type='text';inp.value=old;inp.maxLength=120;inp.className='fdrin';inp.setAttribute('aria-label','Nuevo nombre');h.replaceWith(inp);rb.hidden=true;inp.focus();inp.select();
     let done=false;const fin=async ok=>{if(done)return;done=true;const v=inp.value.trim();if(ok&&v&&v!==old&&D()&&D().rename){await D().rename(id,v)}else{const h2=document.createElement('h3');h2.textContent=old;inp.replaceWith(h2);rb.hidden=false}};
     inp.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.key==='Enter'){ev.preventDefault();fin(true)}else if(ev.key==='Escape'){fin(false)}});inp.addEventListener('click',ev=>ev.stopPropagation());inp.addEventListener('blur',()=>fin(true));return}
