@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.7";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.7"></script>
-<script src="bikedate-runtime.js?v=3.7"></script>
-<script src="basemap-online.js?v=3.7"></script>
+<script>/*BDV*/(function(){var V="3.8";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.8"></script>
+<script src="bikedate-runtime.js?v=3.8"></script>
+<script src="basemap-online.js?v=3.8"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -147,7 +147,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.7 · solo Drive</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.8 · solo Drive</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -2575,12 +2575,15 @@ async function uploadFit(file){if(NB.busy)return;NB.busy=true;$('#ffit').disable
 
 async function scanNuevas(){if(NB.busy)return;NB.busy=true;$('#fnew').disabled=true;$('#fnl').hidden=true;nst('');
   try{if(!ST.rows.length){nst('Leyendo primero tu historial de Drive…');const r=await ensure(false);if(!r.ok)throw r.err}
-    nst('Mirando la carpeta «nuevas»…');await ensureIds();const f0=await findNuevas();
-    if(!f0){nst('No existe la carpeta «nuevas» dentro de «Bike Date FIT». Créala y deja ahí tus FIT.');return}
-    const L=jsonOf(await dcall('search_files',{query:"parentId = '"+q1(f0.id)+"' and trashed = false",excludeContentSnippets:true,pageSize:1000},false)).files||[];
+    nst('Mirando las carpetas de entrada de tu Drive…');await ensureIds();
+    /* «nuevas» y cualquier otra carpeta dentro de «Bike Date FIT» (salvo «activities»), hasta 2 niveles: p. ej. la que crea FitnessSyncer */
+    const SKIP=/^(activities|cache|heat)$/i,ids=[],names={},qd=async pid=>jsonOf(await dcall('search_files',{query:"parentId = '"+q1(pid)+"' and mimeType = 'application/vnd.google-apps.folder' and trashed = false",excludeContentSnippets:true,pageSize:200},false)).files||[];
+    for(const f1 of await qd(ST.fid)){if(SKIP.test(f1.title||''))continue;ids.push(f1.id);names[f1.id]=f1.title;for(const f2 of await qd(f1.id)){ids.push(f2.id);names[f2.id]=f1.title+'/'+f2.title}}
+    if(!ids.length){nst('No hay carpetas de entrada dentro de «Bike Date FIT». Crea «nuevas» (o la que use FitnessSyncer) y deja ahí tus FIT.');return}
+    const L=[];for(const id of ids){const fl=jsonOf(await dcall('search_files',{query:"parentId = '"+q1(id)+"' and trashed = false",excludeContentSnippets:true,pageSize:1000},false)).files||[];for(const x of fl)if(!/folder/.test(x.mimeType||''))L.push(x)}
     const known=new Set(ST.csv.concat(ST.extra).map(r=>String(r[10]||'').split('/').pop().toLowerCase()).filter(Boolean));
     const cand=L.filter(x=>/\.fit(\.gz)?$/i.test(x.title||'')&&!known.has(String(x.title).toLowerCase()));
-    if(!cand.length){nst('Sin novedades: '+L.length+' archivo'+(L.length===1?'':'s')+' en «nuevas», todos ya están en tu lista.');return}
+    if(!cand.length){nst('Sin novedades: '+L.length+' archivo'+(L.length===1?'':'s')+' en '+ids.length+' carpeta'+(ids.length===1?'':'s')+' ('+[...new Set(Object.values(names))].slice(0,4).join(', ')+'), todos ya están en tu lista.');return}
     let add=0,dup=0,bad=0;
     for(let i=0;i<cand.length;i++){const c=cand[i];nst('Leyendo FIT nuevos… '+(i+1)+' de '+cand.length);
       try{const res=await dcall('download_file_content',{fileId:c.id},false),bytes=getBytes(res,'fit');
