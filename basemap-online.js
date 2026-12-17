@@ -17,6 +17,7 @@
   const lngOf = (x, z) => x / (1 << z) * 360 - 180;
   const latOf = (y, z) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / (1 << z)))) / RAD;
 
+  let TOK = 0, TERR = 0;
   function tile(z, x, y, dk) {
     const n = 1 << z; x = ((x % n) + n) % n;
     if (y < 0 || y >= n) return null;
@@ -24,8 +25,8 @@
     let e = TC.get(url);
     if (!e) {
       e = { ok: false, im: new Image() };
-      e.im.onload = () => { e.ok = true; notify(); };
-      e.im.onerror = () => { e.err = true; };
+      e.im.onload = () => { e.ok = true; TOK++; notify(); };
+      e.im.onerror = () => { e.err = true; TERR++; if (!TOK && TERR >= 4) { for (const el of document.querySelectorAll('.mapst')) { el.textContent = 'No se están descargando las teselas del mapa (OpenStreetMap). Revisa la conexión, un bloqueador de anuncios o un cortafuegos que bloquee tile.openstreetmap.org.'; el.hidden = false; } } };
       e.im.src = url; TC.set(url, e);
       if (TC.size > 500) TC.delete(TC.keys().next().value);
     }
