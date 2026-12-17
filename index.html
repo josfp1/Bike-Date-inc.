@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.26";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.26"></script>
-<script src="bikedate-runtime.js?v=3.26"></script>
-<script src="basemap-online.js?v=3.26"></script>
+<script>/*BDV*/(function(){var V="3.27";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.27"></script>
+<script src="bikedate-runtime.js?v=3.27"></script>
+<script src="basemap-online.js?v=3.27"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.26</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.27</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -503,6 +503,10 @@ tr.busy td{opacity:.5}
   .golab{display:flex;gap:4px}.golab span{flex:1;text-align:center;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden}
   .goin{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0}.goin div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.goin b{width:100%}
   .goin label{display:flex;gap:6px;align-items:center;font-size:14px}.goin input{width:90px;min-height:40px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:right;font:inherit}
+  .gotyp{display:flex;gap:10px;align-items:flex-end;height:112px;margin:14px 0 0}.gotyp .t{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+  .gotyp .t b{font-size:12px;font-weight:600;white-space:nowrap}.gotyp .t i{display:block;width:100%;border-radius:5px 5px 0 0;min-height:2px}.gotyp .t.e b{color:var(--mut);font-weight:400}
+  .gotyl{display:flex;gap:10px}.gotyl span{flex:1;text-align:center;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gotyp .k-road i{background:light-dark(#3657d0,#5a78e8)}.gotyp .k-gravel i{background:light-dark(#b97d00,#d99a00)}.gotyp .k-mtb i{background:light-dark(#0e8f80,#2cc4b0)}.gotyp .k-virtual i{background:light-dark(#7a5bd0,#9b84e8)}
   @media(max-width:520px){.gohist .c small{display:none}}
   </style>
   <div class="goctl"><div class="seg" id="gotab" role="group" aria-label="Periodo"><button data-p="w" aria-pressed="true">Semana</button><button data-p="m" aria-pressed="false">Mes</button><button data-p="y" aria-pressed="false">Año</button></div>
@@ -1782,6 +1786,10 @@ function renderGO(){const E=G();if(!E)return;const o=$('#goout'),p=goSel,PN={w:'
  const ts=L.map(a=>new Date(a.start_local).getTime()).filter(isFinite),earliest=ts.length?Math.min(...ts):Date.now(),C=cols.filter(x=>addP(p,x.a,1).getTime()>earliest);
  const g=+GO[p][goMet]||0,mx=(Math.max(g,...C.map(x=>x.v))*1.15)||1,lab=x=>p==='w'?x.a.toLocaleDateString('es-ES',{day:'numeric',month:'short'}):p==='m'?x.a.toLocaleDateString('es-ES',{month:'short'}):"'"+String(x.a.getFullYear()).slice(2),fv=v=>goMet==='km'?fk(v):fh(v);
  h+='<div class="gohist">'+(g?'<div class="gl" style="bottom:'+(g/mx*100).toFixed(1)+'%"></div>':'')+C.map(x=>'<div class="c'+(x.now?' now':'')+'" title="'+E.esc(lab(x))+': '+fv(x.v)+(goMet==='km'?' km':' h')+'"><small>'+fv(x.v)+'</small><i class="'+(g&&x.v>=g?'ok':'')+'" style="height:'+(x.v/mx*88).toFixed(1)+'%"></i></div>').join('')+'</div><div class="golab">'+C.map(x=>'<span>'+E.esc(lab(x))+'</span>').join('')+'</div>';
+ {const TY=[['virtual','Zwift'],['road','Carretera'],['gravel','Gravel'],['mtb','MTB']],A={};for(const k of TY)A[k[0]]={km:0,h:0};
+  for(const a of L){const d=new Date(a.start_local);if(isNaN(d)||d<s||d>=e)continue;let k='road';try{k=window.ENDISC?window.ENDISC(a):'road'}catch(x){}if(!A[k])k=/Virtual/.test(a.sport_type||'')?'virtual':'road';const sm=a.summary||{};A[k].km+=(+sm.distance||0)/1000;A[k].h+=(+sm.moving_time||0)/3600}
+  const mxT=Math.max(...TY.map(k=>A[k[0]][goMet]))||1;
+  h+='<h5 style="margin:14px 0 0;font-size:13px;font-weight:600">Por tipo de actividad · '+(p==='w'?'semana':p==='m'?'mes':'año')+' · '+(goMet==='km'?'km':'tiempo')+'</h5><div class="gotyp">'+TY.map(k=>{const v=A[k[0]][goMet];return'<div class="t k-'+k[0]+(v>0?'':' e')+'" title="'+k[1]+': '+fv(v)+(goMet==='km'?' km':' h')+'"><b>'+(v>0?(goMet==='km'?fk(v)+' km':fHM(v)):'—')+'</b><i style="height:'+(v/mxT*80).toFixed(1)+'%"></i></div>'}).join('')+'</div><div class="gotyl">'+TY.map(k=>'<span>'+k[1]+'</span>').join('')+'</div>'}
  h+='<p class="mut sm" style="margin:8px 0 0">Cuentan tus salidas en bici'+(GO.virt!==false?' (rodillo incluido)':'')+'. En las barras, la raya negra marca dónde deberías ir hoy para cumplir. En el historial, verde = objetivo cumplido; línea discontinua = objetivo actual'+(p==='y'&&!(E.SP.all||ALL)?'. Para ver años anteriores, usa «Mis FIT» (todo tu historial de Drive) o pulsa «Cargar estadísticas» en la tarjeta de bicis':'')+'.</p>';
  o.innerHTML=h}
 $('#gotab').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){goSel=b.dataset.p;renderGO()}});
