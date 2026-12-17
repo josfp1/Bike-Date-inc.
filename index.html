@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.27";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.27"></script>
-<script src="bikedate-runtime.js?v=3.27"></script>
-<script src="basemap-online.js?v=3.27"></script>
+<script>/*BDV*/(function(){var V="3.28";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.28"></script>
+<script src="bikedate-runtime.js?v=3.28"></script>
+<script src="basemap-online.js?v=3.28"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.27</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.28</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -1805,7 +1805,8 @@ $('#bssort').addEventListener('change',()=>{BSS={k:$('#bssort').value,dir:-1};re
 $('#bsout').addEventListener('click',e=>{if(e.target.closest('a,select'))return;const b=e.target.closest('.bsh');if(!b){const tr=e.target.closest('tr[data-bk]');if(tr){BSX=BSX===tr.dataset.bk?null:tr.dataset.bk;renderBS();if(BSX)requestAnimationFrame(()=>{const x=$('.bsx');x&&x.scrollIntoView({behavior:'smooth',block:'nearest'})})}return}const k=b.dataset.k;if(BSS.k===k)BSS.dir=-BSS.dir;else BSS={k,dir:(k==='b'||k==='d')?1:-1};if([...$('#bssort').options].some(o=>o.value===k))$('#bssort').value=k;renderBS()});
 $('#bsret').addEventListener('change',e=>{BSF.ret=e.target.checked;renderBS()});$('#bsvirt').addEventListener('change',e=>{BSF.virt=e.target.checked;renderBS()});
 document.addEventListener('en-render',renderBS);document.addEventListener('en-src',()=>{BSX=null;renderBS()});
-const splSave=()=>{try{localStorage.setItem('entrenos-bsplit',JSON.stringify(SPL))}catch(e){}try{if(COL)COL.doc('bsplit').set({j:JSON.stringify(SPL)}).catch(()=>{})}catch(e){}};
+window.BDSPL={get:()=>SPL,set:o=>{SPL=o&&typeof o==='object'?o:{};try{localStorage.setItem('entrenos-bsplit',JSON.stringify(SPL))}catch(e){}}};
+const splSave=()=>{window.EN&&EN.pTouch&&EN.pTouch();try{localStorage.setItem('entrenos-bsplit',JSON.stringify(SPL))}catch(e){}try{if(COL)COL.doc('bsplit').set({j:JSON.stringify(SPL)}).catch(()=>{})}catch(e){}};
 const bssRead=()=>{if(!SPD||!$('#bssf'))return;SPD.first=$('#bssf').value;const ds=[...document.querySelectorAll('#bsout .bssd')],ts=[...document.querySelectorAll('#bsout .bsst')];SPD.cuts=ds.map((x,i)=>({from:x.value,t:ts[i].value}))};
 $('#bsout').addEventListener('click',e=>{const ad=e.target.closest('#bssadd'),sv=e.target.closest('#bsssave'),dl=e.target.closest('#bssdel'),rm=e.target.closest('.bssx');if(!ad&&!sv&&!dl&&!rm)return;
  if(ad){bssRead();const l=SPD.cuts.length?SPD.cuts[SPD.cuts.length-1].t:SPD.first;SPD.cuts.push({from:'',t:l==='gravel'?'road':'gravel'});renderBS();return}
@@ -2670,7 +2671,7 @@ const pLocalDefault=()=>Object.keys(PD).every(k=>+EN.cfg[k]===PD[k])&&!Object.ke
 function pTouch(){if(PSYNC)return;PT=Date.now();try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}clearTimeout(pTm);pTm=setTimeout(()=>{pushProf().catch(()=>{})},2500)}
 async function pFind(){await ensureIds();if(!ST.fid)return null;const r=jsonOf(await dcall('search_files',{query:"title = '"+PF+"' and parentId = '"+q1(ST.fid)+"' and trashed = false",excludeContentSnippets:true,pageSize:2},false));return(r.files||[])[0]||null}
 async function pushProf(){const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return;const f=await pFind(),t=PT||Date.now();
-  const body=JSON.stringify({v:1,t,cfg:EN.cfg,names:ST.names,hide:[...ST.hide],bt:ST.bt}),b64=b64enc(new TextEncoder().encode(body));
+  const body=JSON.stringify({v:1,t,cfg:EN.cfg,names:ST.names,hide:[...ST.hide],bt:ST.bt,spl:window.BDSPL?window.BDSPL.get():{}}),b64=b64enc(new TextEncoder().encode(body));
   if(f)await dcall('update_file',{fileId:f.id,contentMimeType:'application/json',base64Content:b64},false);else await dcall('create_file',{title:PF,parentId:ST.fid,contentMimeType:'application/json',base64Content:b64,disableConversionToGoogleType:true},false);
   PT=t;try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}}
 async function pullProf(){if(PSYNC)return;const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return;PSYNC=true;
@@ -2682,7 +2683,7 @@ async function pullProf(){if(PSYNC)return;const ob=window.BIKEDATE_ONLINE;if(!ob
       if(!PT&&!pLocalDefault()){await pushProf();return}
       PSYNC=true;
       for(const k of Object.keys(PD)){const v=+(R.cfg||{})[k];if(v>0){EN.cfg[k]=v;const el=document.getElementById(k);if(el)el.value=v}}
-      EN.saveCfg&&EN.saveCfg();ST.names=R.names&&typeof R.names==='object'?R.names:{};ST.hide=new Set((R.hide||[]).map(String));ST.bt=R.bt&&typeof R.bt==='object'?R.bt:{};
+      EN.saveCfg&&EN.saveCfg();ST.names=R.names&&typeof R.names==='object'?R.names:{};ST.hide=new Set((R.hide||[]).map(String));ST.bt=R.bt&&typeof R.bt==='object'?R.bt:{};if(window.BDSPL&&R.spl&&typeof R.spl==='object')window.BDSPL.set(R.spl);
       PT=R.t;try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}
       try{const c=await dbInit();if(c){await c.doc('names').set({j:JSON.stringify(ST.names)});await c.doc('hidden').set({j:JSON.stringify([...ST.hide])});await c.doc('btype').set({j:JSON.stringify(ST.bt)})}}catch(e){}
       PSYNC=false;mergeRows();fillYears();render();changed();try{EN.renderAll()}catch(e){}
