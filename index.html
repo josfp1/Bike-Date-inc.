@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.49";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.49"></script>
-<script src="bikedate-runtime.js?v=3.49"></script>
-<script src="basemap-online.js?v=3.49"></script>
+<script>/*BDV*/(function(){var V="3.50";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.50"></script>
+<script src="bikedate-runtime.js?v=3.50"></script>
+<script src="basemap-online.js?v=3.50"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.49</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.50</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -1610,7 +1610,7 @@ function renderBS(){const E=G();if(!E)return;const o=$('#bsout'),bl=$('#bsload')
    return'<div><span>'+DN[d]+'</span><b>'+E.f0(t.km)+' km · '+t.n+' salidas</b><em>'+E.f1(t.t?t.km/(t.t/3600):NaN)+' km/h · '+E.f0(t.km?t.el/t.km:NaN)+' m/km'+(best?' · más rápida: '+E.esc(best.b):'')+'</em></div>'}).join('')+'</div>'}
  else h+=pod.length?'<div class="bspod">'+pod.map((r,i)=>'<div><span>'+(i+1)+'ª más rápida (mín. 10 salidas)</span><b>'+E.esc(r.b)+'</b><em>'+E.f1(r.v)+' km/h · '+E.f0(r.elkm)+' m de desnivel por km · '+r.n+' salidas</em></div>').join('')+'</div>':'';
  h+='<div class="scroll"><table class="bst"><thead><tr><th>#</th>'+BCOLS.map(c=>'<th aria-sort="'+(BSS.k===c[0]?(BSS.dir<0?'descending':'ascending'):'none')+'"><button class="bsh" data-k="'+c[0]+'" title="Ordenar por '+c[1]+'">'+c[1]+(BSS.k===c[0]?(BSS.dir<0?' ▼':' ▲'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+
-  R.map((r,i)=>'<tr class="click'+(r.b===BSX?' on':'')+'" data-bk="'+E.esc(r.b)+'" tabindex="0" title="Ver sus salidas"><td>'+(i+1)+'</td><td class="bn">'+E.esc(r.b)+'<span class="bb"><i style="width:'+((isFinite(r[bk])?r[bk]:0)/mx*100).toFixed(1)+'%"></i></span></td><td>'+(DRV()&&r.d!=='virtual'&&r.b!=='Sin bici asignada'&&!spN(SPL[r.base])?DRV().sel(r.base):(DN[r.d]||''))+'</td><td>'+r.n+'</td><td>'+E.f0(r.km)+'</td><td>'+E.f0(r.t/3600)+'</td><td>'+E.f0(r.el)+' m</td><td>'+E.f1(r.elkm)+'</td><td>'+E.f1(r.v)+'</td><td>'+(isFinite(r.w)?E.f0(r.w)+'<small> ('+r.wn+')</small>':'—')+'</td><td>'+E.f0(r.max)+' km</td><td>'+E.esc(fd(r.last))+'</td></tr>').join('')+'</tbody></table></div>';
+  R.map((r,i)=>'<tr class="click'+(r.b===BSX?' on':'')+'" data-bk="'+E.esc(r.b)+'" tabindex="0" title="Ver sus salidas"><td>'+(i+1)+'</td><td class="bn">'+E.esc(r.b)+'<span class="bb"><i style="width:'+((isFinite(r[bk])?r[bk]:0)/mx*100).toFixed(1)+'%"></i></span></td><td>'+(DN[r.d]||'')+'</td><td>'+r.n+'</td><td>'+E.f0(r.km)+'</td><td>'+E.f0(r.t/3600)+'</td><td>'+E.f0(r.el)+' m</td><td>'+E.f1(r.elkm)+'</td><td>'+E.f1(r.v)+'</td><td>'+(isFinite(r.w)?E.f0(r.w)+'<small> ('+r.wn+')</small>':'—')+'</td><td>'+E.f0(r.max)+' km</td><td>'+E.esc(fd(r.last))+'</td></tr>').join('')+'</tbody></table></div>';
  if(BSX){const A=SRC().filter(m=>bsOk(m)&&(bkK(m)||'Sin bici asignada')===BSX).sort((a,b)=>String(b.start_local).localeCompare(String(a.start_local))),nob=BSX==='Sin bici asignada';
   const bse=(R.find(r=>r.b===BSX)||{}).base||BSX,cur=spN(SPL[bse]),opt=v=>Object.keys(TLX).map(k=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+TLX[k]+'</option>').join(''),pe=SRC().filter(m=>bkOf(m)===bse).map(m=>String(m.start_local).slice(0,10)).sort();
   if(!SPD||SPD.base!==bse)SPD={base:bse,first:cur?cur.first:'gravel',cuts:cur?cur.cuts.map(c=>({from:c.from,t:c.t})):[]};
