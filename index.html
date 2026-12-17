@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.17";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.17"></script>
-<script src="bikedate-runtime.js?v=3.17"></script>
-<script src="basemap-online.js?v=3.17"></script>
+<script>/*BDV*/(function(){var V="3.18";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.18"></script>
+<script src="bikedate-runtime.js?v=3.18"></script>
+<script src="basemap-online.js?v=3.18"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.17 · solo Drive</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.18 · solo Drive</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -740,10 +740,17 @@ $('.mapz').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(
  else if(z==='seg'&&window.SVHL){const h=window.SVHL,P=MP0.R.filter(p=>isFinite(p[3])&&p[3]>=h.t0&&p[3]<=h.t1);if(P.length>1){fitTo(P,MP0.X0,MP0.Y0,W,H);rd()}}});
 
 $('#aibtn').addEventListener('click',async()=>{const out=$('#aiout'),b=$('#aibtn');if(!CUR)return;out.textContent='Pensando…';b.disabled=true;
- try{const s=await window.claude.use('sample');if(!s){out.textContent='Esto solo funciona al abrir la app desde claude.ai.';return}
+ try{const s=await window.claude.use('sample');
   const E=G(),{a,o,m,F,load}=CUR,n=v=>isFinite(v)?Math.round(v):null;
   const d={salida:{nombre:a.name,fecha:a.date.toISOString().slice(0,10),tipo:a.sport,min_movimiento:n(o.mov/60),km:n(o.dist*10)/10,desnivel_m:n(o.gain),np_w:n(o.np),tss:n(o.tss),fc_media:n(o.hAvg),fc_max:n(o.hMax),carga:n(load),temperatura_c:m&&m.weather?m.weather.temperature:null},atleta:{ftp_w:E.cfg.ftp,fc_max:E.cfg.hrmax,peso_kg:E.cfg.kg},forma:F?{fitness:n(F.last.c),fatiga:n(F.last.a),forma:n(F.last.t),carga_ultimos_7_dias:F.loads}:null};
   const p='Eres un entrenador de ciclismo. Responde en español de España, con tono cercano y un máximo de 250 palabras, en tres apartados cortos: 1) Análisis de la salida, 2) Alimentación e hidratación post-entreno (con cantidades según su peso), 3) Plan para los próximos 3 días con potencias según su FTP. Usa solo estos datos y di cuándo algo es una estimación. No añadas avisos médicos ni recomendaciones de consultar a un médico o profesional.\n\nDatos: '+JSON.stringify(d);
+  if(!s){/* versión online: sin Claude integrado → se prepara la pregunta para pegarla en Claude */
+   out.textContent='';const ta=document.createElement('textarea');ta.readOnly=true;ta.value=p;ta.rows=7;ta.style.cssText='width:100%;box-sizing:border-box;font:inherit;font-size:.8rem;margin:8px 0';ta.setAttribute('aria-label','Pregunta para Claude');
+   const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center';
+   const bc=document.createElement('button');bc.type='button';bc.textContent='Copiar';const ba=document.createElement('a');ba.href='https://claude.ai/new';ba.target='_blank';ba.rel='noopener';ba.textContent='Abrir Claude y pegar';ba.className='btn';ba.style.cssText='padding:8px 12px;border:1px solid currentColor;border-radius:8px;text-decoration:none;color:inherit';
+   const hint=document.createElement('span');hint.className='mut sm';hint.textContent='Esta versión no tiene Claude integrado: copia la pregunta (ya lleva los datos de la salida) y pégala en Claude.';
+   const cp=async()=>{try{await navigator.clipboard.writeText(p)}catch(e){ta.select();try{document.execCommand('copy')}catch(x){}}bc.textContent='Copiado ✓';setTimeout(()=>bc.textContent='Copiar',2500)};
+   bc.onclick=cp;ba.onclick=()=>{cp()};row.append(bc,ba);out.append(hint,ta,row);cp();return}
   await s(p,{onText:r=>{out.textContent=r.text}})
  }catch(e){out.textContent=e&&e.code==='not_granted'?'Has rechazado el permiso para consultar a Claude.':e&&e.code==='rate_limited'?'Demasiadas peticiones seguidas. Prueba en un minuto.':'No se pudo obtener el análisis. Inténtalo de nuevo.'}finally{b.disabled=false}});
 })();
