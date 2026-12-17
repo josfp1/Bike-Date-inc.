@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.41";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.41"></script>
-<script src="bikedate-runtime.js?v=3.41"></script>
-<script src="basemap-online.js?v=3.41"></script>
+<script>/*BDV*/(function(){var V="3.42";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.42"></script>
+<script src="bikedate-runtime.js?v=3.42"></script>
+<script src="basemap-online.js?v=3.42"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.41</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.42</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -237,7 +237,7 @@ tr.busy td{opacity:.5}
   <div class="catbar" id="catbar" role="group" aria-label="Categoría de salida" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0"><span class="mut sm">Categoría</span></div>
   <div class="sbar stel"><h2>Actividades en Strava</h2><div class="ctl"><input type="checkbox" id="svirt" hidden><button id="svirtb" class="vchip" aria-pressed="false" title="Mostrar u ocultar las salidas virtuales (Zwift)">Ocultar Zwift</button><button id="sref">Actualizar</button></div></div>
   <div class="ssearch stel"><input id="sq" type="search" placeholder="Buscar salida por nombre" aria-label="Buscar por nombre"><button id="sfbtn" aria-expanded="false" aria-controls="sfpan">Filtros</button><button id="sgo">Buscar</button><label class="drop" title="Cargar archivos .FIT desde tu dispositivo"><input type="file" id="file" accept=".fit,.gz" multiple>Cargar .FIT</label><button id="sclr" hidden>Quitar</button></div>
-  <div class="sfpan stel" id="sfpan" hidden><input id="sz" type="search" placeholder="Sale de (población)" aria-label="Población de salida"><input id="sp" type="search" placeholder="Pasa por (población)" aria-label="Población por la que pasa el recorrido"><select id="szr" aria-label="Distancia al centro de la población"><option value="1">Pasa a 1 km del centro</option><option value="2" selected>Pasa a 2 km del centro</option><option value="5">Pasa a 5 km del centro</option></select><select id="sbk" aria-label="Bicicleta"><option value="">Bicicleta</option></select><select id="stype" aria-label="Tipo de actividad"><option value="">Tipo de recorrido</option><option value="road">Carretera</option><option value="gravel">Gravel</option><option value="mtb">MTB</option><option value="virtual">Virtual Zwift</option></select><select id="syr" aria-label="Año"><option value="">Año</option></select><button id="sgo2" class="sgo2">Buscar con estos filtros</button><label id="onlylab" style="display:none"><input type="checkbox" id="onlyride" checked tabindex="-1" aria-hidden="true"></label></div>
+  <div class="sfpan stel" id="sfpan" hidden><input id="sz" type="search" placeholder="Sale de (población)" aria-label="Población de salida"><input id="sp" type="search" placeholder="Pasa por (población)" aria-label="Población por la que pasa el recorrido"><select id="szr" aria-label="Distancia al centro de la población"><option value="1">Pasa a 1 km del centro</option><option value="2" selected>Pasa a 2 km del centro</option><option value="5">Pasa a 5 km del centro</option></select><select id="sbk" aria-label="Bicicleta"><option value="">Bicicleta</option></select><select id="stype" aria-label="Tipo de actividad"><option value="">Tipo de recorrido</option><option value="road">Carretera</option><option value="gravel">Gravel</option><option value="mtb">MTB</option><option value="bikepacking">Bikepacking</option><option value="virtual">Virtual Zwift</option></select><select id="syr" aria-label="Año"><option value="">Año</option></select><button id="sgo2" class="sgo2">Buscar con estos filtros</button><label id="onlylab" style="display:none"><input type="checkbox" id="onlyride" checked tabindex="-1" aria-hidden="true"></label></div>
   <div class="acts" id="acts" aria-label="Salidas abiertas"></div>
   <div id="szinfo" class="stel"></div>
   <div id="sprog" class="stel" hidden role="status"><b id="sprogt"></b><div class="pbar"><i></i></div></div>
@@ -459,7 +459,7 @@ tr.busy td{opacity:.5}
   </style>
   <div class="bsctl"><select id="bsper" aria-label="Periodo"><option value="all">Todo el historial</option><option value="y">Este año</option><option value="12">Últimos 12 meses</option></select>
    <select id="bssort" aria-label="Ordenar"><option value="km">Ordenar por km</option><option value="v">por velocidad media</option><option value="n">por número de salidas</option><option value="el">por desnivel</option><option value="w">por potencia media</option></select>
-   <select id="bsdis" aria-label="Disciplina"><option value="">Todas las disciplinas</option><option value="road">Carretera</option><option value="gravel">Gravel / ciclocross</option><option value="mtb">MTB</option><option value="virtual">Virtual · Elite Avanti</option></select>
+   <select id="bsdis" aria-label="Disciplina"><option value="">Todas las disciplinas</option><option value="road">Carretera</option><option value="gravel">Gravel / ciclocross</option><option value="mtb">MTB</option><option value="bikepacking">Bikepacking</option><option value="virtual">Virtual · Elite Avanti</option></select>
    <button id="bstipos" type="button" title="Releer los tipos de recorrido de Strava (tipos-strava.json)">↻ Recalcular tipos</button>
    <label><input type="checkbox" id="bsret" checked> Bicis retiradas</label><label><input type="checkbox" id="bsvirt" checked> Rodillo / virtual (Zwift)</label>
    <button id="bsload">Cargar estadísticas</button><button id="bspow" hidden>Leer potencia media</button></div>
@@ -507,7 +507,7 @@ tr.busy td{opacity:.5}
   .gotyp{display:flex;gap:10px;align-items:flex-end;height:112px;margin:14px 0 0}.gotyp .t{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
   .gotyp .t b{font-size:12px;font-weight:600;white-space:nowrap}.gotyp .t i{display:block;width:100%;border-radius:5px 5px 0 0;min-height:2px}.gotyp .t.e b{color:var(--mut);font-weight:400}
   .gotyl{display:flex;gap:10px}.gotyl span{flex:1;text-align:center;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gotyp .k-road i{background:light-dark(#3657d0,#5a78e8)}.gotyp .k-gravel i{background:light-dark(#b97d00,#d99a00)}.gotyp .k-mtb i{background:light-dark(#0e8f80,#2cc4b0)}.gotyp .k-virtual i{background:light-dark(#7a5bd0,#9b84e8)}
+  .gotyp .k-road i{background:light-dark(#3657d0,#5a78e8)}.gotyp .k-gravel i{background:light-dark(#b97d00,#d99a00)}.gotyp .k-mtb i{background:light-dark(#0e8f80,#2cc4b0)}.gotyp .k-bikepacking i{background:light-dark(#c2410c,#fb923c)}.gotyp .k-virtual i{background:light-dark(#7a5bd0,#9b84e8)}
   @media(max-width:520px){.gohist .c small{display:none}}
   </style>
   <div class="goctl"><div class="seg" id="gotab" role="group" aria-label="Periodo"><button data-p="w" aria-pressed="true">Semana</button><button data-p="m" aria-pressed="false">Mes</button><button data-p="y" aria-pressed="false">Año</button></div>
@@ -1575,7 +1575,7 @@ const SRC=()=>{const D=DRV();if(D)return D.metas();const E=G();return E.SP.all||
 const VB='Elite Avanti',bkOf=m=>{if(m.sport_type==='VirtualRide')return VB;const b=DRV()?(m.bike||''):(BK[String(m.id)]||'');return b||(m.sport_type==='VirtualRide'?VB:'')};
 const ready=()=>{const D=DRV();return D?D.ready():BSL};
 const cmpBS=(a,b)=>{const k=BSS.k,x=a[k],y=b[k];if(typeof x==='string'||typeof y==='string'){const sx=k==='d'?(DN[x]||x||''):String(x||''),sy=k==='d'?(DN[y]||y||''):String(y||'');return sx.localeCompare(sy,'es')*BSS.dir||b.km-a.km}
- const fx=isFinite(x),fy=isFinite(y);if(!fx&&!fy)return 0;if(!fx)return 1;if(!fy)return-1;return(x-y)*BSS.dir};const BTYPE={},DN={road:'Carretera',gravel:'Gravel',mtb:'MTB',virtual:'Rodillo / virtual'};
+ const fx=isFinite(x),fy=isFinite(y);if(!fx&&!fy)return 0;if(!fx)return 1;if(!fy)return-1;return(x-y)*BSS.dir};const BTYPE={},DN={road:'Carretera',gravel:'Gravel',mtb:'MTB',bikepacking:'Bikepacking',virtual:'Rodillo / virtual'};
 let STY={};
 const styLoad=()=>fetch('tipos-strava.json?v='+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{STY=j||{};return Object.keys(STY).length-1}).catch(()=>-1);
 window.BDTIPOS=()=>styLoad().then(n=>{try{window.dispatchEvent(new Event('bd-tipos'))}catch(e){}return n});
@@ -1584,7 +1584,7 @@ styLoad();
 let OVR={};try{OVR=JSON.parse(localStorage.getItem('bd-disc-ovr')||'{}')||{}}catch(e){OVR={}}
 window.BDOVR={get:()=>OVR,set:o=>{OVR=o&&typeof o==='object'?o:{};try{localStorage.setItem('bd-disc-ovr',JSON.stringify(OVR))}catch(e){}}};
 const ovK=m=>String(m.start_local||'').slice(0,16);
-const disc=m=>{if(m.sport_type==='VirtualRide')return'virtual';{const ov=OVR[ovK(m)];if(ov==='road'||ov==='gravel'||ov==='mtb')return ov}{const sv=styOf(m);if(sv)return sv==='g'?'gravel':sv==='m'?'mtb':'road'}{const bd=(STY._b||{})[bkOf(m)];if(bd)return bd==='g'?'gravel':bd==='m'?'mtb':'road'}{const sp=spN(SPL[bkOf(m)]);if(sp){const d=String(m.start_local).slice(0,10);let t=sp.first;for(const c of sp.cuts){if(d>=c.from)t=c.t;else break}return t}}const D=DRV();if(D)return D.disc(m.bike);const ft=String(BTYPE[BK[String(m.id)]]||'').toLowerCase();if(ft==='road')return'road';if(ft==='gravel'||ft==='cross')return'gravel';if(ft==='mtb')return'mtb';if(/Gravel/.test(m.sport_type||''))return'gravel';if(/Mountain/.test(m.sport_type||''))return'mtb';return'road'};
+const disc=m=>{if(m.sport_type==='VirtualRide')return'virtual';{const ov=OVR[ovK(m)];if(ov==='road'||ov==='gravel'||ov==='mtb'||ov==='bikepacking')return ov}{const sv=styOf(m);if(sv)return sv==='g'?'gravel':sv==='m'?'mtb':'road'}{const bd=(STY._b||{})[bkOf(m)];if(bd)return bd==='g'?'gravel':bd==='m'?'mtb':'road'}{const sp=spN(SPL[bkOf(m)]);if(sp){const d=String(m.start_local).slice(0,10);let t=sp.first;for(const c of sp.cuts){if(d>=c.from)t=c.t;else break}return t}}const D=DRV();if(D)return D.disc(m.bike);const ft=String(BTYPE[BK[String(m.id)]]||'').toLowerCase();if(ft==='road')return'road';if(ft==='gravel'||ft==='cross')return'gravel';if(ft==='mtb')return'mtb';if(/Gravel/.test(m.sport_type||''))return'gravel';if(/Mountain/.test(m.sport_type||''))return'mtb';return'road'};
 window.ENDISC=m=>{try{return disc(m)}catch(e){return'road'}};
 const spN=sp=>{return null;if(!sp)return null;if(Array.isArray(sp.cuts))return sp.cuts.length?sp:null;if(sp.from)return{first:sp.a,cuts:[{from:sp.from,t:sp.b}]};return null};
 let SPD=null;
@@ -1616,7 +1616,7 @@ function renderBS(){const E=G();if(!E)return;const o=$('#bsout'),bl=$('#bsload')
   if(!SPD||SPD.base!==bse)SPD={base:bse,first:cur?cur.first:'gravel',cuts:cur?cur.cuts.map(c=>({from:c.from,t:c.t})):[]};
   h+='<div class="bsx"><h4>'+E.esc(BSX)+' · '+A.length+' salida'+(A.length===1?'':'s')+'</h4>'+(bse!=='Sin bici asignada'&&bse!==VB?'<div class="bssp"><b>Separar por disciplina</b><span class="mut sm"> · tiene salidas de '+E.esc(pe[0]||'')+' a '+E.esc(pe[pe.length-1]||'')+'. Marca cada cambio de uso: los bloques de la misma disciplina se suman.</span>'+'<div class="bssr">Al principio era <select id="bssf" aria-label="Disciplina al principio">'+opt(SPD.first)+'</select></div>'+SPD.cuts.map((c,i)=>'<div class="bssr">Desde el <input type="date" class="bssd" value="'+E.esc(c.from||'')+'" aria-label="Fecha del cambio"> es <select class="bsst" aria-label="Disciplina desde esa fecha">'+opt(c.t)+'</select> <button class="bssx" data-i="'+i+'" aria-label="Quitar este cambio">✕</button></div>').join('')+'<div class="bssr"><button id="bssadd">Añadir cambio</button><button id="bsssave" data-base="'+E.esc(bse)+'">Guardar</button>'+(cur?'<button id="bssdel" data-base="'+E.esc(bse)+'">Quitar separación</button>':'')+'</div></div>':'')+(nob?'<p class="mut sm" style="margin:0 0 6px">Salidas sin bici en Strava (o de bicis que aún no se han podido leer). Para asignarla, ábrela en Strava, edítala y elige la bici; después pulsa «Actualizar».</p>':'')+
    '<div class="scroll"><table class="bst"><thead><tr><th>Fecha</th><th>Salida</th><th>Tipo</th><th>km</th><th>km/h</th><th></th></tr></thead><tbody>'+A.slice(0,300).map(m=>{const s=m.summary||{},d=(+s.distance||0)/1000,t=+s.moving_time||0;
-    return'<tr><td>'+E.esc(fd(m.start_local))+'</td><td class="bn">'+E.esc(m.name||'')+'</td><td><select class="dovr" data-k="'+E.esc(ovK(m))+'" aria-label="Cambiar tipo de esta salida" title="Cambiar el tipo de esta salida">'+['road','gravel','mtb'].map(t=>'<option value="'+t+'"'+(disc(m)===t?' selected':'')+'>'+DN[t]+(OVR[ovK(m)]===t?' ✎':'')+'</option>').join('')+(OVR[ovK(m)]?'<option value="">↺ Automático</option>':'')+(disc(m)==='virtual'?'<option selected>'+DN.virtual+'</option>':'')+'</select></td><td>'+E.f1(d)+'</td><td>'+E.f1(t?d/(t/3600):NaN)+'</td><td><a href="https://www.strava.com/activities/'+encodeURIComponent(m.id)+(nob?'/edit':'')+'" target="_blank" rel="noopener">'+(nob?'Asignar bici en Strava':'Ver en Strava')+'</a></td></tr>'}).join('')+'</tbody></table></div>'+(A.length>300?'<p class="mut sm">Se muestran las 300 más recientes.</p>':'')+'</div>'}
+    return'<tr><td>'+E.esc(fd(m.start_local))+'</td><td class="bn">'+E.esc(m.name||'')+'</td><td><select class="dovr" data-k="'+E.esc(ovK(m))+'" aria-label="Cambiar tipo de esta salida" title="Cambiar el tipo de esta salida">'+['road','gravel','mtb','bikepacking'].map(t=>'<option value="'+t+'"'+(disc(m)===t?' selected':'')+'>'+DN[t]+(OVR[ovK(m)]===t?' ✎':'')+'</option>').join('')+(OVR[ovK(m)]?'<option value="">↺ Automático</option>':'')+(disc(m)==='virtual'?'<option selected>'+DN.virtual+'</option>':'')+'</select></td><td>'+E.f1(d)+'</td><td>'+E.f1(t?d/(t/3600):NaN)+'</td><td><a href="https://www.strava.com/activities/'+encodeURIComponent(m.id)+(nob?'/edit':'')+'" target="_blank" rel="noopener">'+(nob?'Asignar bici en Strava':'Ver en Strava')+'</a></td></tr>'}).join('')+'</tbody></table></div>'+(A.length>300?'<p class="mut sm">Se muestran las 300 más recientes.</p>':'')+'</div>'}
  h+='<p class="mut sm" style="margin:8px 0 0">'+tot.n+' salidas · '+E.f0(tot.km)+' km. km/h = km entre tiempo en movimiento. m/km = metros de desnivel por km: cuanto más alto, más montaña y más lenta suele salir la media. W = potencia media de las salidas con medidor ya leídas (entre paréntesis, cuántas)'+(DRV()?'. Con Drive sale del archivo exportado y solo cuenta salidas con medidor de potencia.':'; pulsa «Leer potencia media» para completar.')+'</p>';
  o.innerHTML=h}
 async function loadStats(){const E=G();if(bsBusy)return;
@@ -1795,7 +1795,7 @@ function renderGO(){const E=G();if(!E)return;const o=$('#goout'),p=goSel,PN={w:'
  const ts=L.map(a=>new Date(a.start_local).getTime()).filter(isFinite),earliest=ts.length?Math.min(...ts):Date.now(),C=cols.filter(x=>addP(p,x.a,1).getTime()>earliest);
  const g=+GO[p][goMet]||0,mx=(Math.max(g,...C.map(x=>x.v))*1.15)||1,lab=x=>p==='w'?x.a.toLocaleDateString('es-ES',{day:'numeric',month:'short'}):p==='m'?x.a.toLocaleDateString('es-ES',{month:'short'}):"'"+String(x.a.getFullYear()).slice(2),fv=v=>goMet==='km'?fk(v):fh(v);
  h+='<div class="gohist">'+(g?'<div class="gl" style="bottom:'+(g/mx*100).toFixed(1)+'%"></div>':'')+C.map(x=>'<div class="c'+(x.now?' now':'')+'" title="'+E.esc(lab(x))+': '+fv(x.v)+(goMet==='km'?' km':' h')+'"><small>'+fv(x.v)+'</small><i class="'+(g&&x.v>=g?'ok':'')+'" style="height:'+(x.v/mx*88).toFixed(1)+'%"></i></div>').join('')+'</div><div class="golab">'+C.map(x=>'<span>'+E.esc(lab(x))+'</span>').join('')+'</div>';
- {const TY=[['virtual','Zwift'],['road','Carretera'],['gravel','Gravel'],['mtb','MTB']],A={};for(const k of TY)A[k[0]]={km:0,h:0};
+ {const TY=[['virtual','Zwift'],['road','Carretera'],['gravel','Gravel'],['mtb','MTB'],['bikepacking','Bikepacking']],A={};for(const k of TY)A[k[0]]={km:0,h:0};
   for(const a of L){const d=new Date(a.start_local);if(isNaN(d)||d<s||d>=e)continue;let k='road';try{k=window.ENDISC?window.ENDISC(a):'road'}catch(x){}if(!A[k])k=/Virtual/.test(a.sport_type||'')?'virtual':'road';const sm=a.summary||{};A[k].km+=(+sm.distance||0)/1000;A[k].h+=(+sm.moving_time||0)/3600}
   const mxT=Math.max(...TY.map(k=>A[k[0]][goMet]))||1;
   h+='<h5 style="margin:14px 0 0;font-size:13px;font-weight:600">Por tipo de actividad · '+(p==='w'?'semana':p==='m'?'mes':'año')+' · '+(goMet==='km'?'km':'tiempo')+'</h5><div class="gotyp">'+TY.map(k=>{const v=A[k[0]][goMet];return'<div class="t k-'+k[0]+(v>0?'':' e')+'" title="'+k[1]+': '+fv(v)+(goMet==='km'?' km':' h')+'"><b>'+(v>0?(goMet==='km'?fk(v)+' km':fHM(v)):'—')+'</b><i style="height:'+(v/mxT*80).toFixed(1)+'%"></i></div>'}).join('')+'</div><div class="gotyl">'+TY.map(k=>'<span>'+k[1]+'</span>').join('')+'</div>'}
@@ -2820,7 +2820,7 @@ const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const monOf=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
 const fk=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v>=100?0:1});
 const fh=v=>{const t=Math.round(Math.max(0,v)*60),h=Math.floor(t/60),m=t%60;return h?h+' h '+p2(m)+' min':m+' min'};
-const DN={road:'Carretera',gravel:'Gravel',mtb:'MTB',virtual:'Virtual'};
+const DN={road:'Carretera',gravel:'Gravel',mtb:'MTB',bikepacking:'Bikepacking',virtual:'Virtual'};
 let CY=new Date().getFullYear(),CM=new Date().getMonth(),SELD=null,SIG='';
 function list(){const E=EN();if(!E)return[];const D=E.DRV;
  try{if(D&&D.on&&D.on()&&D.ready&&D.ready())return D.metas()}catch(e){}
@@ -2991,7 +2991,7 @@ window.ZWAPI={reduce,penc,hdec,worlds:()=>worlds(),setRides:a=>{R=a;refresh(null
 </script>
 <script>
 /* Categorías de salida: filtro común a la lista de Strava y a la de Mis FIT */
-(()=>{const bar=document.getElementById('catbar');if(!bar)return;const C=[['','Todas'],['virtual','Zwift'],['road','Carretera'],['gravel','Gravel'],['mtb','MTB']];
+(()=>{const bar=document.getElementById('catbar');if(!bar)return;const C=[['','Todas'],['virtual','Zwift'],['road','Carretera'],['gravel','Gravel'],['mtb','MTB'],['bikepacking','Bikepacking']];
 let cur='';try{cur=localStorage.getItem('entrenos-catf')||''}catch(e){}if(!C.some(c=>c[0]===cur))cur='';window.CATF=cur;
 for(const[k,t]of C){const b=document.createElement('button');b.type='button';b.dataset.c=k;b.textContent=t;b.className='vchip';b.style.minHeight='40px';b.setAttribute('aria-pressed',String(k===cur));bar.appendChild(b)}
 bar.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const k=b.dataset.c;window.CATF=k;try{localStorage.setItem('entrenos-catf',k)}catch(x){}
@@ -3007,7 +3007,7 @@ const PAGE=10;let SHOWN=PAGE,LIST=[],BASEL=[];let QS='',YS='',BS='',DS='';
 const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const LSg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let CAT=LSg('entrenos-fdcat')||'all',MET=LSg('entrenos-fdmet')==='h'?'h':'km';
-const CATS=[['all','Todas'],['virtual','Zwift'],['road','Carretera'],['gravel','Gravel'],['mtb','MTB']];
+const CATS=[['all','Todas'],['virtual','Zwift'],['road','Carretera'],['gravel','Gravel'],['mtb','MTB'],['bikepacking','Bikepacking']];
 const catOf=m=>{if(m.sport_type==='VirtualRide')return'virtual';try{if(window.ENDISC)return window.ENDISC(m)}catch(e){}return(D()&&D().disc&&m.bike&&D().disc(m.bike))||'road'};const isRealW=(la,lo)=>!(la>-13&&la<-9&&lo>164&&lo<169);
 const nf=(v,d)=>(+v).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fT=s=>{s=Math.round(+s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+'h '+String(m).padStart(2,'0')+'min':m?m+'min '+String(s%60).padStart(2,'0')+'s':s+'s'};
