@@ -310,6 +310,10 @@
       const body = new Blob(['--' + bd + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify(meta) + '\r\n--' + bd + '\r\nContent-Type: ' + (inp.contentMimeType || 'application/octet-stream') + '\r\n\r\n', unb64(inp.base64Content), '\r\n--' + bd + '--']);
       const r = await gfetch(UP + '?uploadType=multipart&supportsAllDrives=true&fields=id,name', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + bd }, body });
       const j = await r.json(); return { id: j.id, title: j.name };
+    },
+    async update_file(inp) {
+      const r = await gfetch(UP + '/' + encodeURIComponent(inp.fileId) + '?uploadType=media&supportsAllDrives=true&fields=id,name', { method: 'PATCH', headers: { 'Content-Type': inp.contentMimeType || 'application/json' }, body: new Blob([unb64(inp.base64Content)]) });
+      const j = await r.json(); return { id: j.id, title: j.name };
     }
   };
   const MCP = {

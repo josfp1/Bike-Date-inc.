@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.21";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.21"></script>
-<script src="bikedate-runtime.js?v=3.21"></script>
-<script src="basemap-online.js?v=3.21"></script>
+<script>/*BDV*/(function(){var V="3.24";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.24"></script>
+<script src="bikedate-runtime.js?v=3.24"></script>
+<script src="basemap-online.js?v=3.24"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.21</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.24</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -562,7 +562,7 @@ function heatDraw(x,X,Y,W,H,lw){if(!HON||!HEAT.length)return;const HL=heatList()
   if(xb-xa<1.5&&yb-ya<1.5)continue;const p=t.p;x.beginPath();q[0]=p[0];q[1]=p[1];x.moveTo(X(q),Y(q));for(let i=2;i<p.length;i+=2){q[0]=p[i];q[1]=p[i+1];x.lineTo(X(q),Y(q))}x.stroke()}
  x.restore()}
 window.BASEMAP&&window.BASEMAP.listen(()=>{try{CUR&&drawMap(CUR.a)}catch(e){}for(const [c,v] of MINI)if(!c.hidden)drawMini(c,v[0],v[1],v[2])});
-window.HEATAPI={tracks:()=>heatList(),all:()=>HEAT,has:id=>HIDS.has(String(id)),colors:()=>HCM,setColors:v=>{HCM=!!v;try{localStorage.setItem('entrenos-heatcol',HCM?'1':'0')}catch(x){}heatLeg();heatRedraw()},year:()=>HY,setYear:y=>{HY=+y||0;try{localStorage.setItem('entrenos-heaty',String(HY))}catch(x){}heatYui();heatRedraw()},build:()=>heatBuild(),on:()=>HON,set:v=>{HON=!!v;try{localStorage.setItem('entrenos-heat',HON?'1':'0')}catch(x){}const c=document.getElementById('heaton');if(c)c.checked=HON;heatRedraw()}};
+window.HEATAPI={yColor:y=>yColor(y),tracks:()=>heatList(),all:()=>HEAT,has:id=>HIDS.has(String(id)),colors:()=>HCM,setColors:v=>{HCM=!!v;try{localStorage.setItem('entrenos-heatcol',HCM?'1':'0')}catch(x){}heatLeg();heatRedraw()},year:()=>HY,setYear:y=>{HY=+y||0;try{localStorage.setItem('entrenos-heaty',String(HY))}catch(x){}heatYui();heatRedraw()},build:()=>heatBuild(),on:()=>HON,set:v=>{HON=!!v;try{localStorage.setItem('entrenos-heat',HON?'1':'0')}catch(x){}const c=document.getElementById('heaton');if(c)c.checked=HON;heatRedraw()}};
 function heatRedraw(){try{heatYui()}catch(e){}document.dispatchEvent(new Event('heat-upd'));try{CUR&&drawMap(CUR.a)}catch(e){}for(const [c,v] of MINI)if(!c.hidden)drawMini(c,v[0],v[1],v[2])}
 function hmsg(t,f){const m=document.getElementById('heatmsg'),b=document.getElementById('heatbar');if(!m)return;m.firstElementChild.innerHTML=t||'';b.hidden=f===undefined;if(f!==undefined){b.classList.toggle('ind',f==null);b.firstElementChild.style.width=f==null?'':Math.round(Math.max(.03,Math.min(1,f))*100)+'%'}}
 function heatYui(){heatLeg();const yrs=[...new Set(HEAT.map(t=>t.y).filter(Boolean))].sort((a,b)=>b-a);if(HY&&!yrs.includes(HY)&&HEAT.length&&HMETA.done)HY=0;
@@ -1126,10 +1126,13 @@ function size(){const r=cv.getBoundingClientRect();if(r.width<10||r.height<10)re
 let HC=null,HV=null,HT=0;
 function heatLayer(){if(!W)return;HC=HC||document.createElement('canvas');HC.width=cv.width;HC.height=cv.height;const x=HC.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,W,H);HV={lat:V.lat,lng:V.lng,s:V.s};
  const kx=KX()*V.s,ky=KY*V.s,cx=W/2,cy=H/2,lo0=V.lng,la0=V.lat;if(window.BASEMAP)window.BASEMAP.draw(x,p=>cx+(p[1]-lo0)*kx,p=>cy-(p[0]-la0)*ky,W,H,{trails:PIS&&MODE==='osm'});
- const T=tracks();if(!T.length||(window.HEATAPI&&window.HEATAPI.on&&!window.HEATAPI.on()))return;
- x.strokeStyle='#2f6fde';x.globalAlpha=HCM?(T.length>400?.26:.4):(T.length>400?.13:.2);x.lineWidth=V.s>.15?3:2;x.lineCap='round';x.lineJoin='round';
- for(const t of T){const b=t.b,xa=cx+(b[2]-lo0)*kx,xb=cx+(b[3]-lo0)*kx,ya=cy-(b[1]-la0)*ky,yb=cy-(b[0]-la0)*ky;if(xb<-4||xa>W+4||yb<-4||ya>H+4)continue;if(xb-xa<1&&yb-ya<1)continue;
-  if(HCM)x.strokeStyle=yColor(t.y);const p=t.p;x.beginPath();x.moveTo(cx+(p[1]-lo0)*kx,cy-(p[0]-la0)*ky);for(let i=2;i<p.length;i+=2)x.lineTo(cx+(p[i+1]-lo0)*kx,cy-(p[i]-la0)*ky);x.stroke()}}
+ const T=tracks(),HCM_=!!(window.HEATAPI&&window.HEATAPI.colors&&window.HEATAPI.colors());if(!T.length||(window.HEATAPI&&window.HEATAPI.on&&!window.HEATAPI.on()))return;
+ x.strokeStyle='#2f6fde';x.globalAlpha=HCM_?(T.length>400?.26:.4):(T.length>400?.13:.2);x.lineWidth=V.s>.15?3:2;x.lineCap='round';x.lineJoin='round';
+ const G=new Map();
+ for(const t of T){const b=t.b,xa=cx+(b[2]-lo0)*kx,xb=cx+(b[3]-lo0)*kx,ya=cy-(b[1]-la0)*ky,yb=cy-(b[0]-la0)*ky;if(xb<-4||xa>W+4||yb<-4||ya>H+4)continue;if(xb-xa<1&&yb-ya<1)continue;const k=HCM_?t.y:0;let l=G.get(k);if(!l)G.set(k,l=[]);l.push(t)}
+ for(const[k,l]of G){if(HCM_)x.strokeStyle=window.HEATAPI.yColor(k);x.beginPath();
+  for(const t of l){const p=t.p;let px0=cx+(p[1]-lo0)*kx,py0=cy-(p[0]-la0)*ky;x.moveTo(px0,py0);for(let i=2;i<p.length;i+=2){const px1=cx+(p[i+1]-lo0)*kx,py1=cy-(p[i]-la0)*ky;if(Math.abs(px1-px0)+Math.abs(py1-py0)<2.5&&i<p.length-2)continue;x.lineTo(px1,py1);px0=px1;py0=py1}}
+  x.stroke()}}
 function view(){draw();clearTimeout(HT);HT=setTimeout(()=>{heatLayer();draw()},160)}
 /* ---------- dibujo ---------- */
 let PREV=null;
@@ -1374,7 +1377,7 @@ $('#rtlist').addEventListener('click',async e=>{const o=e.target.closest('[data-
   XC=null;try{await COL.doc(x.dataset.x).delete();if(CURID===x.dataset.x){CURID=null;persist()}}catch(err){$('#rtsmsg').textContent='No se pudo borrar.'}loadList()}});
 /* ---------- arranque ---------- */
 function heatUI(){const has=tracks().length>0,hc=$('#rthon');if(hc&&window.HEATAPI&&window.HEATAPI.on)hc.checked=window.HEATAPI.on();$('#rtheat').hidden=has||!window.HEATAPI;if(!WP.length)msg(has?'':'Crea la capa de tus caminos para ver por dónde ruedas y que la ruta siga tus carreteras. Mientras, puedes trazar en línea recta.')}
-window.BASEMAP&&window.BASEMAP.listen(()=>{if(W){heatLayer();draw()}});
+{let lt=0;window.BASEMAP&&window.BASEMAP.listen(()=>{if(!W)return;clearTimeout(lt);lt=setTimeout(()=>{heatLayer();draw()},120)})}
 document.addEventListener('heat-upd',()=>{heatUI();if(W){heatLayer();draw()}if(!VSET&&!WP.length&&tracks().length&&W){VSET=true;home()}});
 const warm=()=>{if(W&&MODE!=='line')graphFor([[V.lat,V.lng]],MODE).catch(()=>{})};
 addEventListener('resize',()=>{if(size()){if(!VSET){VSET=true;home()}heatLayer();draw();warm()}});
@@ -1837,7 +1840,7 @@ let HRZ=null;const NOGEAR=document.getElementById('nogear').textContent;
 let CFGREF=null,CFGDB=false;
 const saveCfg=()=>{try{localStorage.setItem('entrenos-cfg',JSON.stringify(cfg))}catch(e){}if(CFGREF)CFGREF.set(Object.assign({},cfg)).catch(()=>{})};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('entrenos-cfg')||'{}'))}catch(e){}
-for(const k in cfg){const el=$('#'+k);el.value=cfg[k];el.addEventListener('change',()=>{const v=parseFloat(el.value);if(v>0){cfg[k]=v;saveCfg();renderAll()}})}
+for(const k in cfg){const el=$('#'+k);el.value=cfg[k];el.addEventListener('change',()=>{const v=parseFloat(el.value);if(v>0){cfg[k]=v;saveCfg();window.EN&&EN.pTouch&&EN.pTouch();renderAll()}})}
 
 /* ---------- normalización: series a 1 Hz ---------- */
 function makeAct(N){const a={N,p:new Float32Array(N).fill(NaN),hr:new Float32Array(N).fill(NaN),cad:new Float32Array(N).fill(NaN),spd:new Float32Array(N).fill(NaN),alt:new Float32Array(N).fill(NaN),temp:new Float32Array(N).fill(NaN),paused:new Uint8Array(N),fT:new Uint8Array(N),rT:new Uint8Array(N),fN:new Uint8Array(N),rN:new Uint8Array(N),laps:[],has:{}};return a}
@@ -2364,7 +2367,7 @@ const CFGP=(async()=>{try{const db=await window.claude.use('db'),U=await window.
 (async()=>{let m=null;try{if(window.claude&&window.claude.use)m=await window.claude.use('mcp')}catch(e){}
   SP.mcp=m;
   if(!m){stMsg('La conexión con Strava funciona al abrir esta app desde claude.ai con tu cuenta. Mientras tanto puedes cargar archivos .FIT.');$('#sref').hidden=true;$('#onlylab').hidden=true;return}
-  return})();window.EN={S,SP,cfg,act,esc,f0,f1,fmtT,isRide,call,openStrava,loadList,fullHistory,geocode,readFile,renderAll};document.dispatchEvent(new Event('en-render'));
+  return})();window.EN={saveCfg,S,SP,cfg,act,esc,f0,f1,fmtT,isRide,call,openStrava,loadList,fullHistory,geocode,readFile,renderAll};document.dispatchEvent(new Event('en-render'));
 }
 </script>
 <script>
@@ -2477,7 +2480,7 @@ function smartName(a,base,t){const bs=String(base||'').replace(/(\.(fit|gz))+$/i
   const h=new Date(t*1000).getHours();return h<6?'Salida nocturna':h<12?'Salida de mañana':h<15?'Salida de mediodía':h<20?'Salida de tarde':'Salida de noche'}
 const odd=r=>{const n=String(r[3]||'').trim();return(String(r[0])[0]==='f'||/^nuevas\//.test(String(r[10]||'')))&&(!n||(/^[A-Za-z0-9_.-]{6,}$/.test(n)&&/\d/.test(n)))};
 function rowName(r){if(r[2]==='V')return 'Zwift'+(r[4]>0?' · '+(Math.round(r[4]/100)/10).toLocaleString('es-ES')+' km':'');const h=new Date(r[1]*1000).getHours();return h<6?'Salida nocturna':h<12?'Salida de mañana':h<15?'Salida de mediodía':h<20?'Salida de tarde':'Salida de noche'}
-async function saveNames(){try{const c=await dbInit();if(c)await c.doc('names').set({j:JSON.stringify(ST.names)});return !!c}catch(e){return false}}
+async function saveNames(){pTouch();try{const c=await dbInit();if(c)await c.doc('names').set({j:JSON.stringify(ST.names)});return !!c}catch(e){return false}}
 async function renameAct(id,name){id=String(id);name=String(name||'').trim().slice(0,120);if(name)ST.names[id]=name;else delete ST.names[id];mergeRows();render();changed();return saveNames()}
 function dedupeExtra(){const sc=r=>(/^\d+$/.test(r[0])?2:0)+(/^\d{4}-\d{2}-\d{2}[-_ ]/.test(String(r[3]))?0:1);
   const ex=ST.extra.slice().sort((a,b)=>sc(b)-sc(a)),keep=[];
@@ -2488,7 +2491,7 @@ function mergeRows(){const dch=dedupeExtra();const ids=new Set(),mins=new Set();
   const keep=ST.extra.filter(r=>!ids.has(r[0])&&!(r[0][0]==='f'&&[-2,-1,0,1,2].some(k=>mins.has(Math.floor(r[1]/60)+k))));
   const ch=keep.length!==ST.extra.length||dch;ST.extra=keep;ST.rows=ST.csv.concat(keep).filter(r=>!ST.hide.has(String(r[0]))).map(r=>{let n=ST.names[r[0]];if(!n&&odd(r))n=rowName(r);if(!n&&/\S\+\S/.test(r[3]||'')&&!/\s/.test(r[3]))n=cleanT(r[3]);if(!n)return r;const c=r.slice();c[3]=n;return c}).sort((a,b)=>b[1]-a[1]);if(dch)saveExtra();return ch}
 async function saveSeen(){try{const c=await dbInit();if(c)await c.doc('seen').set({j:JSON.stringify([...ST.seen].slice(-20000))});return !!c}catch(e){return false}}
-async function saveHide(){try{const c=await dbInit();if(c)await c.doc('hidden').set({j:JSON.stringify([...ST.hide])});return !!c}catch(e){return false}}
+async function saveHide(){pTouch();try{const c=await dbInit();if(c)await c.doc('hidden').set({j:JSON.stringify([...ST.hide])});return !!c}catch(e){return false}}
 function updRest(){let p=document.getElementById('frest');if(!p){const f=$('#fmore');if(!f||!f.parentNode)return;p=document.createElement('p');p.id='frest';p.className='mut sm';p.style.margin='8px 0 0';f.parentNode.after(p)}p.hidden=!ST.hide.size;p.innerHTML=ST.hide.size?'Quitadas de la lista: '+ST.hide.size+' · <button id="frestb" type="button">Restaurar</button>':''}
 async function saveExtra(){try{const c=await dbInit();if(c)await c.doc('extra').set({j:JSON.stringify(ST.extra)});return !!c}catch(e){return false}}
 
@@ -2526,7 +2529,7 @@ async function sync(){if(ST.busy)return{ok:false,err:{message:'Ya se está leyen
     const text=new TextDecoder('utf-8').decode(getBytes(res,'csv'));
     prog('Procesando el historial…',null);await sleep(30);await adopt(text);return{ok:true}
   }catch(e){fail(e,sync);if(e&&e.code==='response_too_large')fst(ferr(e)+' Usa «Cargar activities.csv» y elige el archivo de tu ordenador.',true);return{ok:false,err:e}}
-  finally{ST.busy=false;$('#fsync').disabled=false}}
+  finally{ST.busy=false;$('#fsync').disabled=false;setTimeout(()=>pullProf(),400)}}
 async function fromLocalCsv(file){if(ST.busy)return;ST.busy=true;ST.keep=false;try{prog('Leyendo '+file.name+'…',null);await sleep(30);await adopt(await file.text())}catch(e){fail(e,null)}finally{ST.busy=false;prog(null)}}
 async function loadIndex(){if(ST.loaded||ST.busy)return;ST.busy=true;fst('Buscando tu historial guardado…');
   try{if(await dbLoad()){ST.loaded=true;fillYears();prog(null);render();changed();return}}catch(e){}finally{ST.busy=false}
@@ -2652,13 +2655,40 @@ const TL={road:'Carretera',gravel:'Gravel',mtb:'MTB'};
 const GUESS=[[/\b(gravel|grx|grv|cx|cross|ciclocross|cyclocross|exploro|terra|checkpoint|crux|boone|crockett|factor|racemax)\b/i,'gravel'],[/\b(mtb|mountain|trail|enduro|alma|fourstroke|procaliber|xtc|genius|scalpel|spark|alpcross|focus|bh|slash|opencycle)\b/i,'mtb']];
 const typeOf=n=>{if(ST.bt[n])return ST.bt[n];for(const[g,t]of GUESS)if(g.test(n))return t;return'road'};
 const sel=n=>{const t=typeOf(n);return'<select class="bty" data-b="'+esc(n)+'" aria-label="Tipo de '+esc(n)+'">'+Object.keys(TL).map(k=>'<option value="'+k+'"'+(k===t?' selected':'')+'>'+TL[k]+'</option>').join('')+'</select>'};
-async function setType(n,t){ST.bt[n]=t;try{const c=await dbInit();if(c)await c.doc('btype').set({j:JSON.stringify(ST.bt)})}catch(e){}}
+/* ---------- perfil sincronizado entre dispositivos (archivo en tu carpeta de Drive) ---------- */
+const PF='bikedate-perfil.json',PD={ftp:250,hrmax:185,kg:75,wheel:2105};
+let PT=0,pTm=0,PSYNC=false;try{PT=+localStorage.getItem('bd-prof-t')||0}catch(e){}
+const pLocalDefault=()=>Object.keys(PD).every(k=>+EN.cfg[k]===PD[k])&&!Object.keys(ST.names).length&&!ST.hide.size&&!Object.keys(ST.bt).length;
+function pTouch(){if(PSYNC)return;PT=Date.now();try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}clearTimeout(pTm);pTm=setTimeout(()=>{pushProf().catch(()=>{})},2500)}
+async function pFind(){await ensureIds();if(!ST.fid)return null;const r=jsonOf(await dcall('search_files',{query:"title = '"+PF+"' and parentId = '"+q1(ST.fid)+"' and trashed = false",excludeContentSnippets:true,pageSize:2},false));return(r.files||[])[0]||null}
+async function pushProf(){const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return;const f=await pFind(),t=PT||Date.now();
+  const body=JSON.stringify({v:1,t,cfg:EN.cfg,names:ST.names,hide:[...ST.hide],bt:ST.bt}),b64=b64enc(new TextEncoder().encode(body));
+  if(f)await dcall('update_file',{fileId:f.id,contentMimeType:'application/json',base64Content:b64},false);else await dcall('create_file',{title:PF,parentId:ST.fid,contentMimeType:'application/json',base64Content:b64,disableConversionToGoogleType:true},false);
+  PT=t;try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}}
+async function pullProf(){if(PSYNC)return;const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return;PSYNC=true;
+  try{const f=await pFind();let R=null;
+    if(f){try{const rs=await dcall('download_file_content',{fileId:f.id},false),pl=(rs&&rs.payload)||rs,b6=pl&&(pl.base64Content||(pl.structuredContent&&pl.structuredContent.base64Content));R=JSON.parse(new TextDecoder().decode(b6?b64(String(b6).replace(/\s+/g,'')):getBytes(rs,'json')))}catch(e){R=null}}
+    PSYNC=false;
+    if(!R||!R.t){if(!pLocalDefault()){if(!PT)PT=Date.now();await pushProf()}return}
+    if(R.t>PT&&(PT||pLocalDefault()||true)){
+      if(!PT&&!pLocalDefault()){await pushProf();return}
+      PSYNC=true;
+      for(const k of Object.keys(PD)){const v=+(R.cfg||{})[k];if(v>0){EN.cfg[k]=v;const el=document.getElementById(k);if(el)el.value=v}}
+      EN.saveCfg&&EN.saveCfg();ST.names=R.names&&typeof R.names==='object'?R.names:{};ST.hide=new Set((R.hide||[]).map(String));ST.bt=R.bt&&typeof R.bt==='object'?R.bt:{};
+      PT=R.t;try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}
+      try{const c=await dbInit();if(c){await c.doc('names').set({j:JSON.stringify(ST.names)});await c.doc('hidden').set({j:JSON.stringify([...ST.hide])});await c.doc('btype').set({j:JSON.stringify(ST.bt)})}}catch(e){}
+      PSYNC=false;mergeRows();fillYears();render();changed();try{EN.renderAll()}catch(e){}
+    }else if(PT>R.t)await pushProf()
+  }catch(e){window.__pfErr=e}finally{PSYNC=false}}
+EN.pTouch=pTouch;EN.pullProf=pullProf;
+document.addEventListener('bd-connected',()=>setTimeout(()=>pullProf(),1500));
+async function setType(n,t){ST.bt[n]=t;pTouch();try{const c=await dbInit();if(c)await c.doc('btype').set({j:JSON.stringify(ST.bt)})}catch(e){}}
 let MM=null,MMr=null;
 function metas(){if(MM&&MMr===ST.rows)return MM;MMr=ST.rows;const p=n=>String(n).padStart(2,'0');
   return MM=ST.rows.filter(r=>'BVE'.includes(r[2])).map(r=>{const d=new Date(r[1]*1000);
     return{id:r[0],sport_type:r[2]==='V'?'VirtualRide':r[2]==='E'?'EBikeRide':'Ride',start_local:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()),name:r[3],summary:{distance:r[4],moving_time:r[5],elevation_gain:r[6]},bike:String(r[9]||'').trim(),w:r[7]>0?r[7]:0,h:r[8]>0?r[8]:0}})}
 async function ensure(force){while(ST.busy)await sleep(150);
-  if(!force&&ST.rows.length)return{ok:true};
+  if(!force&&ST.rows.length){setTimeout(()=>pullProf(),500);return{ok:true}}
   if(!force&&!ST.loaded){ST.busy=true;try{if(await dbLoad()){ST.loaded=true;fillYears();render();changed();return{ok:true}}}catch(e){}finally{ST.busy=false}}
   return sync()}
 async function routeOf(id){const r=ST.rows.find(x=>x[0]===id);if(!r)return null;const base=String(r[10]||'').split('/').pop();if(!/\.fit(\.gz)?$/i.test(base))return null;
