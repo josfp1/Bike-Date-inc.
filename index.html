@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.78";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.78"></script>
-<script src="bikedate-runtime.js?v=3.78"></script>
-<script src="basemap-online.js?v=3.78"></script>
+<script>/*BDV*/(function(){var V="3.79";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.79"></script>
+<script src="bikedate-runtime.js?v=3.79"></script>
+<script src="basemap-online.js?v=3.79"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -150,7 +150,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.78</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.79</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -3331,6 +3331,8 @@ const tb=document.getElementById('tab-bkp');if(tb)new MutationObserver(()=>{if(T
 (()=>{window.__actSample=()=>{const on=!!window.__ACTSAMPLE,L=window.__TSACT||[];if(!L.length)return;
   let ph=document.getElementById('actph');if(!ph){ph=document.createElement('div');ph.id='actph';ph.className='wrap';ph.innerHTML='<div class="card" style="padding:22px;text-align:center"><p style="margin:0 0 12px;font-size:16px">Aún no has elegido ninguna actividad.</p><p class="mut sm" style="margin:0 0 14px">Pulsa una salida en el Feed para analizarla aquí.</p><button type="button" id="actph-go">Ir al Feed</button></div>';L[0].before(ph);ph.classList.toggle('tabhide',L[0].classList.contains('tabhide'));L.push(ph);ph.querySelector('#actph-go').addEventListener('click',()=>{window.SHOWTAB&&window.SHOWTAB('feed');window.scrollTo({top:0})})}
   ph.hidden=!on;
+  {const nv=document.querySelector('.actnav'),sec=nv&&nv.closest('section'),fb=[...document.querySelectorAll('button')].find(b=>/^Desplegar todas$/.test(b.textContent.trim())),bar=fb&&fb.parentElement;
+   for(const e of [sec,bar]){if(!e)continue;if(on){e.dataset.sx='1';e.style.display='none'}else if(e.dataset.sx){e.style.display='';delete e.dataset.sx}}}
   for(const e of L){if(e===ph)continue;if(on){e.dataset.sx='1';e.style.display='none'}else if(e.dataset.sx){e.style.display='';delete e.dataset.sx}}};
  window.__actSample();setTimeout(window.__actSample,800)})();
 </script>
