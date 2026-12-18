@@ -26,13 +26,14 @@
   };
   let LAY = 'osm';
   try { const v = localStorage.getItem('bd-maplayer'); if (LAYERS[v]) LAY = v; } catch (e) {}
-  function setLayer(k) { if (!LAYERS[k]) return; LAY = k; try { localStorage.setItem('bd-maplayer', k); } catch (e) {} notify(); document.dispatchEvent(new Event('map-upd')); }
+  const BTNS = new Set(), updBtns = () => { for (const b of BTNS) { if (!b.isConnected) { BTNS.delete(b); continue; } b.textContent = '🗺 ' + LAYERS[LAY].n; } };
+  function setLayer(k) { if (!LAYERS[k]) return; LAY = k; updBtns(); try { localStorage.setItem('bd-maplayer', k); } catch (e) {} notify(); document.dispatchEvent(new Event('map-upd')); }
   /* botón «Capas» dentro de cada mapa grande (no en las tarjetas pequeñas del feed) */
   function layerBtn(cv) {
     if (!cv || cv._bmb || !cv.parentNode || cv.closest('.fdmap') || (cv.clientWidth || 0) < 280) return;
     cv._bmb = 1; const p = cv.parentNode;
     if (getComputedStyle(p).position === 'static') p.style.position = 'relative';
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'bmlay'; b.textContent = '🗺 Capas'; b.title = 'Cambiar la capa del mapa';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bmlay'; b.textContent = '🗺 ' + LAYERS[LAY].n; BTNS.add(b); b.title = 'Cambiar la capa del mapa';
     b.style.cssText = 'position:absolute;top:8px;right:8px;z-index:5;min-height:30px;padding:0 10px;font-size:12px;font-weight:600;border-radius:8px;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.92);color:#222;cursor:pointer';
     const m = document.createElement('div'); m.className = 'bmmenu'; m.hidden = true;
     m.style.cssText = 'position:absolute;top:42px;right:8px;z-index:6;background:#fff;color:#222;border:1px solid rgba(0,0,0,.25);border-radius:10px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.3);min-width:150px';
