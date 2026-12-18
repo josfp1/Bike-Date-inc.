@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.76";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.76"></script>
-<script src="bikedate-runtime.js?v=3.76"></script>
-<script src="basemap-online.js?v=3.76"></script>
+<script>/*BDV*/(function(){var V="3.77";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.77"></script>
+<script src="bikedate-runtime.js?v=3.77"></script>
+<script src="basemap-online.js?v=3.77"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -150,7 +150,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.76</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.77</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -583,7 +583,7 @@ function yColor(y){const ys=heatYears();if(!ys.length)return HCOL;const a=ys[0],
 function heatLeg(){const ys=heatYears().filter(y=>!HY||y===HY).reverse();const h=HCM&&ys.length?ys.map(y=>'<span><i style="background:'+yColor(y)+'"></i>'+y+'</span>').join(''):'';
  for(const id of ['heatleg','rtheatleg']){const e=document.getElementById(id);if(e){e.innerHTML=h;e.hidden=!h}}
  for(const id of ['heatcol','rtheatcol']){const c=document.getElementById(id);if(c)c.checked=HCM}}
-function heatDraw(x,X,Y,W,H,lw){if(!HON||!HEAT.length)return;const HL=heatList();x.save();x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.strokeStyle=HCOL;x.globalAlpha=HCM?(HL.length>400?.22:.35):(HL.length>400?.1:.16);const q=[0,0];
+function heatDraw(x,X,Y,W,H,lw){if(!HON||!HEAT.length)return;const HL=heatList();x.save();x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.strokeStyle=HCOL;x.globalAlpha=HCM?(HL.length>400?.22:.35):(HL.length>400?.24:.42);const q=[0,0];
  for(const t of HL){if(HCM)x.strokeStyle=yColor(t.y);const b=t.b;q[0]=b[1];q[1]=b[2];const xa=X(q),ya=Y(q);q[0]=b[0];q[1]=b[3];const xb=X(q),yb=Y(q);if(xb<-5||xa>W+5||yb<-5||ya>H+5)continue;
   if(xb-xa<1.5&&yb-ya<1.5)continue;const p=t.p;x.beginPath();q[0]=p[0];q[1]=p[1];x.moveTo(X(q),Y(q));for(let i=2;i<p.length;i+=2){q[0]=p[i];q[1]=p[i+1];x.lineTo(X(q),Y(q))}x.stroke()}
  x.restore()}
@@ -1153,7 +1153,7 @@ let HC=null,HV=null,HT=0;
 function heatLayer(){if(!W)return;HC=HC||document.createElement('canvas');HC.width=cv.width;HC.height=cv.height;const x=HC.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,W,H);HV={lat:V.lat,lng:V.lng,s:V.s};
  const kx=KX()*V.s,ky=KY*V.s,cx=W/2,cy=H/2,lo0=V.lng,la0=V.lat;if(window.BASEMAP)window.BASEMAP.draw(x,p=>cx+(p[1]-lo0)*kx,p=>cy-(p[0]-la0)*ky,W,H,{trails:PIS&&MODE==='osm'});
  const T=tracks(),HCM_=!!(window.HEATAPI&&window.HEATAPI.colors&&window.HEATAPI.colors());if(!T.length||(window.HEATAPI&&window.HEATAPI.on&&!window.HEATAPI.on()))return;
- x.strokeStyle='#fc4c02';x.globalAlpha=HCM_?(T.length>400?.26:.4):(T.length>400?.13:.2);x.lineWidth=V.s>.15?3:2;x.lineCap='round';x.lineJoin='round';
+ x.strokeStyle='#fc4c02';x.globalAlpha=HCM_?(T.length>400?.26:.4):(T.length>400?.26:.45);x.lineWidth=V.s>.15?3.5:2.5;x.lineCap='round';x.lineJoin='round';
  const G=new Map();
  for(const t of T){const b=t.b,xa=cx+(b[2]-lo0)*kx,xb=cx+(b[3]-lo0)*kx,ya=cy-(b[1]-la0)*ky,yb=cy-(b[0]-la0)*ky;if(xb<-4||xa>W+4||yb<-4||ya>H+4)continue;if(xb-xa<1&&yb-ya<1)continue;const k=HCM_?t.y:0;let l=G.get(k);if(!l)G.set(k,l=[]);l.push(t)}
  for(const[k,l]of G){if(HCM_)x.strokeStyle=window.HEATAPI.yColor(k);x.beginPath();
@@ -3113,7 +3113,7 @@ function drawMap(box,m,enc){const cv=box.querySelector('canvas');if(!cv)return;b
   if(!ok){const g=x.createLinearGradient(0,0,0,H);if(virt){g.addColorStop(0,'#1d2b3a');g.addColorStop(1,'#16222e')}else{g.addColorStop(0,'#2a2e33');g.addColorStop(1,'#1f2328')}x.fillStyle=g;x.fillRect(0,0,W,H)}
   if(virt&&!isRealW(ca,cb)&&window.ZWBG&&window.ZWBG.draw){try{const Rt=[];for(let i=0;i<P.length;i+=2)Rt.push([P[i],P[i+1]]);window.ZWBG.draw(x,X,Y,Rt,()=>{if(box.isConnected)drawMap(box,m,enc)})}catch(e){}}
   {const H_=window.HEATAPI,hb=box.querySelector('.fdheat'),T=H_&&H_.all?H_.all():[];if(hb){hb.hidden=!T.length;hb.classList.toggle('on',!!(H_&&H_.on()))}
-   if(H_&&T.length&&H_.on()){const L_=H_.tracks();x.save();x.lineWidth=2;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#fc4c02';x.globalAlpha=L_.length>400?.12:.2;const q=[0,0];
+   if(H_&&T.length&&H_.on()){const L_=H_.tracks();x.save();x.lineWidth=2.5;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#fc4c02';x.globalAlpha=L_.length>400?.24:.42;const q=[0,0];
     for(const t of L_){const bb=t.b;q[0]=bb[1];q[1]=bb[2];const xa=X(q),ya=Y(q);q[0]=bb[0];q[1]=bb[3];const xb=X(q),yb=Y(q);if(xb<-5||xa>W+5||yb<-5||ya>H+5)continue;if(xb-xa<1.5&&yb-ya<1.5)continue;
      const p=t.p;x.beginPath();q[0]=p[0];q[1]=p[1];x.moveTo(X(q),Y(q));for(let i=2;i<p.length;i+=2){q[0]=p[i];q[1]=p[i+1];x.lineTo(X(q),Y(q))}x.stroke()}x.restore()}}
   x.lineCap='round';x.lineJoin='round';
