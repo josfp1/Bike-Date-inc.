@@ -17,11 +17,37 @@
   const lngOf = (x, z) => x / (1 << z) * 360 - 180;
   const latOf = (y, z) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / (1 << z)))) / RAD;
 
+  /* ----- capas de mapa ----- */
+  const LAYERS = {
+    osm:   { n: 'Calle',       u: (z, x, y) => 'https://tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png', z: 18, at: '© OpenStreetMap contributors' },
+    sat:   { n: 'Satélite',    u: (z, x, y) => 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + z + '/' + y + '/' + x, z: 18, at: 'Imágenes © Esri, Maxar, Earthstar Geographics' },
+    topo:  { n: 'Topográfico', u: (z, x, y) => 'https://' + 'abc'[(x + y) % 3] + '.tile.opentopomap.org/' + z + '/' + x + '/' + y + '.png', z: 17, at: '© OpenStreetMap, SRTM · © OpenTopoMap (CC-BY-SA)' },
+    cyclo: { n: 'Ciclista',    u: (z, x, y) => 'https://' + 'abc'[(x + y) % 3] + '.tile-cyclosm.openstreetmap.fr/cyclosm/' + z + '/' + x + '/' + y + '.png', z: 18, at: '© OpenStreetMap contributors · CyclOSM' }
+  };
+  let LAY = 'osm';
+  try { const v = localStorage.getItem('bd-maplayer'); if (LAYERS[v]) LAY = v; } catch (e) {}
+  function setLayer(k) { if (!LAYERS[k]) return; LAY = k; try { localStorage.setItem('bd-maplayer', k); } catch (e) {} notify(); document.dispatchEvent(new Event('map-upd')); }
+  /* botón «Capas» dentro de cada mapa grande (no en las tarjetas pequeñas del feed) */
+  function layerBtn(cv) {
+    if (!cv || cv._bmb || !cv.parentNode || cv.closest('.fdmap') || (cv.clientWidth || 0) < 280) return;
+    cv._bmb = 1; const p = cv.parentNode;
+    if (getComputedStyle(p).position === 'static') p.style.position = 'relative';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bmlay'; b.textContent = '🗺 Capas'; b.title = 'Cambiar la capa del mapa';
+    b.style.cssText = 'position:absolute;top:8px;right:8px;z-index:5;min-height:30px;padding:0 10px;font-size:12px;font-weight:600;border-radius:8px;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.92);color:#222;cursor:pointer';
+    const m = document.createElement('div'); m.className = 'bmmenu'; m.hidden = true;
+    m.style.cssText = 'position:absolute;top:42px;right:8px;z-index:6;background:#fff;color:#222;border:1px solid rgba(0,0,0,.25);border-radius:10px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.3);min-width:150px';
+    const fill = () => { m.innerHTML = Object.keys(LAYERS).map(k => '<button type="button" data-k="' + k + '" style="display:block;width:100%;text-align:left;min-height:34px;padding:0 10px;border:0;border-radius:6px;background:' + (k === LAY ? 'rgba(252,76,2,.15)' : 'none') + ';color:inherit;font:inherit;font-size:13px;font-weight:' + (k === LAY ? 700 : 500) + ';cursor:pointer">' + (k === LAY ? '✓ ' : '') + LAYERS[k].n + '</button>').join(''); };
+    b.addEventListener('click', e => { e.stopPropagation(); fill(); m.hidden = !m.hidden; });
+    m.addEventListener('click', e => { e.stopPropagation(); const t = e.target.closest('[data-k]'); if (t) { setLayer(t.dataset.k); m.hidden = true; } });
+    document.addEventListener('click', () => { m.hidden = true; });
+    p.appendChild(b); p.appendChild(m);
+  }
+
   let TOK = 0, TERR = 0;
   function tile(z, x, y, dk) {
     const n = 1 << z; x = ((x % n) + n) % n;
     if (y < 0 || y >= n) return null;
-    const url = 'https://tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png';
+    const url = LAYERS[LAY].u(z, x, y);
     let e = TC.get(url);
     if (!e) {
       e = { ok: false, im: new Image() };
@@ -38,7 +64,7 @@
     const bx = X([0, 0]), ax = X([0, 1]) - bx, by = Y([0, 0]), ay = Y([1, 0]) - by;
     if (!(ax > 0) || !(ay < 0)) return false;
     const lo0 = -bx / ax, lo1 = (W - bx) / ax, la1 = -by / ay, la0 = (H - by) / ay, dk = dark();
-    let z = Math.max(2, Math.min(18, Math.ceil(Math.log2(ax * 360 / 256) - 0.3)));
+    let z = Math.max(2, Math.min(LAYERS[LAY].z, Math.ceil(Math.log2(ax * 360 / 256) - 0.3)));
     let x0, x1, y0, y1;
     for (;;) {
       x0 = Math.floor(tileX(lo0, z)); x1 = Math.floor(tileX(lo1, z)); y0 = Math.floor(tileY(la1, z)); y1 = Math.floor(tileY(la0, z));
@@ -46,7 +72,7 @@
       z--;
     }
     x.save();
-    x.fillStyle = dk ? '#1c1f23' : '#eae6df'; x.fillRect(0, 0, W, H);
+    x.fillStyle = LAY === 'sat' ? '#1c1f23' : dk ? '#1c1f23' : '#eae6df'; x.fillRect(0, 0, W, H);
     for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
       const e = tile(z, tx, ty, dk); if (!e || !e.ok) continue;
       const nw = [latOf(ty, z), lngOf(tx, z)], se = [latOf(ty + 1, z), lngOf(tx + 1, z)];
@@ -54,7 +80,7 @@
       x.drawImage(e.im, px, py, qx - px + 0.7, qy - py + 0.7);
     }
     x.font = '10px system-ui, sans-serif'; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
-    const at = '© OpenStreetMap contributors';
+    const at = LAYERS[LAY].at; try { layerBtn(x.canvas); } catch (e) {}
     x.strokeStyle = dk ? 'rgba(20,22,25,.9)' : 'rgba(255,255,255,.9)'; x.lineWidth = 3; x.strokeText(at, W - 6, H - 5);
     x.fillStyle = dk ? '#d7d3cb' : '#33302b'; x.fillText(at, W - 6, H - 5); x.textAlign = 'left';
     x.restore();
@@ -129,7 +155,7 @@
   })();
 
   window.BASEMAP = {
-    draw, lines, status: () => 'ok', listen: f => L.add(f), on: () => ON, has: () => true,
+    draw, lines, layers: () => Object.keys(LAYERS).map(k => ({ k, n: LAYERS[k].n })), layer: () => LAY, setLayer, status: () => 'ok', listen: f => L.add(f), on: () => ON, has: () => true,
     set: v => { ON = !!v; try { localStorage.setItem('entrenos-map', ON ? '1' : '0'); } catch (e) {} notify(); document.dispatchEvent(new Event('map-upd')); },
     _t: { tileX, tileY, lngOf, latOf }
   };
