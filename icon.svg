@@ -41,10 +41,11 @@
 <g fill="#0f4b28" opacity=".85"><path d="M64 410 l10 -34 10 34z"/><path d="M92 416 l8 -28 8 28z"/><path d="M420 408 l10 -34 10 34z"/><path d="M448 414 l8 -26 8 26z"/><path d="M392 418 l7 -22 7 22z"/></g>
 <ellipse cx="256" cy="470" rx="170" ry="20" fill="#000" opacity=".35" filter="url(#blur)"/>
 <!-- ruta -->
-<path d="M96 466 C180 462 190 416 262 408 C330 400 326 352 286 332 C256 316 292 280 262 252 C242 232 266 200 262 150" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="26" stroke-linecap="round" filter="url(#blur2)" transform="translate(4 12)"/>
-<path d="M96 466 C180 462 190 416 262 408 C330 400 326 352 286 332 C256 316 292 280 262 252 C242 232 266 200 262 150" fill="none" stroke="url(#tube)" stroke-width="22" stroke-linecap="round"/>
-<path d="M96 460 C180 456 194 410 264 402 C336 394 332 348 290 326 C262 310 296 282 266 248 C248 230 270 200 266 150" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
-<circle cx="262" cy="140" r="34" fill="#000" opacity=".5" filter="url(#blur2)" transform="translate(5 10)"/>
-<circle cx="262" cy="136" r="26" fill="url(#pin)"/><circle cx="262" cy="136" r="9" fill="#fff"/>
+<path d="M64 468 C120 430 170 430 216 452 C262 474 306 462 340 438 C372 416 412 418 446 440" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="24" stroke-linecap="round" filter="url(#blur2)" transform="translate(4 12)"/>
+<path d="M64 468 C120 430 170 430 216 452 C262 474 306 462 340 438 C372 416 412 418 446 440" fill="none" stroke="url(#tube)" stroke-width="20" stroke-linecap="round"/>
+<path d="M64 463 C120 425 170 425 216 447 C262 469 306 457 340 433 C372 411 412 413 446 435" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+<circle cx="64" cy="468" r="9" fill="#fff"/>
+<circle cx="448" cy="446" r="30" fill="#000" opacity=".5" filter="url(#blur2)" transform="translate(5 10)"/>
+<circle cx="448" cy="440" r="24" fill="url(#pin)"/><circle cx="448" cy="440" r="8" fill="#fff"/>
 <circle cx="412" cy="100" r="26" fill="url(#ball)"/>
 </g></svg>
