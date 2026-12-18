@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.66";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.66"></script>
-<script src="bikedate-runtime.js?v=3.66"></script>
-<script src="basemap-online.js?v=3.66"></script>
+<script>/*BDV*/(function(){var V="3.67";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.67"></script>
+<script src="bikedate-runtime.js?v=3.67"></script>
+<script src="basemap-online.js?v=3.67"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.66</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.67</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -2700,7 +2700,7 @@ async function uploadFit(file){if(NB.busy)return;NB.busy=true;$('#ffit').disable
 
 async function scanNuevas(){if(NB.busy)return;NB.busy=true;$('#fnew').disabled=true;$('#fnl').hidden=true;nst('');
   try{if(!ST.rows.length){nst('Leyendo primero tu historial de Drive…');const r=await ensure(false);if(!r.ok)throw r.err}
-    nst('Mirando las carpetas de entrada de tu Drive…');await ensureIds();
+    nst('Mirando las carpetas de entrada de tu Drive…');await ensureIds();await nSync();
     /* «nuevas» y cualquier otra carpeta dentro de «Bike Date FIT» (salvo «activities»), hasta 2 niveles: p. ej. la que crea FitnessSyncer */
     const SKIP=/^(activities|cache|heat)$/i,ids=[],names={},qd=async pid=>jsonOf(await dcall('search_files',{query:"parentId = '"+q1(pid)+"' and mimeType = 'application/vnd.google-apps.folder' and trashed = false",excludeContentSnippets:true,pageSize:200},false)).files||[];
     for(const f1 of await qd(ST.fid)){if(SKIP.test(f1.title||''))continue;ids.push(f1.id);names[f1.id]=f1.title;for(const f2 of await qd(f1.id)){ids.push(f2.id);names[f2.id]=f1.title+'/'+f2.title}}
@@ -2724,7 +2724,7 @@ async function scanNuevas(){if(NB.busy)return;NB.busy=true;$('#fnew').disabled=t
         const pw=isFinite(sm.pAvg)&&sm.pN>0?Math.round(sm.pAvg):0,hr=isFinite(sm.hAvg)?Math.round(sm.hAvg):0;
         ST.extra.push(['f'+t,t,/virtual|indoor/i.test(a.sport||'')?'V':'B',smartName(a,c.title,t),Math.round((+dk||0)*1000),Math.round(sm.mov||0),Math.round(sm.gain||0),pw,hr,'','nuevas/'+c.title,a.has.gear?1:0]);add++
       }catch(e){bad++}}
-    saveSeen();if(fixd)saveHide();mergeRows();ST.shown=PAGE;fillYears();const saved=await saveExtra();render();changed();
+    saveSeen();if(fixd)saveHide();mergeRows();ST.shown=PAGE;fillYears();const saved=await saveExtra();render();changed();nSync().catch(()=>{});
     nst(add+' salida'+(add===1?'':'s')+' nueva'+(add===1?'':'s')+' añadida'+(add===1?'':'s')+(swp?' · '+swp+' con marchas sustituyen a su duplicada':'')+(dup?' · '+dup+' ya estaban (duplicadas)':'')+(bad?' · '+bad+' no se pudieron leer':'')+(saved?'.':'. No se pudo guardar en tu cuenta.'))
   }catch(e){nst(msgOf(e),true)}finally{NB.busy=false;$('#fnew').disabled=false}}
 $('#fnew').addEventListener('click',scanNuevas);
@@ -2761,7 +2761,22 @@ async function pullProf(){if(PSYNC)return;const ob=window.BIKEDATE_ONLINE;if(!ob
       PSYNC=false;mergeRows();fillYears();render();changed();try{EN.renderAll()}catch(e){}
     }else if(PT>R.t)await pushProf()
   }catch(e){window.__pfErr=e}finally{PSYNC=false}}
-EN.pTouch=pTouch;EN.pullProf=pullProf;
+/* ---------- FIT nuevos ya leídos, compartidos entre dispositivos (archivo en tu carpeta de Drive) ---------- */
+const NF='bikedate-nuevas.json';
+async function nSync(){const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return false;
+  try{await ensureIds();if(!ST.fid)return false;
+    const r=jsonOf(await dcall('search_files',{query:"title = '"+NF+"' and parentId = '"+q1(ST.fid)+"' and trashed = false",excludeContentSnippets:true,pageSize:2},false)),f=(r.files||[])[0];let R=null;
+    if(f){try{const rs=await dcall('download_file_content',{fileId:f.id},false),pl=(rs&&rs.payload)||rs,b6=pl&&(pl.base64Content||(pl.structuredContent&&pl.structuredContent.base64Content));R=JSON.parse(new TextDecoder().decode(b6?b64(String(b6).replace(/\s+/g,'')):getBytes(rs,'json')))}catch(e){R=null}}
+    const rx=new Set(((R&&R.extra)||[]).map(q=>String(q[0]))),rs2=new Set(((R&&R.seen)||[]).map(String));let ch=false;
+    const mine=new Set(ST.extra.map(q=>String(q[0])));
+    if(R&&Array.isArray(R.extra))for(const q of R.extra){if(Array.isArray(q)&&!mine.has(String(q[0]))&&!ST.hide.has(String(q[0]))){ST.extra.push(q);mine.add(String(q[0]));ch=true}}
+    for(const x of rs2)if(!ST.seen.has(x)){ST.seen.add(x);ch=true}
+    if(ch){mergeRows();fillYears();saveExtra();saveSeen();render();changed()}
+    const up=!f||ST.extra.some(q=>!rx.has(String(q[0])))||[...ST.seen].some(x=>!rs2.has(x));
+    if(up){const body=JSON.stringify({v:1,t:Date.now(),extra:ST.extra,seen:[...ST.seen].slice(-6000)}),b=b64enc(new TextEncoder().encode(body));
+      if(f)await dcall('update_file',{fileId:f.id,contentMimeType:'application/json',base64Content:b},false);else await dcall('create_file',{title:NF,parentId:ST.fid,contentMimeType:'application/json',base64Content:b,disableConversionToGoogleType:true},false)}
+    return ch}catch(e){window.__nfErr=e;return false}}
+EN.pTouch=pTouch;EN.pullProf=pullProf;EN.nSync=nSync;
 document.addEventListener('bd-connected',()=>setTimeout(()=>pullProf(),1500));
 async function setType(n,t){ST.bt[n]=t;pTouch();try{const c=await dbInit();if(c)await c.doc('btype').set({j:JSON.stringify(ST.bt)})}catch(e){}}
 let MM=null,MMr=null;
