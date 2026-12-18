@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.52";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.52"></script>
-<script src="bikedate-runtime.js?v=3.52"></script>
-<script src="basemap-online.js?v=3.52"></script>
+<script>/*BDV*/(function(){var V="3.53";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.53"></script>
+<script src="bikedate-runtime.js?v=3.53"></script>
+<script src="basemap-online.js?v=3.53"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.52</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.53</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -446,6 +446,16 @@ tr.busy td{opacity:.5}
   .bsctl select{min-height:44px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
   .bsctl label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px;cursor:pointer}
   #bsmsg:empty{display:none}#bsmsg{margin:4px 0 8px}
+    .bkph .bkpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+  .bkpc{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:transparent;color:inherit;cursor:pointer;min-height:0}
+  .bkpc b{font:600 16px/1.2 "Barlow Condensed",Barlow,sans-serif}.bkpc span{font-size:12px;color:var(--mut)}.bkpc em{font-style:normal;font-size:12px;color:var(--mut)}
+  .bkpc.on{border-color:#fc4c02;box-shadow:inset 0 3px 0 #fc4c02}
+  .bkpt{display:flex;align-items:center;gap:8px}.bkpt h3{margin:0}.bkpt button{min-height:32px;min-width:32px;padding:0;border-radius:8px}
+  .bkps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:10px 0}
+  .bkps div{border:1px solid var(--line);border-radius:9px;padding:6px 9px}.bkps span{display:block;font-size:11px;color:var(--mut)}.bkps b{display:block;font:600 18px/1.15 "Barlow Condensed",Barlow,sans-serif}.bkps em{font-style:normal;font-size:11px;color:var(--mut)}
+  .bkpm{position:relative;border-radius:12px;overflow:hidden;margin:6px 0 12px;background:#2a2e33}.bkpm canvas{display:block}.bkpmsg{position:absolute;left:10px;bottom:8px;font-size:12px;color:#fff;text-shadow:0 1px 3px #000}
+  .bkpst .bb{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:3px;overflow:hidden}.bkpst .bb i{display:block;height:100%}
+  .bkpd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
   .bspod{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;margin:6px 0 12px}
   .bspod div{border:1px solid var(--line);border-radius:9px;padding:6px 8px;min-width:0}.bspod div:first-child{border-color:#fc4c02;box-shadow:inset 0 3px 0 #fc4c02}
   .bspod span{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bspod b{display:block;font:600 16px/1.15 "Barlow Condensed",Barlow,sans-serif}.bspod em{font-style:normal;font-size:11px;line-height:1.25;color:var(--mut);display:block}
@@ -2353,9 +2363,9 @@ S.acts=[makeSample()];S.cur=0;renderAll();
   const es=document.createElement('section');es.className='band';es.style.paddingTop='0';const ew=document.createElement('div');ew.className='wrap coach';ew.id='coach2';ew.style.marginTop='0';es.appendChild(ew);
   const FF=document.getElementById('fitc'),GB=[FF&&FF.closest('.card'),document.getElementById('wkcard'),document.getElementById('gocard')];for(const el of [...co.children])if(!keep.has(el))ew.appendChild(el);const fs=document.createElement('section');fs.className='band';fs.style.paddingTop='0';const fw=document.createElement('div');fw.className='wrap coach';fw.style.marginTop='0';fs.appendChild(fw);for(const c of GB)if(c)fw.appendChild(c);
   ts.after(rs);rw.appendChild(co);help.before(es);{const zs=document.getElementById('zp');(zs?zs.closest('section'):es).after(fs)}
-  const tb=document.createElement('div');tb.className='tabs';tb.innerHTML='<div class="tabsi"><div class="tabg" role="tablist" aria-label="Vista"><button role="tab" id="tab-feed" data-t="feed"><span class="tl">Feed</span><span class="tsh">Feed</span></button><button role="tab" id="tab-act" data-t="act"><span class="tl">Actividad</span><span class="tsh">Actividad</span></button><button role="tab" id="tab-cal" data-t="cal"><span class="tl">Calendario</span><span class="tsh">Calendario</span></button><button role="tab" id="tab-des" data-t="des"><span class="tl">Desarrollos</span><span class="tsh">Desarrollos</span></button><button role="tab" id="tab-pre" data-t="pre"><span class="tl">Presiones</span><span class="tsh">Presiones</span></button><button role="tab" id="tab-map" data-t="map"><span class="tl">Mapas</span><span class="tsh">Mapas</span></button><button role="tab" id="tab-vir" data-t="vir"><span class="tl">Mundo virtual</span><span class="tsh">Virtual</span></button><button role="tab" id="tab-bk" data-t="bk"><span class="tl">Bicicletas</span><span class="tsh">Bicis</span></button></div></div>';
+  const tb=document.createElement('div');tb.className='tabs';tb.innerHTML='<div class="tabsi"><div class="tabg" role="tablist" aria-label="Vista"><button role="tab" id="tab-feed" data-t="feed"><span class="tl">Feed</span><span class="tsh">Feed</span></button><button role="tab" id="tab-act" data-t="act"><span class="tl">Actividad</span><span class="tsh">Actividad</span></button><button role="tab" id="tab-cal" data-t="cal"><span class="tl">Calendario</span><span class="tsh">Calendario</span></button><button role="tab" id="tab-des" data-t="des"><span class="tl">Desarrollos</span><span class="tsh">Desarrollos</span></button><button role="tab" id="tab-pre" data-t="pre"><span class="tl">Presiones</span><span class="tsh">Presiones</span></button><button role="tab" id="tab-map" data-t="map"><span class="tl">Mapas</span><span class="tsh">Mapas</span></button><button role="tab" id="tab-vir" data-t="vir"><span class="tl">Mundo virtual</span><span class="tsh">Virtual</span></button><button role="tab" id="tab-bkp" data-t="bkp"><span class="tl">Bikepacking</span><span class="tsh">Bikepack</span></button><button role="tab" id="tab-bk" data-t="bk"><span class="tl">Bicicletas</span><span class="tsh">Bicis</span></button></div></div>';
   bar.classList.remove('wrap');tb.firstElementChild.appendChild(bar);rs.before(tb);{let s=tb.previousElementSibling;while(s){if(s.tagName==='SECTION')s.classList.add('topz');s=s.previousElementSibling}}
-  const gs=(document.getElementById('nogear')||es).closest('section'),gcs=document.getElementById('gcsec'),REC=[rs,document.getElementById('zwsec')].filter(Boolean),MAR=[gs,gcs,document.getElementById('prsec')].filter(Boolean),RT=[document.getElementById('rtsec')].filter(Boolean),CAL=[document.getElementById('calsec')].filter(Boolean),BK=(()=>{const c=document.getElementById('bscard');if(!c)return[];const sc=document.createElement('section');sc.className='band';sc.style.paddingTop='0';sc.id='bksec';const w=document.createElement('div');w.className='wrap coach';w.style.marginTop='0';sc.appendChild(w);w.appendChild(c);const cs=document.getElementById('calsec');(cs||es).after(sc);return[sc]})(),ENT=[...later.filter(x=>x!==help&&!MAR.includes(x)&&!RT.includes(x)&&!CAL.includes(x)&&!REC.includes(x)),fs,es,help],FEED=(()=>{const sc=document.createElement('section');sc.className='band';sc.style.paddingTop='0';sc.id='feedsec';sc.innerHTML='<div class="wrap" id="feedwrap"></div>';tb.after(sc);return[sc]})(),TS={feed:FEED,act:[rs,...ENT,gs],cal:CAL,des:[gcs].filter(Boolean),pre:[document.getElementById('prsec')].filter(Boolean),map:[...RT].filter(Boolean),vir:[document.getElementById('zwsec')].filter(Boolean),bk:BK},ORD=['feed','act','cal','des','pre','map','vir','bk'],tg=tb.querySelector('.tabg');let TAB=null;
+  const gs=(document.getElementById('nogear')||es).closest('section'),gcs=document.getElementById('gcsec'),REC=[rs,document.getElementById('zwsec')].filter(Boolean),MAR=[gs,gcs,document.getElementById('prsec')].filter(Boolean),RT=[document.getElementById('rtsec')].filter(Boolean),CAL=[document.getElementById('calsec')].filter(Boolean),BK=(()=>{const c=document.getElementById('bscard');if(!c)return[];const sc=document.createElement('section');sc.className='band';sc.style.paddingTop='0';sc.id='bksec';const w=document.createElement('div');w.className='wrap coach';w.style.marginTop='0';sc.appendChild(w);w.appendChild(c);const cs=document.getElementById('calsec');(cs||es).after(sc);return[sc]})(),BKP=(()=>{const sc=document.createElement('section');sc.className='band';sc.style.paddingTop='0';sc.id='bkpsec';sc.innerHTML='<div class="wrap" id="bkpwrap"></div>';tb.after(sc);return[sc]})(),ENT=[...later.filter(x=>x!==help&&!MAR.includes(x)&&!RT.includes(x)&&!CAL.includes(x)&&!REC.includes(x)),fs,es,help],FEED=(()=>{const sc=document.createElement('section');sc.className='band';sc.style.paddingTop='0';sc.id='feedsec';sc.innerHTML='<div class="wrap" id="feedwrap"></div>';tb.after(sc);return[sc]})(),TS={feed:FEED,act:[rs,...ENT,gs],cal:CAL,des:[gcs].filter(Boolean),pre:[document.getElementById('prsec')].filter(Boolean),map:[...RT].filter(Boolean),vir:[document.getElementById('zwsec')].filter(Boolean),bkp:BKP,bk:BK},ORD=['feed','act','cal','des','pre','map','vir','bkp','bk'],tg=tb.querySelector('.tabg');let TAB=null;
   const MIG={rec:'act',ent:'act',mar:'des',rt:'map'},TOPS=[...document.querySelectorAll('section.topz')],TOPA=document.getElementById('strava'),TOPB=TOPS.find(s=>s!==TOPA);
   if(TOPB)FEED[0].after(TOPB);
   const show=t=>{t=MIG[t]||t;if(!TS[t])t='feed';TAB=t;for(const k in TS)for(const e of TS[k])e.classList.toggle('tabhide',k!==t);
@@ -2685,7 +2695,7 @@ const pLocalDefault=()=>Object.keys(PD).every(k=>+EN.cfg[k]===PD[k])&&!Object.ke
 function pTouch(){if(PSYNC)return;PT=Date.now();try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}clearTimeout(pTm);pTm=setTimeout(()=>{pushProf().catch(()=>{})},2500)}
 async function pFind(){await ensureIds();if(!ST.fid)return null;const r=jsonOf(await dcall('search_files',{query:"title = '"+PF+"' and parentId = '"+q1(ST.fid)+"' and trashed = false",excludeContentSnippets:true,pageSize:2},false));return(r.files||[])[0]||null}
 async function pushProf(){const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return;const f=await pFind(),t=PT||Date.now();
-  const body=JSON.stringify({v:1,t,cfg:EN.cfg,names:ST.names,hide:[...ST.hide],bt:ST.bt,spl:window.BDSPL?window.BDSPL.get():{},dov:window.BDOVR?window.BDOVR.get():{}}),b64=b64enc(new TextEncoder().encode(body));
+  const body=JSON.stringify({v:1,t,cfg:EN.cfg,names:ST.names,hide:[...ST.hide],bt:ST.bt,spl:window.BDSPL?window.BDSPL.get():{},dov:window.BDOVR?window.BDOVR.get():{},bkn:window.BDBKN?window.BDBKN.get():{}}),b64=b64enc(new TextEncoder().encode(body));
   if(f)await dcall('update_file',{fileId:f.id,contentMimeType:'application/json',base64Content:b64},false);else await dcall('create_file',{title:PF,parentId:ST.fid,contentMimeType:'application/json',base64Content:b64,disableConversionToGoogleType:true},false);
   PT=t;try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}}
 async function pullProf(){if(PSYNC)return;const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return;PSYNC=true;
@@ -2697,7 +2707,7 @@ async function pullProf(){if(PSYNC)return;const ob=window.BIKEDATE_ONLINE;if(!ob
       if(!PT&&!pLocalDefault()){await pushProf();return}
       PSYNC=true;
       for(const k of Object.keys(PD)){const v=+(R.cfg||{})[k];if(v>0){EN.cfg[k]=v;const el=document.getElementById(k);if(el)el.value=v}}
-      EN.saveCfg&&EN.saveCfg();ST.names=R.names&&typeof R.names==='object'?R.names:{};ST.hide=new Set((R.hide||[]).map(String));ST.bt=R.bt&&typeof R.bt==='object'?R.bt:{};if(window.BDSPL&&R.spl&&typeof R.spl==='object')window.BDSPL.set(R.spl);if(window.BDOVR&&R.dov&&typeof R.dov==='object')window.BDOVR.set(R.dov);
+      EN.saveCfg&&EN.saveCfg();ST.names=R.names&&typeof R.names==='object'?R.names:{};ST.hide=new Set((R.hide||[]).map(String));ST.bt=R.bt&&typeof R.bt==='object'?R.bt:{};if(window.BDSPL&&R.spl&&typeof R.spl==='object')window.BDSPL.set(R.spl);if(window.BDOVR&&R.dov&&typeof R.dov==='object')window.BDOVR.set(R.dov);if(window.BDBKN&&R.bkn&&typeof R.bkn==='object')window.BDBKN.set(R.bkn);
       PT=R.t;try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}
       try{const c=await dbInit();if(c){await c.doc('names').set({j:JSON.stringify(ST.names)});await c.doc('hidden').set({j:JSON.stringify([...ST.hide])});await c.doc('btype').set({j:JSON.stringify(ST.bt)})}}catch(e){}
       PSYNC=false;mergeRows();fillYears();render();changed();try{EN.renderAll()}catch(e){}
@@ -3137,5 +3147,78 @@ loadRoutes().then(build);setTimeout(build,1500);
 })();
 </script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
+<script>(()=>{
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W=$('#bkpwrap');if(!W)return;
+const COLS=['#fc4c02','#2f6fde','#0e8f80','#a21caf','#b97d00','#d1242f','#5a78e8','#2ea043'];
+let TRIPS=[],SEL=null,STG=-1,RT=new Map(),BUSY=0,NAMES={};
+try{NAMES=JSON.parse(localStorage.getItem('bd-bkp-names')||'{}')||{}}catch(e){NAMES={}}
+window.BDBKN={get:()=>NAMES,set:o=>{NAMES=o&&typeof o==='object'?o:{};try{localStorage.setItem('bd-bkp-names',JSON.stringify(NAMES))}catch(e){}if(TAB_ON())render()}};
+const TAB_ON=()=>{const b=document.getElementById('tab-bkp');return b&&b.getAttribute('aria-selected')==='true'};
+const f0=n=>isFinite(n)?Math.round(n).toLocaleString('es-ES'):'—',f1=n=>isFinite(n)?n.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1}):'—';
+const hm=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+' h '+String(m).padStart(2,'0')+' min'};
+const dd=s=>new Date(String(s).slice(0,10)+'T12:00:00');
+const fdate=s=>dd(s).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}),fshort=s=>dd(s).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+function build(){
+  const D=window.EN&&window.EN.DRV;if(!D||!D.ready||!D.ready()||!window.ENDISC)return[];
+  const L=D.metas().filter(m=>{try{return window.ENDISC(m)==='bikepacking'}catch(e){return false}}).sort((a,b)=>String(a.start_local).localeCompare(String(b.start_local)));
+  const T=[];for(const m of L){const t=T[T.length-1];if(t&&Math.round((dd(m.start_local)-dd(t.st[t.st.length-1].start_local))/864e5)<=1)t.st.push(m);else T.push({st:[m]})}
+  for(const t of T){const S=t.st;t.id=String(S[0].start_local).slice(0,16);t.from=String(S[0].start_local).slice(0,10);t.to=String(S[S.length-1].start_local).slice(0,10);
+    t.km=0;t.sec=0;t.el=0;let wn=0,ws=0,hn=0,hs=0;t.max=0;for(const m of S){const s=m.summary||{},k=(+s.distance||0)/1000;t.km+=k;t.sec+=+s.moving_time||0;t.el+=+s.elevation_gain||0;t.max=Math.max(t.max,k);if(m.w>0){ws+=m.w*(+s.moving_time||1);wn+=+s.moving_time||1}if(m.h>0){hs+=m.h*(+s.moving_time||1);hn+=+s.moving_time||1}}
+    t.w=wn?ws/wn:NaN;t.hr=hn?hs/hn:NaN;t.v=t.sec?t.km/(t.sec/3600):NaN;t.days=Math.round((dd(t.to)-dd(t.from))/864e5)+1;
+    const g=/^(actividad|bicicleta|ciclismo|gravel|salida|morning|lunch|evening|afternoon)/i;const nm=(S.find(m=>m.name&&!g.test(String(m.name).trim()))||{}).name;
+    t.def=nm?nm:'Bikepacking '+fshort(t.from)+' '+t.from.slice(0,4)}
+  return T.reverse()}
+const tname=t=>NAMES[t.id]||t.def;
+function card(t,on){return'<button type="button" class="bkpc'+(on?' on':'')+'" data-t="'+esc(t.id)+'"><b>'+esc(tname(t))+'</b><span>'+esc(fshort(t.from))+(t.to!==t.from?' – '+esc(fshort(t.to)):'')+' '+t.to.slice(0,4)+'</span><em>'+f0(t.km)+' km · '+t.st.length+' etapa'+(t.st.length===1?'':'s')+' · '+f0(t.el)+' m</em></button>'}
+function stat(l,v,s){return'<div><span>'+l+'</span><b>'+v+'</b>'+(s?'<em>'+s+'</em>':'')+'</div>'}
+function render(){
+  TRIPS=build();
+  if(!TRIPS.length){W.innerHTML='<div class="card"><h3>Bikepacking</h3><p class="mut">Aún no hay salidas marcadas como Bikepacking. En Bicicletas, abre una bici y cambia el tipo de la salida a «Bikepacking» en su desplegable: los días seguidos se agrupan solos en un viaje.</p></div>';return}
+  if(!SEL||!TRIPS.some(t=>t.id===SEL))SEL=TRIPS[0].id;
+  const t=TRIPS.find(x=>x.id===SEL),totKm=TRIPS.reduce((s,x)=>s+x.km,0),totD=TRIPS.reduce((s,x)=>s+x.days,0);
+  const mx=Math.max(...t.st.map(m=>+(m.summary||{}).distance||0))||1,mg=Math.max(...t.st.map(m=>+(m.summary||{}).elevation_gain||0))||1;
+  W.innerHTML='<div class="card bkph"><h3>Bikepacking</h3><p class="mut sm">'+TRIPS.length+' viaje'+(TRIPS.length===1?'':'s')+' · '+f0(totKm)+' km · '+totD+' día'+(totD===1?'':'s')+' en ruta. Los días seguidos se agrupan solos en un viaje.</p><div class="bkpl">'+TRIPS.map(x=>card(x,x.id===SEL)).join('')+'</div></div>'+
+   '<div class="card"><div class="bkpt"><h3>'+esc(tname(t))+'</h3><button type="button" id="bkpren" title="Cambiar el nombre del viaje" aria-label="Cambiar el nombre del viaje">✎</button></div><p class="mut sm">'+esc(fdate(t.from))+(t.to!==t.from?' – '+esc(fdate(t.to)):'')+'</p>'+
+   '<div class="bkps">'+stat('Distancia',f0(t.km)+' km',t.st.length+' etapa'+(t.st.length===1?'':'s'))+stat('Días',t.days,'')+stat('Tiempo en movimiento',hm(t.sec),'')+stat('Desnivel +',f0(t.el)+' m',f0(t.km?t.el/t.km:NaN)+' m/km')+stat('Velocidad media',f1(t.v)+' km/h','')+stat('Etapa más larga',f0(t.max)+' km','')+(isFinite(t.w)?stat('Potencia media',f0(t.w)+' W',''):'')+(isFinite(t.hr)?stat('FC media',f0(t.hr)+' ppm',''):'')+'</div>'+
+   '<div class="bkpm"><canvas id="bkpcv"></canvas><div class="bkpmsg" id="bkpmsg"></div></div>'+
+   '<div class="scroll"><table class="bst bkpst"><thead><tr><th>Etapa</th><th>Día</th><th>Nombre</th><th>km</th><th>Tiempo</th><th>Desnivel</th><th>km/h</th><th>W</th><th>FC</th></tr></thead><tbody>'+
+   t.st.map((m,i)=>{const s=m.summary||{},k=(+s.distance||0)/1000,sc=+s.moving_time||0;return'<tr class="click'+(i===STG?' on':'')+'" data-i="'+i+'" tabindex="0"><td><i class="bkpd" style="background:'+COLS[i%COLS.length]+'"></i>'+(i+1)+'</td><td>'+esc(fshort(m.start_local))+'</td><td class="bn">'+esc(m.name||'')+'<span class="bb"><i style="width:'+((+s.distance||0)/mx*100).toFixed(1)+'%;background:'+COLS[i%COLS.length]+'"></i></span></td><td>'+f1(k)+'</td><td>'+hm(sc)+'</td><td>'+f0(s.elevation_gain)+' m<span class="bb"><i style="width:'+((+s.elevation_gain||0)/mg*100).toFixed(1)+'%;background:#8a8f98"></i></span></td><td>'+f1(sc?k/(sc/3600):NaN)+'</td><td>'+(m.w>0?f0(m.w):'—')+'</td><td>'+(m.h>0?f0(m.h):'—')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+  loadTrip(t)}
+async function loadTrip(t){
+  const my=++BUSY,D=window.EN.DRV;draw(t);
+  let todo=t.st.filter(m=>!RT.has(String(m.id)));let n=0;
+  for(const m of todo){if(my!==BUSY)return;const mg=$('#bkpmsg');if(mg)mg.textContent='Cargando recorridos… '+(n++)+'/'+todo.length;
+    try{const pts=await D.route(String(m.id));RT.set(String(m.id),pts&&pts.length>3?window.ZWAPI.reduce(pts,500):[])}catch(e){RT.set(String(m.id),[])}
+    if(my===BUSY)draw(t)}
+  const mg=$('#bkpmsg');if(mg&&my===BUSY){const k=t.st.filter(m=>(RT.get(String(m.id))||[]).length>3).length;mg.textContent=k?'':'Sin recorrido GPS en estas salidas'}}
+function draw(t){
+  const cv=$('#bkpcv');if(!cv)return;const box=cv.parentNode,Wd=box.clientWidth||600,H=Math.max(260,Math.min(480,Math.round(Wd*.6))),dpr=Math.min(2,devicePixelRatio||1);
+  box.style.height=H+'px';cv.width=Math.round(Wd*dpr);cv.height=Math.round(H*dpr);cv.style.width='100%';cv.style.height='100%';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const R=t.st.map(m=>RT.get(String(m.id))||[]);let a0=90,a1=-90,b0=180,b1=-180,any=false;
+  for(const P of R)for(let i=0;i<P.length;i+=2){any=true;a0=Math.min(a0,P[i]);a1=Math.max(a1,P[i]);b0=Math.min(b0,P[i+1]);b1=Math.max(b1,P[i+1])}
+  if(!any){x.fillStyle='#2a2e33';x.fillRect(0,0,Wd,H);return}
+  const kx=Math.cos((a0+a1)/2*Math.PI/180),dla=Math.max(a1-a0,2e-4),dlo=Math.max((b1-b0)*kx,2e-4),pad=.1,s=Math.min(Wd/(dlo*(1+2*pad)),H/(dla*(1+2*pad))),ca=(a0+a1)/2,cb=(b0+b1)/2;
+  const X=q=>Wd/2+(q[1]-cb)*kx*s,Y=q=>H/2-(q[0]-ca)*s;
+  let ok=false;if(window.BASEMAP)try{ok=window.BASEMAP.draw(x,X,Y,Wd,H)}catch(e){}
+  if(!ok){x.fillStyle='#2a2e33';x.fillRect(0,0,Wd,H)}
+  x.lineCap='round';x.lineJoin='round';
+  const stroke=(P,c,w1,w2)=>{if(P.length<4)return;const pth=()=>{x.beginPath();for(let i=0;i<P.length;i+=2){const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);i?x.lineTo(px,py):x.moveTo(px,py)}};pth();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=w1;x.stroke();pth();x.strokeStyle=c;x.lineWidth=w2;x.stroke()};
+  R.forEach((P,i)=>{if(STG<0||STG!==i)stroke(P,COLS[i%COLS.length],STG<0?5.5:4.5,STG<0?3:2)});
+  if(STG>=0&&R[STG])stroke(R[STG],COLS[STG%COLS.length],8,5);
+  const dot=(P,i,c,lab)=>{if(!P||P.length<2)return;const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);x.beginPath();x.arc(px,py,lab?8:5,0,7);x.fillStyle=c;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke();if(lab){x.fillStyle='#fff';x.font='700 10px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(lab,px,py+.5)}};
+  R.forEach((P,i)=>{if(P.length>3)dot(P,0,COLS[i%COLS.length],String(i+1))});
+  const lastP=R.slice().reverse().find(P=>P.length>3);if(lastP)dot(lastP,lastP.length-2,'#d1242f','')}
+W.addEventListener('click',e=>{
+  const c=e.target.closest('.bkpc');if(c){SEL=c.dataset.t;STG=-1;render();return}
+  const r=e.target.closest('.bkpst tbody tr');if(r){const i=+r.dataset.i;STG=STG===i?-1:i;const t=TRIPS.find(x=>x.id===SEL);for(const tr of W.querySelectorAll('.bkpst tbody tr'))tr.classList.toggle('on',+tr.dataset.i===STG);if(t)draw(t);return}
+  if(e.target.closest('#bkpren')){const t=TRIPS.find(x=>x.id===SEL);if(!t)return;const v=prompt('Nombre del viaje',tname(t));if(v!==null){const o=Object.assign({},NAMES);if(v.trim()&&v.trim()!==t.def)o[t.id]=v.trim();else delete o[t.id];window.BDKN_SET(o)}}});
+window.BDKN_SET=o=>{window.BDBKN.set(o);try{window.EN&&window.EN.pTouch&&window.EN.pTouch()}catch(e){}render()};
+const refresh=()=>{if(TAB_ON())render()};
+addEventListener('bd-tipos',refresh);document.addEventListener('en-render',refresh);addEventListener('resize',()=>{if(TAB_ON()){const t=TRIPS.find(x=>x.id===SEL);if(t)draw(t)}});
+try{window.BASEMAP&&window.BASEMAP.listen(()=>{if(TAB_ON()){const t=TRIPS.find(x=>x.id===SEL);if(t)draw(t)}})}catch(e){}
+const tb=document.getElementById('tab-bkp');if(tb)new MutationObserver(()=>{if(TAB_ON())render()}).observe(tb,{attributes:true,attributeFilter:['aria-selected']});
+})();
+</script>
 </body>
 </html>
