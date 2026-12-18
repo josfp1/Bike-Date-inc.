@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.68";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.68"></script>
-<script src="bikedate-runtime.js?v=3.68"></script>
-<script src="basemap-online.js?v=3.68"></script>
+<script>/*BDV*/(function(){var V="3.69";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.69"></script>
+<script src="bikedate-runtime.js?v=3.69"></script>
+<script src="basemap-online.js?v=3.69"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@
    PICTURE: el registro completo de la salida en tiras (potencia, pulso, cadencia, velocidad, altitud, marcha), seleccionable.
    COLOUR: cabecera carbono, fondo blanco roto; amarillo potencia, rojo pulso, verde-azulado cadencia, azul velocidad.
    TYPE: Barlow Condensed para cifras y títulos, Barlow para texto. LAYOUT: cabecera-cargador, cifras, gráfico grande, luego análisis en columnas. */
-:root{color-scheme:light dark;--ac:light-dark(#4a72c9,#5b84dc);--bg:light-dark(#f7f7f4,#111316);--card:light-dark(#ffffff,#1a1d21);--ink:light-dark(#15171a,#eceef0);--mut:light-dark(#646a72,#9aa1a9);--line:light-dark(#e2e3df,#2b2f35);--head:#16191d;--pw:light-dark(#d99a00,#f4b400);--hr:light-dark(#d4313d,#ff5c66);--cad:light-dark(#0e8f80,#2cc4b0);--spd:light-dark(#3657d0,#7090ff);--alt:light-dark(#9aa0a6,#5d646c);--r1:light-dark(#15171a,#eceef0);--r2:light-dark(#c2620a,#ff9a3c)}
+:root{color-scheme:light dark;--ac:light-dark(#4f7f62,#6aa07f);--bg:light-dark(#f7f7f4,#111316);--card:light-dark(#ffffff,#1a1d21);--ink:light-dark(#15171a,#eceef0);--mut:light-dark(#646a72,#9aa1a9);--line:light-dark(#e2e3df,#2b2f35);--head:#16191d;--pw:light-dark(#d99a00,#f4b400);--hr:light-dark(#d4313d,#ff5c66);--cad:light-dark(#0e8f80,#2cc4b0);--spd:light-dark(#3657d0,#7090ff);--alt:light-dark(#9aa0a6,#5d646c);--r1:light-dark(#15171a,#eceef0);--r2:light-dark(#c2620a,#ff9a3c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.68</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.69</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -178,7 +178,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
 #strava .acts{margin:4px 0 10px}
 #strava .acts button{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none}
 #strava .acts small{color:var(--mut)}
-#strava .acts button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(74,114,201,.35)}
+#strava .acts button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(79,127,98,.35)}
 #strava .acts button[aria-pressed=true] small{color:#ffe7da;font-weight:400}
 .ssearch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px}
 .ssearch input,.ssearch select{min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
@@ -677,7 +677,7 @@ function drawMap(a){window.MPV=null;{const h=document.querySelector('#coach .rhe
  x.strokeStyle=ZB?'#e0007a':col('--ink');if(ZB)x.lineWidth=4.5;x.globalAlpha=ZB?1:HON&&HEAT.length?.85:.55;x.beginPath();x.moveTo(X(R[0]),Y(R[0]));for(let i=step;i<R.length;i+=step)x.lineTo(X(R[i]),Y(R[i]));x.lineTo(X(R[R.length-1]),Y(R[R.length-1]));x.stroke();x.globalAlpha=1;
  const H2=window.SVHL;let hl=null;if(H2){const P=R.filter(p=>isFinite(p[3])&&p[3]>=H2.t0&&p[3]<=H2.t1);if(P.length>1){hl=P;x.lineWidth=7;x.strokeStyle='var(--ac)';x.beginPath();x.moveTo(X(P[0]),Y(P[0]));for(const p of P)x.lineTo(X(p),Y(p));x.stroke()}}
  const dot=(p,c2)=>{x.beginPath();x.arc(X(p),Y(p),6,0,7);x.fillStyle=c2;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke()};
- dot(R[0],'#2ea043');dot(R[R.length-1],'#d4313d');if(window.ZONE){const Zn=window.ZONE,pc=[Zn.lat,Zn.lng],rp=Zn.r/110.574*sc*ZM.k;x.beginPath();x.arc(X(pc),Y(pc),rp,0,7);x.fillStyle='rgba(74,114,201,.12)';x.fill();x.strokeStyle='var(--ac)';x.lineWidth=2;x.stroke();x.beginPath();x.arc(X(pc),Y(pc),4,0,7);x.fillStyle='var(--ac)';x.fill()}
+ dot(R[0],'#2ea043');dot(R[R.length-1],'#d4313d');if(window.ZONE){const Zn=window.ZONE,pc=[Zn.lat,Zn.lng],rp=Zn.r/110.574*sc*ZM.k;x.beginPath();x.arc(X(pc),Y(pc),rp,0,7);x.fillStyle='rgba(79,127,98,.12)';x.fill();x.strokeStyle='var(--ac)';x.lineWidth=2;x.stroke();x.beginPath();x.arc(X(pc),Y(pc),4,0,7);x.fillStyle='var(--ac)';x.fill()}
  window.MPV={X,Y,R};window.SEGDRAW&&window.SEGDRAW(x,X,Y,R);c.style.touchAction=ZM.k!==1?'none':'pan-y';
  const lk=a.sid?'<br><a href="https://www.strava.com/activities/'+encodeURIComponent(a.sid)+'" target="_blank" rel="noopener">Ver en Strava</a>':'';
  L.innerHTML='<span><i style="background:#2ea043"></i>Salida</span><span><i style="background:#d4313d"></i>Llegada</span>'+(HON&&HEAT.length?'<span><i style="background:'+HCOL+'"></i>Mis caminos</span>':'')+(hl?'<span><i style="background:var(--ac)"></i>'+G().esc(H2.n||'Segmento seleccionado')+'</span>':'<span>Toca un segmento para verlo en naranja</span>')+(a.sid?'<span><a href="https://www.strava.com/activities/'+encodeURIComponent(a.sid)+'" target="_blank" rel="noopener">Ver en Strava</a></span>':'')}
@@ -2922,7 +2922,7 @@ function render(){const o=$('#calout');if(!o)return;const E=EN();if(!E)return;co
  h+='<div class="calleg">'+Object.keys(DN).map(k=>'<span><i class="ch d-'+k+'"></i>'+DN[k]+'</span>').join('')+'</div>';
  h+='<div class="calg" role="grid" aria-label="Calendario de '+esc(title)+'">'+['L','M','X','J','V','S','D'].map(x=>'<div class="calw" role="columnheader">'+x+'</div>').join('')+'<div class="calw calsm" role="columnheader">Sem.</div>';
  for(const w of B.weeks){for(const c of w.days){const n=c.acts.length,a=T.mx>0&&n?Math.min(.28,.06+c.km/T.mx*.22):0,chs=c.acts.slice(0,3).map(x=>'<span class="ch d-'+dsc(x)+'" title="'+esc((x.name||'')+' · '+fk(val(x).km)+' km')+'">'+Math.round(val(x).km)+'</span>').join('')+(n>3?'<span class="cmore">+'+(n-3)+'</span>':'');
-   h+='<button class="cd'+(c.out?' out':'')+(c.k===today?' now':'')+(c.k===SELD?' sel':'')+(n?' has':'')+'" data-d="'+c.k+'" role="gridcell" aria-label="'+esc(c.d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))+(n?': '+n+' salida'+(n===1?'':'s')+', '+fk(c.km)+' km':': sin salidas')+'"'+(a?' style="background:rgba(74,114,201,'+a.toFixed(2)+')"':'')+'><b class="dn">'+c.d.getDate()+'</b>'+(n>1?'<span class="dk">'+fk(c.km)+' km</span>':'')+'<span class="chs">'+chs+'</span></button>'}
+   h+='<button class="cd'+(c.out?' out':'')+(c.k===today?' now':'')+(c.k===SELD?' sel':'')+(n?' has':'')+'" data-d="'+c.k+'" role="gridcell" aria-label="'+esc(c.d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))+(n?': '+n+' salida'+(n===1?'':'s')+', '+fk(c.km)+' km':': sin salidas')+'"'+(a?' style="background:rgba(79,127,98,'+a.toFixed(2)+')"':'')+'><b class="dn">'+c.d.getDate()+'</b>'+(n>1?'<span class="dk">'+fk(c.km)+' km</span>':'')+'<span class="chs">'+chs+'</span></button>'}
   h+='<div class="calsm calwk">'+(w.wk>0?fk(w.wk)+'<small> km</small>':'')+'</div>'}
  h+='</div>';
  if(SELD){const A=B.by.get(SELD)||[],dd=new Date(SELD+'T12:00:00');
@@ -3056,7 +3056,7 @@ window.ZWBG={fq:()=>FQ,draw(x,X,Y,Rt,redraw){window.ZWRD=redraw;try{const b0_=fb
  const c=Math.cos(w.lat0*Math.PI/180),P=(ux,uy)=>{const q=[w.lat0+uy,w.lng0+ux/c];return[X(q),Y(q)]},m=KEEP.get(w.key);
  if(m&&m.id){const t=(CUR===w&&T)?T:m;let e=IC.get(w.key);if(!e||e.id!==m.id){e={id:m.id,ok:false,im:new Image()};e.im.onload=()=>{e.ok=true;redraw&&redraw()};const bu=window.BLOBURL&&BLOBURL(m.id);if(bu){e.im.src=bu;IC.set(w.key,e)}else e=null}
   if(e&&e.ok){const o=P(t.ix,t.iy),pa=P(t.ix+1,t.iy),pb=P(t.ix,t.iy+1),ih=t.iw*e.im.naturalHeight/e.im.naturalWidth*(t.sy||1);x.save();x.globalAlpha=.92;x.transform(pa[0]-o[0],pa[1]-o[1],o[0]-pb[0],o[1]-pb[1],o[0],o[1]);x.rotate((t.rot||0)*Math.PI/2+(t.ang||0)*Math.PI/180);x.scale(t.fl?-1:1,1);x.drawImage(e.im,-t.iw/2,-ih/2,t.iw,ih);x.restore()}}
- if(FQ){x.save();x.lineCap='round';x.lineJoin='round';x.lineWidth=2;x.strokeStyle='#4a72c9';x.globalAlpha=w.n>200?.1:w.n>40?.16:.26;
+ if(FQ){x.save();x.lineCap='round';x.lineJoin='round';x.lineWidth=2;x.strokeStyle='#4f7f62';x.globalAlpha=w.n>200?.1:w.n>40?.16:.26;
  for(const r of w.rs){const n=r.x.length;if(n<2)continue;x.beginPath();let q=P(r.x[0],r.y[0]);x.moveTo(q[0],q[1]);for(let i=1;i<n;i++){q=P(r.x[i],r.y[i]);x.lineTo(q[0],q[1])}x.stroke()}x.restore()}return true}catch(e){return false}}}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const w=$('#zwwrap');if(w&&w.classList.contains('zwfull')){w.classList.remove('zwfull');$('#zwfs').textContent='Pantalla completa';document.body.style.overflow='';V=null;requestAnimationFrame(()=>draw())}}});
 (async()=>{await load();refresh(null)})();
@@ -3113,7 +3113,7 @@ function drawMap(box,m,enc){const cv=box.querySelector('canvas');if(!cv)return;b
   if(virt&&!isRealW(ca,cb)&&window.ZWBG&&window.ZWBG.draw){try{const Rt=[];for(let i=0;i<P.length;i+=2)Rt.push([P[i],P[i+1]]);window.ZWBG.draw(x,X,Y,Rt,()=>{if(box.isConnected)drawMap(box,m,enc)})}catch(e){}}
   x.lineCap='round';x.lineJoin='round';
   const path=()=>{x.beginPath();for(let i=0;i<P.length;i+=2){const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);i?x.lineTo(px,py):x.moveTo(px,py)}};
-  path();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=5.5;x.stroke();path();x.strokeStyle='#4a72c9';x.lineWidth=3;x.stroke();
+  path();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=5.5;x.stroke();path();x.strokeStyle='#4f7f62';x.lineWidth=3;x.stroke();
   const dot=(i,c)=>{const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);x.beginPath();x.arc(px,py,5,0,7);x.fillStyle=c;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke()};
   dot(0,'#2ea043');dot(P.length-2,'#d1242f');box.dataset.drawn='1'}
 /* cola de mapas */
@@ -3156,7 +3156,7 @@ function drawYear(){const cv=document.getElementById('fdyc');if(!cv)return;const
   x.strokeStyle=col('--line');x.lineWidth=1;x.fillStyle=col('--mut');x.font='10px system-ui,sans-serif';x.textAlign='right';
   for(let k=0;k<=3;k++){const v=top*k/3,yy=Y(v);x.beginPath();x.moveTo(L0,yy);x.lineTo(W-R0,yy);x.stroke();x.fillText(MET==='km'?Math.round(v).toLocaleString('es-ES'):Math.round(v)+'h',L0-4,yy+3)}
   x.textAlign='center';['E','F','M','A','M','J','J','A','S','O','N','D'].forEach((l,m)=>x.fillText(l,X(Date.UTC(2023,m,15)/864e5-Date.UTC(2023,0,1)/864e5),H-5));
-  const pal=['#4a72c9',col('--ink'),'#2f6fde','#2ea043'];
+  const pal=['#4f7f62',col('--ink'),'#2f6fde','#2ea043'];
   ys.slice().reverse().forEach(y=>{const k=ys.indexOf(y),o=cum[y];x.beginPath();for(let i=0;i<=o.last;i++)i?x.lineTo(X(i),Y(o.c[i])):x.moveTo(X(i),Y(o.c[i]));x.strokeStyle=pal[k];x.globalAlpha=k?0.65:1;x.lineWidth=k?1.5:2.5;x.stroke();x.globalAlpha=1});
   if(L)L.innerHTML=ys.map((y,k)=>'<span><i style="background:'+pal[k]+'"></i>'+y+' · <b>'+(MET==='km'?nf(cum[y].tot,0)+' km':fT(cum[y].tot*3600).replace(/ \d+min$/,'').replace(/(\d+)h.*/,'$1 h'))+'</b></span>').join('')}
 function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><button type="button" id="fdsync" title="Actualizar desde Drive: vuelve a leer tu historial">Actualizar</button><button type="button" id="fdnew" title="Buscar FIT nuevos en la carpeta «nuevas» de Drive">Nuevos FIT</button><button type="button" id="fdup" title="Subir un FIT a Drive">Subir FIT</button></div><p class="mut sm" id="fdstat" style="margin:6px 0 0"></p><p class="mut sm" style="margin:4px 0 0"><button type="button" id="fdrescan" class="lnk" style="background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer" title="Vuelve a leer todos los FIT de las carpetas de entrada, aunque ya estén vistos">Releer todo</button></p></div>'}
@@ -3215,7 +3215,7 @@ loadRoutes().then(build);setTimeout(build,1500);
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const W=$('#bkpwrap');if(!W)return;
-const COLS=['#4a72c9','#e08a3c','#0e8f80','#a21caf','#b97d00','#d1242f','#5a78e8','#2ea043'];
+const COLS=['#4f7f62','#e08a3c','#3f6fd8','#a21caf','#b97d00','#d1242f','#5a78e8','#2ea043'];
 let TRIPS=[],SEL=null,STG=-1,RT=new Map(),BUSY=0,NAMES={};
 try{NAMES=JSON.parse(localStorage.getItem('bd-bkp-names')||'{}')||{}}catch(e){NAMES={}}
 window.BDBKN={get:()=>NAMES,set:o=>{NAMES=o&&typeof o==='object'?o:{};try{localStorage.setItem('bd-bkp-names',JSON.stringify(NAMES))}catch(e){}if(TAB_ON())render()}};
