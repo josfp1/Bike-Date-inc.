@@ -8,13 +8,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg?v=3.94" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.94">
+<link rel="icon" href="icon.svg?v=3.95" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.95">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.94";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.94"></script>
-<script src="bikedate-runtime.js?v=3.94"></script>
-<script src="basemap-online.js?v=3.94"></script>
+<script>/*BDV*/(function(){var V="3.95";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.95"></script>
+<script src="bikedate-runtime.js?v=3.95"></script>
+<script src="basemap-online.js?v=3.95"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -150,7 +150,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.94</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.95</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -2557,7 +2557,8 @@ async function dbSave(rows){const c=await dbInit();if(!c)return false;const by={
 
 const autoLike=b=>!b||/^\d{4}-\d{2}-\d{2}[-_ ]/.test(b)||/^\d+$/.test(b)||/^[0-9a-f-]{16,}$/i.test(b)||/^(activity|actividad|ride|workout)[-_ ]?\d*$/i.test(b);
 const cleanT=tt=>{tt=String(tt).replace(/[_+]/g,' ').replace(/\s+/g,' ').trim();const z=tt.match(/^Zwift\s*[-–]\s*(.+?)(?:\s+in\s+.*)?$/i);return z?'Zwift · '+z[1].trim():tt};
-function smartName(a,base,t){const bs=String(base||'').replace(/(\.(fit|gz))+$/i,'').trim(),virt=/virtual|indoor/i.test(a.sport||'');
+function smartName(a,base,t){const bs=String(base||'').replace(/(\.(fit|gpx|tcx|gz))+$/i,'').trim(),virt=/virtual|indoor/i.test(a.sport||'');
+  {const mg=bs.match(/^\d{4}-\d{2}-\d{2}_\d{4}_(.+)$/);if(mg&&mg[1].trim())return mg[1].trim()}
   {const mt=bs.match(/^\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-\d{2}(?:\.\d+)?[-_ ]+(.+)$/);if(mt){const tt=cleanT(mt[1]);if(tt)return tt}}
   if(bs&&!autoLike(bs)&&bs!==String(a.name||''))return bs;
   if(virt){const r=String(a.name||'').replace(/^Zwift\s*[-–]\s*/i,'').replace(/\s+in\s+.*$/i,'').trim();return 'Zwift'+(r&&!/^zwift$/i.test(r)?' · '+r:'')}
