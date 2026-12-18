@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.55";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.55"></script>
-<script src="bikedate-runtime.js?v=3.55"></script>
-<script src="basemap-online.js?v=3.55"></script>
+<script>/*BDV*/(function(){var V="3.56";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.56"></script>
+<script src="bikedate-runtime.js?v=3.56"></script>
+<script src="basemap-online.js?v=3.56"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.55</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.56</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -3178,7 +3178,23 @@ function build(){
     const g=/^(actividad|bicicleta|ciclismo|gravel|salida|morning|lunch|evening|afternoon)/i;const nm=(S.find(m=>m.name&&!g.test(String(m.name).trim()))||{}).name;
     t.def=nm?nm:'Bikepacking '+fshort(t.from)+' '+t.from.slice(0,4)}
   return T.reverse()}
-const tname=t=>NAMES[t.id]||t.def;
+let AUTO={},GEO={},AN=new Set(),GQ=Promise.resolve();
+try{AUTO=JSON.parse(localStorage.getItem('bd-bkp-auto')||'{}')||{};GEO=JSON.parse(localStorage.getItem('bd-geo')||'{}')||{}}catch(e){}
+const sv=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
+const tname=t=>NAMES[t.id]||AUTO[t.id]||t.def;
+const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+function place(la,lo){const k=la.toFixed(2)+','+lo.toFixed(2);if(GEO[k])return Promise.resolve(GEO[k]);
+  const run=async()=>{if(GEO[k])return GEO[k];await new Promise(r=>setTimeout(r,1100));
+    try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=12&accept-language=es&lat='+la+'&lon='+lo);if(!r.ok)return'';const j=await r.json(),a=j.address||{};
+      const n=a.village||a.town||a.city||a.municipality||a.hamlet||a.suburb||a.city_district||a.county||'';if(n){GEO[k]=n;sv('bd-geo',GEO)}return n}catch(e){return''}};
+  const p=GQ.then(run,run);GQ=p.catch(()=>{});return p}
+async function stageRoute(m){const id=String(m.id);if(!RT.has(id)){try{const D=window.EN.DRV,pts=await D.route(id);RT.set(id,pts&&pts.length>3?window.ZWAPI.reduce(pts,500):[])}catch(e){RT.set(id,[])}}return RT.get(id)||[]}
+async function autoName(t){if(AUTO[t.id]||AN.has(t.id))return;AN.add(t.id);
+  try{const P0=await stageRoute(t.st[0]),P1=t.st.length>1?await stageRoute(t.st[t.st.length-1]):P0;if(P0.length<4||P1.length<4)return;
+    const a=[P0[0],P0[1]],b=[P1[P1.length-2],P1[P1.length-1]],lin=hav(a[0],a[1],b[0],b[1])>Math.max(10,.1*t.km);let nm='';
+    if(lin){const o=await place(a[0],a[1]),d=await place(b[0],b[1]);if(o&&d)nm=o===d?'Bikepacking '+o:o+' → '+d}
+    else{const d=await place(P0[P0.length-2],P0[P0.length-1]);if(d)nm='Bikepacking '+d}
+    if(nm){AUTO[t.id]=nm;sv('bd-bkp-auto',AUTO);if(TAB_ON())render()}}catch(e){}finally{AN.delete(t.id)}}
 function card(t,on){return'<button type="button" class="bkpc'+(on?' on':'')+'" data-t="'+esc(t.id)+'"><b>'+esc(tname(t))+'</b><span>'+esc(fshort(t.from))+(t.to!==t.from?' – '+esc(fshort(t.to)):'')+' '+t.to.slice(0,4)+'</span><em>'+f0(t.km)+' km · '+t.st.length+' etapa'+(t.st.length===1?'':'s')+' · '+f0(t.el)+' m</em></button>'}
 function stat(l,v,s){return'<div><span>'+l+'</span><b>'+v+'</b>'+(s?'<em>'+s+'</em>':'')+'</div>'}
 function render(){
@@ -3193,7 +3209,7 @@ function render(){
    '<div class="bkpm"><canvas id="bkpcv"></canvas><div class="bkpmsg" id="bkpmsg"></div></div>'+
    '<div class="scroll"><table class="bst bkpst"><thead><tr><th>Etapa</th><th>Día</th><th>Nombre</th><th>km</th><th>Tiempo</th><th>Desnivel</th><th>km/h</th><th>W</th><th>FC</th></tr></thead><tbody>'+
    t.st.map((m,i)=>{const s=m.summary||{},k=(+s.distance||0)/1000,sc=+s.moving_time||0;return'<tr class="click'+(i===STG?' on':'')+'" data-i="'+i+'" tabindex="0"><td><i class="bkpd" style="background:'+COLS[i%COLS.length]+'"></i>'+(i+1)+'</td><td>'+esc(fshort(m.start_local))+'</td><td class="bn">'+esc(m.name||'')+'<span class="bb"><i style="width:'+((+s.distance||0)/mx*100).toFixed(1)+'%;background:'+COLS[i%COLS.length]+'"></i></span></td><td>'+f1(k)+'</td><td>'+hm(sc)+'</td><td>'+f0(s.elevation_gain)+' m<span class="bb"><i style="width:'+((+s.elevation_gain||0)/mg*100).toFixed(1)+'%;background:#8a8f98"></i></span></td><td>'+f1(sc?k/(sc/3600):NaN)+'</td><td>'+(m.w>0?f0(m.w):'—')+'</td><td>'+(m.h>0?f0(m.h):'—')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
-  loadTrip(t)}
+  loadTrip(t);for(const x of [t,...TRIPS])if(!AUTO[x.id]&&!AN.has(x.id))autoName(x)}
 async function loadTrip(t){
   const my=++BUSY,D=window.EN.DRV;draw(t);
   let todo=t.st.filter(m=>!RT.has(String(m.id)));let n=0;
