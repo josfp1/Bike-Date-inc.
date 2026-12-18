@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.62";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.62"></script>
-<script src="bikedate-runtime.js?v=3.62"></script>
-<script src="basemap-online.js?v=3.62"></script>
+<script>/*BDV*/(function(){var V="3.63";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.63"></script>
+<script src="bikedate-runtime.js?v=3.63"></script>
+<script src="basemap-online.js?v=3.63"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.62</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.63</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -460,7 +460,7 @@ tr.busy td{opacity:.5}
     #toolsmenu{position:fixed;z-index:60;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:6px}
   #toolsmenu[hidden]{display:none}#toolsmenu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer;min-height:40px}#toolsmenu button:hover{background:var(--line)}
   .tabg button.tbtools{flex:0 0 auto;font-size:20px;padding:0 14px}
-  .bkpsum{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 2px}.bkpsum div{flex:1 1 90px;border:2px solid #fc4c02;border-radius:12px;padding:6px 12px;background:light-dark(#fff4ee,#2a1a12)}.bkpsum b{display:block;font:700 32px/1.05 "Barlow Condensed",Barlow,sans-serif;color:#fc4c02}.bkpsum span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+  .bkpsm{margin:6px 0 0;font-size:15px}.bkpsm b{font-weight:700;font-size:17px}
   .bstot{border:2px solid #fc4c02;border-radius:12px;padding:8px 12px 10px;margin:6px 0 10px;background:light-dark(#fff4ee,#2a1a12)}
   .bstl{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.bstl b{font:600 15px/1.2 "Barlow Condensed",Barlow,sans-serif;color:#fc4c02;text-transform:uppercase;letter-spacing:.04em}.bstl span{font-size:12px;color:var(--mut)}
   .bstg{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px 12px;margin-top:6px}.bstg span{display:block;font-size:11px;color:var(--mut)}.bstg b{display:block;font:600 22px/1.1 "Barlow Condensed",Barlow,sans-serif}
@@ -3234,7 +3234,7 @@ async function autoName(t){if(AUTO[t.id]||AN.has(t.id))return;AN.add(t.id);
     if(lin){const o=await place(a[0],a[1]),d=await place(b[0],b[1]);if(o&&d)nm=o===d?'Bikepacking '+o:o+' → '+d}
     else{const d=await place(P0[P0.length-2],P0[P0.length-1]);if(d)nm='Bikepacking '+d}
     if(nm){AUTO[t.id]=nm;sv('bd-bkp-auto',AUTO);if(TAB_ON())render()}}catch(e){}finally{AN.delete(t.id)}}
-function hard(t){const v=t.km?t.el/t.km:0,L=v<8?['➡️','Llano']:v<12?['↗️','Ondulado']:v<16?['📈','Exigente']:v<22?['⛰️','Duro']:['🌋','Muy duro'];return'<span class="bkpz" title="Dureza: metros de desnivel por km ('+L[1]+')">'+L[0]+' '+f1(v)+' m/km</span>'}
+function hard(t){const v=t.km?t.el/t.km:0,L=v<8?['➡️','Llano']:v<12?['〰️','Ondulado']:v<16?['📈','Exigente']:v<22?['⛰️','Duro']:['🌋','Muy duro'];return'<span class="bkpz" title="Dureza: metros de desnivel por km ('+L[1]+')">'+L[0]+' '+f1(v)+' m/km</span>'}
 function card(t,on){return'<button type="button" class="bkpc'+(on?' on':'')+'" data-t="'+esc(t.id)+'"><b>'+esc(tname(t))+'</b>'+hard(t)+'<span>'+esc(fshort(t.from))+(t.to!==t.from?' – '+esc(fshort(t.to)):'')+' '+t.to.slice(0,4)+'</span><em>'+f0(t.km)+' km · '+t.st.length+' etapa'+(t.st.length===1?'':'s')+' · '+f0(t.el)+' m</em></button>'}
 function stat(l,v,s){return'<div><span>'+l+'</span><b>'+v+'</b>'+(s?'<em>'+s+'</em>':'')+'</div>'}
 function render(){
@@ -3243,7 +3243,7 @@ function render(){
   if(!SEL||!TRIPS.some(t=>t.id===SEL))SEL=TRIPS[0].id;
   const t=TRIPS.find(x=>x.id===SEL),totKm=TRIPS.reduce((s,x)=>s+x.km,0),totD=TRIPS.reduce((s,x)=>s+x.days,0);
   const mx=Math.max(...t.st.map(m=>+(m.summary||{}).distance||0))||1,mg=Math.max(...t.st.map(m=>+(m.summary||{}).elevation_gain||0))||1;
-  W.innerHTML='<div class="card bkph"><h3>Bikepacking</h3><div class="bkpsum"><div><b>'+TRIPS.length+'</b><span>viaje'+(TRIPS.length===1?'':'s')+'</span></div><div><b>'+f0(totKm)+'</b><span>km</span></div><div><b>'+totD+'</b><span>día'+(totD===1?'':'s')+' en ruta</span></div></div><div class="bkpl">'+TRIPS.map(x=>card(x,x.id===SEL)).join('')+'</div></div>'+
+  W.innerHTML='<div class="card bkph"><h3>Bikepacking</h3><p class="bkpsm"><b>'+TRIPS.length+'</b> viaje'+(TRIPS.length===1?'':'s')+' · <b>'+f0(totKm)+'</b> km · <b>'+totD+'</b> día'+(totD===1?'':'s')+' en ruta</p><div class="bkpl">'+TRIPS.map(x=>card(x,x.id===SEL)).join('')+'</div></div>'+
    '<div class="card"><div class="bkpt"><h3>'+esc(tname(t))+'</h3>'+hard(t)+'<button type="button" id="bkpren" title="Cambiar el nombre del viaje" aria-label="Cambiar el nombre del viaje">✎</button></div><p class="mut sm">'+esc(fdate(t.from))+(t.to!==t.from?' – '+esc(fdate(t.to)):'')+'</p>'+
    '<div class="bkps">'+stat('Distancia',f0(t.km)+' km',t.st.length+' etapa'+(t.st.length===1?'':'s'))+stat('Días',t.days,'')+stat('Tiempo en movimiento',hm(t.sec),'')+stat('Desnivel +',f0(t.el)+' m',f0(t.km?t.el/t.km:NaN)+' m/km')+stat('Velocidad media',f1(t.v)+' km/h','')+stat('Etapa más larga',f0(t.max)+' km','')+(isFinite(t.w)?stat('Potencia media',f0(t.w)+' W',''):'')+(isFinite(t.hr)?stat('FC media',f0(t.hr)+' ppm',''):'')+'</div>'+
    '<div class="bkpm"><canvas id="bkpcv"></canvas><div class="bkpmsg" id="bkpmsg"></div></div>'+
