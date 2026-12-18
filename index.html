@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.59";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.59"></script>
-<script src="bikedate-runtime.js?v=3.59"></script>
-<script src="basemap-online.js?v=3.59"></script>
+<script>/*BDV*/(function(){var V="3.60";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.60"></script>
+<script src="bikedate-runtime.js?v=3.60"></script>
+<script src="basemap-online.js?v=3.60"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.59</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.60</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -1796,12 +1796,12 @@ async function goLoad(){const E=G();if(goBusy||!E||!E.SP.mcp)return;goBusy=true;
 function goList(){const E=G(),m=new Map(),dv=(E.DRV&&E.DRV.on&&E.DRV.on()&&E.DRV.ready&&E.DRV.ready())?E.DRV.metas():[];for(const a of [...dv,...(GA||[]),...(E.SP.all||ALL||[]),...E.SP.list])m.set(String(a.id),a);return[...m.values()].filter(a=>E.isRide(a.sport_type)&&(GO.virt||a.sport_type!=='VirtualRide'))}
 window.GOLIST=()=>{try{return goList()}catch(e){return[]}};
 function goSum(L,f,t){let km=0,h=0,n=0;for(const a of L){const d=new Date(a.start_local);if(isNaN(d)||d<f||d>=t)continue;const s=a.summary||{};km+=(+s.distance||0)/1000;h+=(+s.moving_time||0)/3600;n++}return{km,h,n}}
-function renderGO(){const E=G();if(!E)return;const o=$('#goout'),p=goSel,PN={w:'esta semana',m:'este mes',y:'este año'};
+function renderGO(){const E=G();if(!E)return;const o=$('#goout'),p=window.GOYEAR?'y':goSel,PN={w:'esta semana',m:'este mes',y:'este año'};
  document.querySelectorAll('#gotab [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));document.querySelectorAll('#gomet [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===goMet));
  $('#govirt').checked=GO.virt!==false;for(const i of document.querySelectorAll('#goedit [data-g]')){if(document.activeElement===i)continue;const[a,k]=i.dataset.g.split('.');i.value=+GO[a][k]||''}
  if(!goOpened){goOpened=true;if(!['w','m','y'].some(x=>GO[x].km||GO[x].h))$('#goedit').open=true}
  if(!GA&&!E.SP.list.length&&!(E.DRV&&E.DRV.on&&E.DRV.on()&&E.DRV.ready&&E.DRV.ready())){o.innerHTML='<p class="mut">'+(goBusy?'Leyendo tus salidas…':E.SP.mcp?'Cargando tus salidas…':'Los objetivos usan tus salidas de Strava: abre la app desde claude.ai con Strava conectado.')+'</p>';return}
- const L=goList(),now=new Date(),s=startOf(p,now),e=addP(p,s,1),c=goSum(L,s,e),frac=Math.min(1,Math.max(0,(now-s)/(e-s))),left=Math.max(0,Math.ceil((e-now)/864e5));
+ const L=goList(),now=new Date(),s=window.GOYEAR?new Date(+window.GOYEAR,0,1):startOf(p,now),e=addP(p,s,1),c=goSum(L,s,e),frac=Math.min(1,Math.max(0,(now-s)/(e-s))),left=Math.max(0,Math.ceil((e-now)/864e5));
  const fdS=d=>d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}),fk=v=>E.f0(v),fh=v=>{const t=Math.round(Math.max(0,v)*60);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')},fHM=v=>{const t=Math.round(Math.max(0,v)*60),hh=Math.floor(t/60),mm=t%60;return hh?hh+' h'+(mm?' '+String(mm).padStart(2,'0')+' min':''):mm+' min'};
  const title=p==='w'?'Esta semana ('+fdS(s)+' – '+fdS(new Date(e.getTime()-864e5))+')':p==='m'?s.toLocaleDateString('es-ES',{month:'long',year:'numeric'}):'Año '+s.getFullYear();
  const row=(key,lab,unit,fmt)=>{const g=+GO[p][key]||0,v=c[key],U=x=>fmt(x)+(unit?' '+unit:'');
@@ -3072,13 +3072,13 @@ const fD=d=>isNaN(d)?'':d.toLocaleDateString('es-ES',{day:'numeric',month:'long'
 const ROUTES=Object.create(null),YR=Object.create(null),DIRTY=new Set(),FAIL=new Set();let COL=null,svT=0,loadedR=false;
 async function dbInit(){if(COL!==null)return COL;COL=false;try{const db=await window.claude.use('db'),U=await window.claude.use('user'),uid=U&&await U.id();if(db&&uid)COL=db.collection('data/users/'+uid+'/cache/route')}catch(e){}return COL}
 async function loadRoutes(){if(loadedR)return;loadedR=true;try{const c=await dbInit();if(!c)return;const q=await Promise.race([c.get(),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!q)return;
-  for(const d of q.docs||[]){const v=typeof d.data==='function'?d.data():d;if(!v||typeof v.j!=='string')continue;try{const o=JSON.parse(v.j);for(const k in o)if(!(k in ROUTES))ROUTES[k]=o[k]}catch(e){}}}catch(e){}}
+  for(const d of q.docs||[]){const v=typeof d.data==='function'?d.data():d;if(!v||typeof v.j!=='string')continue;try{const o=JSON.parse(v.j);for(const k in o)if(!(k in ROUTES)&&o[k]!=='')ROUTES[k]=o[k]}catch(e){}}}catch(e){}}
 function saveSoon(){clearTimeout(svT);svT=setTimeout(async()=>{try{const c=await dbInit();if(!c||!DIRTY.size)return;const ys=new Set([...DIRTY].map(id=>YR[id]||0));DIRTY.clear();
   for(const y of ys){const o={};for(const id in ROUTES)if((YR[id]||0)===y)o[id]=ROUTES[id];await c.doc('y'+y).set({j:JSON.stringify(o)})}}catch(e){}},3000)}
-async function getRoute(m){const id=String(m.id);if(id in ROUTES)return ROUTES[id];
+async function getRoute(m){const id=String(m.id);if(id in ROUTES)return ROUTES[id]==='-'?'':ROUTES[id];
   const pts=await D().route(id);YR[id]=pd(m.start_local).getFullYear()||0;
   let s='';if(pts&&pts.length>3){const Z=window.ZWAPI,red=Z.reduce(pts,160);if(red.length>=4)s=Z.penc(red)}
-  ROUTES[id]=s;DIRTY.add(id);saveSoon();return s}
+  ROUTES[id]=s||'-';DIRTY.add(id);saveSoon();return s}
 let zwT=0;const zwRedraw=()=>{clearTimeout(zwT);zwT=setTimeout(()=>{document.querySelectorAll('.fdmap').forEach(b=>{if(b._m&&b._enc&&b._m.sport_type==='VirtualRide'&&b.isConnected)try{drawMap(b,b._m,b._enc)}catch(e){}})},250)};
 document.addEventListener('zw-ready',zwRedraw);Promise.resolve(window.BLOBREADY).then(()=>{zwRedraw();setTimeout(zwRedraw,2500)});
 /* dibujo */
@@ -3100,7 +3100,7 @@ function drawMap(box,m,enc){const cv=box.querySelector('canvas');if(!cv)return;b
 /* cola de mapas */
 let busy=0;const Q=[],IDX=new Map();
 function enqueue(box){if(box.dataset.q)return;const id=box.dataset.id,m=IDX.get(id);
-  if(m&&id in ROUTES){box.dataset.q='1';const enc=ROUTES[id];box._enc=enc;if(enc)drawMap(box,m,enc);else box.insertAdjacentHTML('beforeend','<div class="nm">Sin recorrido GPS</div>');return}
+  if(m&&id in ROUTES){box.dataset.q='1';const enc=ROUTES[id]==='-'?'':ROUTES[id];box._enc=enc;if(enc)drawMap(box,m,enc);else box.insertAdjacentHTML('beforeend','<div class="nm">Sin recorrido GPS</div>');return}
   const ob=OB();if(!ob||!ob.isConnected()){if(!box.querySelector('.nm'))box.insertAdjacentHTML('beforeend','<div class="nm">Conecta Google Drive para ver el mapa</div>');box.dataset.pend='1';banner();return}
   box.dataset.q='1';box.querySelector('.nm')?.remove();Q.push(box);pump()}
 function banner(){const f=document.getElementById('fdcol');if(!f||document.getElementById('fdconn'))return;f.insertAdjacentHTML('afterbegin','<div class="card" id="fdconn" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><span>Google Drive sin conectar: para ver los mapas y abrir salidas, conéctalo.</span><button type="button" id="fdconnb">Conectar Google Drive</button></div>')}
@@ -3147,7 +3147,9 @@ function applyF(){if(DS)return BASEL.filter(m=>String(m.start_local).slice(0,10)
 function toolbar(){const ys=[...new Set(BASEL.map(m=>String(m.start_local).slice(0,4)))].sort().reverse(),bc={};for(const m of BASEL)if(m.bike)bc[m.bike]=(bc[m.bike]||0)+1;const bs=Object.keys(bc).sort((a,b)=>bc[b]-bc[a]);
   return'<div class="fdtool"><input id="fdq" type="search" placeholder="Buscar por nombre" value="'+esc(QS)+'" aria-label="Buscar por nombre"><select id="fdy" aria-label="Año"><option value="">Todos los años</option>'+ys.map(y=>'<option'+(y===YS?' selected':'')+'>'+y+'</option>').join('')+'</select><select id="fdb" aria-label="Bici"><option value="">Todas las bicis</option>'+bs.map(b=>'<option'+(b===BS?' selected':'')+' value="'+esc(b)+'">'+esc(b)+'</option>').join('')+'</select><span class="fdcnt" id="fdcnt"></span></div>'}
 function dayChip(){if(!DS)return'';const d=new Date(DS+'T12:00:00');return'<div class="card fdday" style="display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 12px"><span>📅 <b>'+esc(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</b></span><button type="button" id="fddayx">Ver todas</button></div>'}
-function refilter(){LIST=applyF();SHOWN=PAGE;const f=document.getElementById('fdfeed');if(!f)return;f.innerHTML=dayChip();const c=document.getElementById('fdcnt');if(c)c.textContent=LIST.length.toLocaleString('es-ES')+' salida'+(LIST.length===1?'':'s');
+function setGY(){const v=YS&&YS!==String(new Date().getFullYear())?YS:'';if((window.GOYEAR||'')!==v){window.GOYEAR=v;try{document.dispatchEvent(new Event('en-src'))}catch(e){}}
+  const yy=v||String(new Date().getFullYear()),b=document.querySelector('#fdsumm .fdst div:nth-child(2)');if(b){let k=0;for(const m of BASEL)if(String(m.start_local).slice(0,4)===yy)k+=((m.summary||{}).distance||0)/1000;b.innerHTML='<b>'+nf(k,0)+'</b><span>km en '+yy+'</span>'}}
+function refilter(){setGY();LIST=applyF();SHOWN=PAGE;const f=document.getElementById('fdfeed');if(!f)return;f.innerHTML=dayChip();const c=document.getElementById('fdcnt');if(c)c.textContent=LIST.length.toLocaleString('es-ES')+' salida'+(LIST.length===1?'':'s');
   if(!LIST.length){f.insertAdjacentHTML('beforeend','<div class="card"><p class="mut" style="margin:0">Ninguna salida coincide con los filtros.</p></div>');return}more(true)}
 function build(){if(GOC&&wrap.contains(GOC))STASH.appendChild(GOC);const d=D(),ALLM=d&&d.ready()?d.metas():[];BASEL=CAT==='all'?ALLM:ALLM.filter(m=>catOf(m)===CAT);if(YS&&!BASEL.some(m=>String(m.start_local).slice(0,4)===YS))YS='';if(BS&&!BASEL.some(m=>m.bike===BS))BS='';LIST=applyF();
   if(!ALLM.length){wrap.innerHTML=empty();return}
