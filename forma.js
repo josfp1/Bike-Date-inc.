@@ -73,7 +73,6 @@ function render(){
   const pcs=C.n?Math.round(100*C.cov.p/C.n):0,phs=C.n?Math.round(100*C.cov.h/C.n):0,pes=Math.max(0,100-pcs-phs);
   const rel=C.days>=180?'fiable':C.days>=42?'orientativa':'aún poco fiable (menos de 6 semanas)';
   const wks=[...C.wk.entries()].sort().slice(-12).reverse(),wmx=Math.max(1,...wks.map(e=>e[1].tss));
-  const yrs=[...C.yr.entries()].sort().reverse();
   W.innerHTML='<div class="fm"><h2>Estado de forma</h2><p class="sub">Calculado con tus '+nf(C.days)+' días de historial desde '+esc(C.first)+' · carga '+rel+'.</p>'+
    '<div class="fmg"><div class="fmc"><small>Fitness (CTL)</small><b style="color:#2f6fde">'+nf(last.ctl,0)+'</b><i>carga media 42 días</i></div>'+
    '<div class="fmc"><small>Fatiga (ATL)</small><b style="color:#d1242f">'+nf(last.atl,0)+'</b><i>carga media 7 días</i></div>'+
@@ -82,7 +81,6 @@ function render(){
    '<div class="fmp"><h3>Evolución</h3><div class="fmb" id="fmr">'+[['3 meses',90],['6 meses',180],['1 año',365],['3 años',1095],['Todo',99999]].map(r=>'<button type="button" data-r="'+r[1]+'" aria-pressed="'+(r[1]===RANGE)+'">'+r[0]+'</button>').join('')+'</div><canvas id="fmcv"></canvas>'+
    '<div class="fmlg"><span><i style="background:#2f6fde"></i>Fitness (CTL)</span><span><i style="background:#d1242f"></i>Fatiga (ATL)</span><span>Barras: forma (TSB)</span></div></div>'+
    '<div class="fmp"><h3>Últimas 12 semanas</h3><table class="fmt"><tr><th>Semana del</th><th>Carga</th><th></th><th>Horas</th><th>km</th><th>Desnivel</th></tr>'+wks.map(([k,v])=>'<tr><td>'+esc(k.slice(8)+'/'+k.slice(5,7))+'</td><td>'+nf(v.tss)+'</td><td style="text-align:left"><span class="fmbar" style="width:'+Math.round(80*v.tss/wmx)+'px"></span></td><td>'+nf(v.h,1)+'</td><td>'+nf(v.km)+'</td><td>'+nf(v.el)+' m</td></tr>').join('')+'</table></div>'+
-   '<div class="fmp"><h3>Por años</h3><table class="fmt"><tr><th>Año</th><th>Salidas</th><th>Horas</th><th>km</th><th>Desnivel</th><th>CTL máx.</th></tr>'+yrs.map(([y,v])=>'<tr><td>'+y+'</td><td>'+v.n+'</td><td>'+nf(v.h)+'</td><td>'+nf(v.km)+'</td><td>'+nf(v.el)+' m</td><td>'+nf(v.ctl)+'</td></tr>').join('')+'</table></div>'+
    '<div class="fmp"><h3>Tus parámetros</h3><div class="fmcfg"><label>FTP (W)<input id="fmf" type="number" min="100" max="500" value="'+CFG.ftp+'"></label><label>FC máx.<input id="fmx" type="number" min="120" max="230" value="'+CFG.fmax+'"></label><label>FC reposo<input id="fmn" type="number" min="30" max="90" value="'+CFG.frest+'"></label></div>'+
    '<p class="fmn" style="margin-top:10px">Origen de la carga en los últimos 90 días: '+pcs+'% potencia · '+phs+'% pulso · '+pes+'% estimada por duración. Con potencia, la intensidad usa la potencia media ×1,05 (aproxima la normalizada) respecto a tu FTP; con pulso se usa TRIMP respecto a tu FC máx. y de reposo. Es una estimación de entrenamiento, no un diagnóstico médico.</p></div></div>';
   const cv=document.getElementById('fmcv');const draw=()=>chart(cv,RANGE>=99999?C.S:C.S.slice(-RANGE));draw();
