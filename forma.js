@@ -49,9 +49,9 @@ const css=`#frmwrap{padding:12px 0 40px}.fm h2{margin:0 0 4px;font-size:1.25rem}
 .fmbar{display:inline-block;height:8px;border-radius:4px;background:#2f6fde;vertical-align:middle}.fmcfg{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.fmcfg label{font-size:.8rem;color:var(--mut);display:flex;flex-direction:column;gap:2px}.fmcfg input{width:90px;min-height:34px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
 .fmn{color:var(--mut);font-size:.82rem;line-height:1.45}.fmlg{display:flex;gap:14px;font-size:.8rem;color:var(--mut);margin-top:4px;flex-wrap:wrap}.fmlg i{display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle;border-radius:2px}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-function chart(cv,S){
+function chart(cv,S,span){
   const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=w*dpr;cv.height=h*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,w,h);
-  const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--mut').trim()||'#888',ln=cs.getPropertyValue('--line').trim()||'#8884';
+  const rc=v=>{const e=document.createElement('i');e.style.color='var('+v+')';cv.parentNode.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c||'#888'},ink=rc('--mut'),ln=rc('--line');
   const n=S.length;if(n<2)return;const pl=34,pr=8,pt=8,mid=Math.round(h*0.62),pb=18;
   const mx=Math.max(10,...S.map(p=>Math.max(p.ctl,p.atl)))*1.1,tmx=Math.max(20,...S.map(p=>Math.abs(p.tsb)))*1.1;
   const X=i=>pl+(w-pl-pr)*i/(n-1),Y=v=>pt+(mid-pt-4)*(1-v/mx),Y2=v=>mid+4+(h-pb-mid-4)*(0.5-v/(2*tmx));
@@ -62,7 +62,16 @@ function chart(cv,S){
   for(let i=0;i<n;i++){const t=S[i].tsb;g.fillStyle=t>25?'#7c8aa0':t>5?'#2ea043':t>-10?'#d9a400':t>-30?'#2f6fde':'#d1242f';const y0=Y2(0),y1=Y2(t);g.globalAlpha=.75;g.fillRect(X(i)-bw/2,Math.min(y0,y1),bw,Math.max(1,Math.abs(y1-y0)));g.globalAlpha=1}
   const line=(key,col,wd)=>{g.beginPath();for(let i=0;i<n;i++){const x=X(i),y=Y(S[i][key]);i?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle=col;g.lineWidth=wd;g.stroke()};
   line('atl','#d1242f',1.3);line('ctl','#2f6fde',2.4);
-  g.fillStyle=ink;g.textAlign='center';const step=Math.max(1,Math.floor(n/5));for(let i=0;i<n;i+=step){g.fillText(S[i].k.slice(0,7),Math.min(w-pl,Math.max(pl+18,X(i))),h-4)}
+  /* divisiones del eje X: semanas (3 meses), meses (6 meses y 1 año), trimestres o años (más) */
+  const MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],mode=span<=100?'w':span<=400?'m':span<=1200?'q':'y',tk=[];
+  for(let i=0;i<n;i++){const d=new Date(S[i].k+'T12:00:00'),dd=d.getDate(),mo=d.getMonth();
+    if(mode==='w'&&d.getDay()===1)tk.push([i,pad(dd)+'/'+pad(mo+1)]);
+    else if(mode==='m'&&dd===1)tk.push([i,MN[mo]+(mo===0?' '+String(d.getFullYear()).slice(2):'')]);
+    else if(mode==='q'&&dd===1&&mo%3===0)tk.push([i,MN[mo]+' '+String(d.getFullYear()).slice(2)]);
+    else if(mode==='y'&&dd===1&&mo===0)tk.push([i,String(d.getFullYear())])}
+  g.save();g.strokeStyle=ln;g.globalAlpha=.55;g.setLineDash([2,3]);for(const [i] of tk){const x=X(i);g.beginPath();g.moveTo(x,pt);g.lineTo(x,h-pb);g.stroke()}g.restore();
+  g.fillStyle=ink;g.textAlign='center';let lastX=-99;const gapMin=mode==='w'?36:30;
+  for(const [i,t] of tk){const x=X(i);if(x<pl+8||x>w-pr-8)continue;if(x-lastX<gapMin)continue;g.fillText(t,x,h-4);lastX=x}
 }
 function render(){
   syncCfg();const d=D();
@@ -83,8 +92,8 @@ function render(){
    '<div class="fmp"><h3>Últimas 12 semanas</h3><table class="fmt"><tr><th>Semana del</th><th>Carga</th><th></th><th>Horas</th><th>km</th><th>Desnivel</th></tr>'+wks.map(([k,v])=>'<tr><td>'+esc(k.slice(8)+'/'+k.slice(5,7))+'</td><td>'+nf(v.tss)+'</td><td style="text-align:left"><span class="fmbar" style="width:'+Math.round(80*v.tss/wmx)+'px"></span></td><td>'+nf(v.h,1)+'</td><td>'+nf(v.km)+'</td><td>'+nf(v.el)+' m</td></tr>').join('')+'</table></div>'+
    '<div class="fmp"><h3>Tus parámetros</h3><div class="fmg" style="margin:0"><div class="fmc"><small>FTP</small><b>'+CFG.ftp+'<i> W</i></b></div><div class="fmc"><small>FC mín / máx</small><b>'+CFG.frest+' / '+CFG.fmax+'<i> ppm</i></b></div><div class="fmc"><small>Peso</small><b>'+nf(CFG.kg,1)+'<i> kg</i></b></div>'+(CFG.vo2?'<div class="fmc"><small>VO2máx</small><b>'+nf(CFG.vo2,1)+'</b></div>':'')+'</div><p class="fmn" style="margin-top:10px">Se cambian en Mis datos y ajustes (icono de perfil de arriba).</p>'+
    '<p class="fmn" style="margin-top:10px">Origen de la carga en los últimos 90 días: '+pcs+'% potencia · '+phs+'% pulso · '+pes+'% estimada por duración. Con potencia, la intensidad usa la potencia media ×1,05 (aproxima la normalizada) respecto a tu FTP; con pulso se usa TRIMP respecto a tu FC máx. y de reposo. Es una estimación de entrenamiento, no un diagnóstico médico.</p></div></div>';
-  const cv=document.getElementById('fmcv');const draw=()=>chart(cv,RANGE>=99999?C.S:C.S.slice(-RANGE));draw();
-  if(!W._ro&&window.ResizeObserver){W._ro=new ResizeObserver(()=>{if(CACHE&&TAB_ON()){const c=document.getElementById('fmcv');if(c)chart(c,RANGE>=99999?CACHE.S:CACHE.S.slice(-RANGE))}});W._ro.observe(W)}
+  const cv=document.getElementById('fmcv');const draw=()=>chart(cv,RANGE>=99999?C.S:C.S.slice(-RANGE),RANGE>=99999?C.S.length:RANGE);draw();
+  if(!W._ro&&window.ResizeObserver){W._ro=new ResizeObserver(()=>{if(CACHE&&TAB_ON()){const c=document.getElementById('fmcv');if(c)chart(c,RANGE>=99999?CACHE.S:CACHE.S.slice(-RANGE),RANGE>=99999?CACHE.S.length:RANGE)}});W._ro.observe(W)}
 }
 const TAB_ON=()=>{const b=document.getElementById('tab-frm');return b&&b.getAttribute('aria-selected')==='true'};
 W.addEventListener('click',e=>{const b=e.target.closest('#fmr [data-r]');if(!b)return;RANGE=+b.dataset.r;render()});
