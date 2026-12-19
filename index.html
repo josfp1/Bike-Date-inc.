@@ -8,13 +8,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg?v=3.106" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.106">
+<link rel="icon" href="icon.svg?v=3.107" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.107">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.106";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.106"></script>
-<script src="bikedate-runtime.js?v=3.106"></script>
-<script src="basemap-online.js?v=3.106"></script>
+<script>/*BDV*/(function(){var V="3.107";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.107"></script>
+<script src="bikedate-runtime.js?v=3.107"></script>
+<script src="basemap-online.js?v=3.107"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -150,7 +150,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.106</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.107</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -161,7 +161,10 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
    <label>FTP <input id="ftp" type="number" inputmode="numeric" min="50" max="600" value="250"> W</label>
    <label>FC máx <input id="hrmax" type="number" inputmode="numeric" min="120" max="230" value="185"> ppm</label>
    <label>Peso <input id="kg" type="number" inputmode="decimal" min="30" max="150" step="0.1" value="75"> kg</label>
-   <label>Rueda <input id="wheel" type="number" inputmode="numeric" min="1800" max="2400" value="2105"> mm</label>
+   <label>FC mín <input id="hrmin" type="number" inputmode="numeric" min="25" max="100" value="50"> ppm</label>
+   <label>VO2máx <input id="vo2" type="number" inputmode="decimal" min="20" max="100" step="0.1" value="50"> ml/kg/min</label>
+   <label>Altura <input id="height" type="number" inputmode="numeric" min="120" max="230" value="175"> cm</label>
+   <input id="wheel" type="number" value="2105" hidden>
    <span class="avrow"><span>Foto de perfil</span><input type="file" id="avfile" accept="image/*" hidden><button type="button" id="avup">Subir foto</button><button type="button" id="avrm" hidden>Quitar</button></span>
   </div>
   <div id="msg" role="status"></div>
@@ -1887,7 +1890,7 @@ const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).tri
 const col=n=>{const el=document.createElement('i');el.style.color=`var(${n})`;document.body.appendChild(el);const c=getComputedStyle(el).color;el.remove();return c};
 
 const S={acts:[],cur:0,sel:null,view:null,sm:5,ax:'t'};
-const cfg={ftp:250,hrmax:185,kg:75,wheel:2105};
+const cfg={ftp:250,hrmax:185,kg:75,wheel:2105,hrmin:50,vo2:50,height:175};
 let HRZ=null;const NOGEAR=document.getElementById('nogear').textContent;
 let CFGREF=null,CFGDB=false;
 const saveCfg=()=>{try{localStorage.setItem('entrenos-cfg',JSON.stringify(cfg))}catch(e){}if(CFGREF)CFGREF.set(Object.assign({},cfg)).catch(()=>{})};
@@ -2751,7 +2754,7 @@ const GUESS=[[/\b(gravel|grx|grv|cx|cross|ciclocross|cyclocross|exploro|terra|ch
 const typeOf=n=>{if(ST.bt[n])return ST.bt[n];for(const[g,t]of GUESS)if(g.test(n))return t;return'road'};
 const sel=n=>{const t=typeOf(n);return'<select class="bty" data-b="'+esc(n)+'" aria-label="Tipo de '+esc(n)+'">'+Object.keys(TL).map(k=>'<option value="'+k+'"'+(k===t?' selected':'')+'>'+TL[k]+'</option>').join('')+'</select>'};
 /* ---------- perfil sincronizado entre dispositivos (archivo en tu carpeta de Drive) ---------- */
-const PF='bikedate-perfil.json',PD={ftp:250,hrmax:185,kg:75,wheel:2105};
+const PF='bikedate-perfil.json',PD={ftp:250,hrmax:185,kg:75,wheel:2105,hrmin:50,vo2:50,height:175};
 let PT=0,pTm=0,PSYNC=false;try{PT=+localStorage.getItem('bd-prof-t')||0}catch(e){}
 const pLocalDefault=()=>Object.keys(PD).every(k=>+EN.cfg[k]===PD[k])&&!Object.keys(ST.names).length&&!ST.hide.size&&!Object.keys(ST.bt).length;
 function pTouch(){if(PSYNC)return;PT=Date.now();try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}clearTimeout(pTm);pTm=setTimeout(()=>{pushProf().catch(()=>{})},2500)}
@@ -2791,6 +2794,7 @@ async function nSync(){const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected()
       if(f)await dcall('update_file',{fileId:f.id,contentMimeType:'application/json',base64Content:b},false);else await dcall('create_file',{title:NF,parentId:ST.fid,contentMimeType:'application/json',base64Content:b,disableConversionToGoogleType:true},false)}
     return ch}catch(e){window.__nfErr=e;return false}}
 EN.pTouch=pTouch;EN.pullProf=pullProf;EN.nSync=nSync;
+try{if(localStorage.getItem('bd-cfg-v2')!=='1'){Object.assign(EN.cfg,{ftp:270,hrmax:167,hrmin:39,kg:67,vo2:67,height:180});for(const k of['ftp','hrmax','hrmin','kg','vo2','height']){const el=document.getElementById(k);if(el)el.value=EN.cfg[k]}EN.saveCfg&&EN.saveCfg();localStorage.setItem('bd-cfg-v2','1');PSYNC=false;pTouch();window.dispatchEvent(new Event('bd-cfg'));try{(window.EN&&EN.renderAll&&EN.renderAll())}catch(e){}}}catch(e){}
 document.addEventListener('bd-connected',()=>setTimeout(()=>pullProf(),1500));
 async function setType(n,t){ST.bt[n]=t;pTouch();try{const c=await dbInit();if(c)await c.doc('btype').set({j:JSON.stringify(ST.bt)})}catch(e){}}
 let MM=null,MMr=null,BKO={};try{BKO=JSON.parse(localStorage.getItem('bd-bike-ov')||'{}')||{}}catch(e){BKO={}}
@@ -3187,7 +3191,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.106').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.107').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3257,7 +3261,7 @@ window.FEEDAPI={showDay:k=>{DS=String(k||'');const d=D(),ALLM=d&&d.ready()?d.met
 loadRoutes().then(build);setTimeout(build,1500);
 })();
 </script>
-<script src="forma.js?v=3.106"></script>
+<script src="forma.js?v=3.107"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

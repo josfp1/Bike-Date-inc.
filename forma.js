@@ -2,8 +2,8 @@
 (()=>{
 const W=document.getElementById('frmwrap');if(!W)return;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let CFG={ftp:270,fmax:168,frest:39};
-try{Object.assign(CFG,JSON.parse(localStorage.getItem('bd-forma-cfg')||'{}'))}catch(e){}
+let CFG={ftp:270,fmax:167,frest:39};
+const syncCfg=()=>{const c=(window.EN&&window.EN.cfg)||{};CFG={ftp:+c.ftp||270,fmax:+c.hrmax||167,frest:+c.hrmin||39,kg:+c.kg||67,vo2:+c.vo2||0}};
 let RANGE=365,CACHE=null;
 const D=()=>window.EN&&window.EN.DRV;
 const nf=(n,d=0)=>isFinite(n)?n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
@@ -65,7 +65,7 @@ function chart(cv,S){
   g.fillStyle=ink;g.textAlign='center';const step=Math.max(1,Math.floor(n/5));for(let i=0;i<n;i+=step){g.fillText(S[i].k.slice(0,7),Math.min(w-pl,Math.max(pl+18,X(i))),h-4)}
 }
 function render(){
-  const d=D();
+  syncCfg();const d=D();
   if(!d||!d.ready()){W.innerHTML='<div class="fm"><h2>Forma</h2><p class="sub">Conecta Google Drive y lee tus actividades para ver tu estado de forma.</p></div>';return}
   CACHE=compute();const C=CACHE;
   if(!C){W.innerHTML='<div class="fm"><h2>Forma</h2><p class="sub">Aún no hay actividades con datos.</p></div>';return}
@@ -81,14 +81,14 @@ function render(){
    '<div class="fmp"><h3>Evolución</h3><div class="fmb" id="fmr">'+[['3 meses',90],['6 meses',180],['1 año',365],['3 años',1095],['Todo',99999]].map(r=>'<button type="button" data-r="'+r[1]+'" aria-pressed="'+(r[1]===RANGE)+'">'+r[0]+'</button>').join('')+'</div><canvas id="fmcv"></canvas>'+
    '<div class="fmlg"><span><i style="background:#2f6fde"></i>Fitness (CTL)</span><span><i style="background:#d1242f"></i>Fatiga (ATL)</span><span>Barras: forma (TSB)</span></div></div>'+
    '<div class="fmp"><h3>Últimas 12 semanas</h3><table class="fmt"><tr><th>Semana del</th><th>Carga</th><th></th><th>Horas</th><th>km</th><th>Desnivel</th></tr>'+wks.map(([k,v])=>'<tr><td>'+esc(k.slice(8)+'/'+k.slice(5,7))+'</td><td>'+nf(v.tss)+'</td><td style="text-align:left"><span class="fmbar" style="width:'+Math.round(80*v.tss/wmx)+'px"></span></td><td>'+nf(v.h,1)+'</td><td>'+nf(v.km)+'</td><td>'+nf(v.el)+' m</td></tr>').join('')+'</table></div>'+
-   '<div class="fmp"><h3>Tus parámetros</h3><div class="fmcfg"><label>FTP (W)<input id="fmf" type="number" min="100" max="500" value="'+CFG.ftp+'"></label><label>FC máx.<input id="fmx" type="number" min="120" max="230" value="'+CFG.fmax+'"></label><label>FC reposo<input id="fmn" type="number" min="30" max="90" value="'+CFG.frest+'"></label></div>'+
+   '<div class="fmp"><h3>Tus parámetros</h3><div class="fmg" style="margin:0"><div class="fmc"><small>FTP</small><b>'+CFG.ftp+'<i> W</i></b></div><div class="fmc"><small>FC mín / máx</small><b>'+CFG.frest+' / '+CFG.fmax+'<i> ppm</i></b></div><div class="fmc"><small>Peso</small><b>'+nf(CFG.kg,1)+'<i> kg</i></b></div>'+(CFG.vo2?'<div class="fmc"><small>VO2máx</small><b>'+nf(CFG.vo2,1)+'</b></div>':'')+'</div><p class="fmn" style="margin-top:10px">Se cambian en Mis datos y ajustes (icono de perfil de arriba).</p>'+
    '<p class="fmn" style="margin-top:10px">Origen de la carga en los últimos 90 días: '+pcs+'% potencia · '+phs+'% pulso · '+pes+'% estimada por duración. Con potencia, la intensidad usa la potencia media ×1,05 (aproxima la normalizada) respecto a tu FTP; con pulso se usa TRIMP respecto a tu FC máx. y de reposo. Es una estimación de entrenamiento, no un diagnóstico médico.</p></div></div>';
   const cv=document.getElementById('fmcv');const draw=()=>chart(cv,RANGE>=99999?C.S:C.S.slice(-RANGE));draw();
   if(!W._ro&&window.ResizeObserver){W._ro=new ResizeObserver(()=>{if(CACHE&&TAB_ON()){const c=document.getElementById('fmcv');if(c)chart(c,RANGE>=99999?CACHE.S:CACHE.S.slice(-RANGE))}});W._ro.observe(W)}
 }
 const TAB_ON=()=>{const b=document.getElementById('tab-frm');return b&&b.getAttribute('aria-selected')==='true'};
 W.addEventListener('click',e=>{const b=e.target.closest('#fmr [data-r]');if(!b)return;RANGE=+b.dataset.r;render()});
-W.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('#fmf,#fmx,#fmn'))return;const f=+document.getElementById('fmf').value,x=+document.getElementById('fmx').value,n=+document.getElementById('fmn').value;if(f>=100&&x>n+30&&n>=30){CFG={ftp:f,fmax:x,frest:n};try{localStorage.setItem('bd-forma-cfg',JSON.stringify(CFG))}catch(er){}render()}});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('#ftp,#hrmax,#hrmin,#kg,#vo2,#height')&&TAB_ON())setTimeout(render,50)});
 const tb=document.getElementById('tab-frm');if(tb)new MutationObserver(()=>{if(TAB_ON())render()}).observe(tb,{attributes:true,attributeFilter:['aria-selected']});
 document.addEventListener('bd-connected',()=>setTimeout(()=>{if(TAB_ON())render()},2500));
 window.BDFORMA={render,compute,cfg:()=>CFG};
