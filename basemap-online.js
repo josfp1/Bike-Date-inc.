@@ -156,8 +156,41 @@
     return { at, ensure, covers: () => true, _terr: terr };
   })();
 
+  /* flechas de dirección sobre un trazado (pts = [[px,py],...] en píxeles del lienzo) */
+  function arrows(x, pts, o) {
+    try {
+      if (!pts || pts.length < 2) return;
+      o = o || {};
+      const W = o.W || 1e9, H = o.H || 1e9, gap = o.gap || 80, sz = o.size || 5.5;
+      let acc = o.off != null ? o.off : gap / 2;
+      x.save(); x.lineJoin = 'round'; x.lineCap = 'round';
+      x.fillStyle = o.fill || '#fff'; x.strokeStyle = o.stroke || 'rgba(20,22,25,.85)'; x.lineWidth = 1.6; x.globalAlpha = 1;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+        if (!(d > 0)) continue;
+        if (acc > d) { acc -= d; continue; }
+        const ang = Math.atan2(dy, dx), ca = Math.cos(ang), sa = Math.sin(ang);
+        let t = acc;
+        while (t <= d) {
+          const px = a[0] + dx * t / d, py = a[1] + dy * t / d;
+          if (px > -10 && px < W + 10 && py > -10 && py < H + 10) {
+            x.beginPath();
+            x.moveTo(px + ca * sz, py + sa * sz);
+            x.lineTo(px - ca * sz * .8 - sa * sz * .8, py - sa * sz * .8 + ca * sz * .8);
+            x.lineTo(px - ca * sz * .3, py - sa * sz * .3);
+            x.lineTo(px - ca * sz * .8 + sa * sz * .8, py - sa * sz * .8 - ca * sz * .8);
+            x.closePath(); x.stroke(); x.fill();
+          }
+          t += gap;
+        }
+        acc = t - d;
+      }
+      x.restore();
+    } catch (e) {}
+  }
+
   window.BASEMAP = {
-    draw, lines, layers: () => Object.keys(LAYERS).map(k => ({ k, n: LAYERS[k].n })), layer: () => LAY, setLayer, status: () => 'ok', listen: f => L.add(f), on: () => ON, has: () => true,
+    arrows, draw, lines, layers: () => Object.keys(LAYERS).map(k => ({ k, n: LAYERS[k].n })), layer: () => LAY, setLayer, status: () => 'ok', listen: f => L.add(f), on: () => ON, has: () => true,
     set: v => { ON = !!v; try { localStorage.setItem('entrenos-map', ON ? '1' : '0'); } catch (e) {} notify(); document.dispatchEvent(new Event('map-upd')); },
     _t: { tileX, tileY, lngOf, latOf }
   };

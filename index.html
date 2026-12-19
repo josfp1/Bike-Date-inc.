@@ -8,13 +8,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg?v=3.95" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.95">
+<link rel="icon" href="icon.svg?v=3.96" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.96">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.95";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.95"></script>
-<script src="bikedate-runtime.js?v=3.95"></script>
-<script src="basemap-online.js?v=3.95"></script>
+<script>/*BDV*/(function(){var V="3.96";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.96"></script>
+<script src="bikedate-runtime.js?v=3.96"></script>
+<script src="basemap-online.js?v=3.96"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -150,7 +150,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.95</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.96</div>
    </div>
    <div class="load">
     <button id="cfgbtn" class="avbtn" aria-expanded="false" aria-controls="cfgpan" aria-label="Mis datos y ajustes" title="Mis datos y ajustes"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="currentColor"/><path d="M3 35c1.6-7.5 7.4-11.5 14-11.5S29.4 27.5 31 35z" fill="currentColor"/><g transform="translate(31 30)"><circle r="8.5" fill="#f4b400"/><circle r="5.4" fill="none" stroke="#16191d" stroke-width="2.6" stroke-dasharray="2.3 1.95"/><circle r="2.1" fill="#16191d"/></g></svg></button>
@@ -645,7 +645,7 @@ function drawMini(c,a,hl,mk){const [x,W,H]=cv(c),R=a&&a.route,v=MZ.get(c)||{k:1,
  const B=hl&&hl.length>1?hl:mk?mk:R;let la0=90,la1=-90,lo0=180,lo1=-180;for(const p of B){la0=Math.min(la0,p[0]);la1=Math.max(la1,p[0]);lo0=Math.min(lo0,p[1]);lo1=Math.max(lo1,p[1])}
  if(B!==R){const dl=Math.max(la1-la0,lo1-lo0,.003)*.45;la0-=dl;la1+=dl;lo0-=dl;lo1+=dl}
  const k=Math.cos((la0+la1)/2*Math.PI/180),w=Math.max((lo1-lo0)*k,1e-6),h=Math.max(la1-la0,1e-6),pad=12,sc=Math.min((W-2*pad)/w,(H-2*pad)/h),ox=(W-w*sc)/2,oy=(H-h*sc)/2,X0=p=>ox+(p[1]-lo0)*k*sc,Y0=p=>H-oy-(p[0]-la0)*sc,X=p=>(X0(p)-W/2)*v.k+W/2+v.x,Y=p=>(Y0(p)-H/2)*v.k+H/2+v.y;MZW.set(c,[W,H]);c.style.touchAction=v.k!==1?'none':'pan-y';
- window.BASEMAP&&window.BASEMAP.draw(x,X,Y,W,H);heatDraw(x,X,Y,W,H,v.k>3?3:2);x.lineCap='round';x.lineJoin='round';x.lineWidth=3;x.strokeStyle=col('--ink');x.globalAlpha=HON&&HEAT.length?.7:.4;x.beginPath();const st=Math.max(1,Math.floor(R.length/2000));x.moveTo(X(R[0]),Y(R[0]));for(let i=st;i<R.length;i+=st)x.lineTo(X(R[i]),Y(R[i]));x.lineTo(X(R[R.length-1]),Y(R[R.length-1]));x.stroke();x.globalAlpha=1;
+ window.BASEMAP&&window.BASEMAP.draw(x,X,Y,W,H);heatDraw(x,X,Y,W,H,v.k>3?3:2);x.lineCap='round';x.lineJoin='round';x.lineWidth=3;x.strokeStyle=col('--ink');x.globalAlpha=HON&&HEAT.length?.7:.4;x.beginPath();const st=Math.max(1,Math.floor(R.length/2000));x.moveTo(X(R[0]),Y(R[0]));for(let i=st;i<R.length;i+=st)x.lineTo(X(R[i]),Y(R[i]));x.lineTo(X(R[R.length-1]),Y(R[R.length-1]));x.stroke();x.globalAlpha=1;{const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<R.length;i+=st)q.push([X(R[i]),Y(R[i])]);B.arrows(x,q,{W,H,gap:90})}}
  if(hl&&hl.length>1){x.lineWidth=6;x.strokeStyle='#fc4c02';x.beginPath();x.moveTo(X(hl[0]),Y(hl[0]));for(const p of hl)x.lineTo(X(p),Y(p));x.stroke()}
  const dot=(p,cl)=>{x.beginPath();x.arc(X(p),Y(p),5,0,7);x.fillStyle=cl;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke()};
  if(hl&&hl.length>1){dot(hl[0],'#2ea043');dot(hl[hl.length-1],'#d4313d')}else if(mk){dot(mk[0],'#2ea043');dot(mk[1],'#d4313d')}}
@@ -677,6 +677,7 @@ function drawMap(a){window.MPV=null;{const h=document.querySelector('#coach .rhe
  const step=Math.max(1,Math.floor(R.length/(1500*Math.min(ZM.k,6))));
  x.strokeStyle=ZB?'#e0007a':col('--ink');if(ZB)x.lineWidth=4.5;x.globalAlpha=ZB?1:HON&&HEAT.length?.85:.55;x.beginPath();x.moveTo(X(R[0]),Y(R[0]));for(let i=step;i<R.length;i+=step)x.lineTo(X(R[i]),Y(R[i]));x.lineTo(X(R[R.length-1]),Y(R[R.length-1]));x.stroke();x.globalAlpha=1;
  const H2=window.SVHL;let hl=null;if(H2){const P=R.filter(p=>isFinite(p[3])&&p[3]>=H2.t0&&p[3]<=H2.t1);if(P.length>1){hl=P;x.lineWidth=7;x.strokeStyle='#fc4c02';x.beginPath();x.moveTo(X(P[0]),Y(P[0]));for(const p of P)x.lineTo(X(p),Y(p));x.stroke()}}
+ {const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<R.length;i+=step)q.push([X(R[i]),Y(R[i])]);B.arrows(x,q,{W,H,gap:90})}}
  const dot=(p,c2)=>{x.beginPath();x.arc(X(p),Y(p),6,0,7);x.fillStyle=c2;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke()};
  dot(R[0],'#2ea043');dot(R[R.length-1],'#d4313d');if(window.ZONE){const Zn=window.ZONE,pc=[Zn.lat,Zn.lng],rp=Zn.r/110.574*sc*ZM.k;x.beginPath();x.arc(X(pc),Y(pc),rp,0,7);x.fillStyle='rgba(252,76,2,.12)';x.fill();x.strokeStyle='#fc4c02';x.lineWidth=2;x.stroke();x.beginPath();x.arc(X(pc),Y(pc),4,0,7);x.fillStyle='#fc4c02';x.fill()}
  window.MPV={X,Y,R};window.SEGDRAW&&window.SEGDRAW(x,X,Y,R);c.style.touchAction=ZM.k!==1?'none':'pan-y';
@@ -1173,6 +1174,7 @@ function draw(){if(!W)return;const x=cv.getContext('2d');x.setTransform(DPR,0,0,
   if(s.off){x.strokeStyle='#fc4c02';x.globalAlpha=.75;x.lineWidth=3.5;x.setLineDash([1,7]);x.lineCap='round';path(s.p);x.stroke();x.globalAlpha=1;x.setLineDash([]);continue}
   if(!s.t){x.strokeStyle='#fc4c02';x.lineWidth=4.5;x.stroke();continue}
   let k0=0;const t=s.t;while(k0<t.length){let k1=k0;while(k1+1<t.length&&t[k1+1]===t[k0])k1++;const sub=s.p.slice(k0,k1+2);path(sub);x.strokeStyle='#fc4c02';x.lineWidth=4.5;x.setLineDash(t[k0]==='1'?[9,6]:[]);x.lineCap=t[k0]==='1'?'butt':'round';x.stroke();x.setLineDash([]);x.lineCap='round';k0=k1+1}}
+ {const B=window.BASEMAP;if(B&&B.arrows)for(const s of SG){if(s.hide||s.off||!s.p||s.p.length<2)continue;B.arrows(x,s.p.map(q=>px(q[0],q[1])),{W,H,gap:90})}}
  if(PREV){x.setLineDash([6,6]);x.strokeStyle='#fc4c02';x.lineWidth=3;for(const [a,b] of PREV){path([a,b]);x.stroke()}x.setLineDash([])}
  if(PHOV){const [a,b]=px(PHOV[0],PHOV[1]);x.beginPath();x.arc(a,b,8,0,7);x.fillStyle='#fff';x.fill();x.beginPath();x.arc(a,b,5.5,0,7);x.fillStyle='#fc4c02';x.fill()}
  if(TMP){const [a,b]=px(TMP[0],TMP[1]);x.beginPath();x.arc(a,b,7,0,7);x.fillStyle='#fc4c02';x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke()}
@@ -3123,6 +3125,7 @@ function drawMap(box,m,enc){const cv=box.querySelector('canvas');if(!cv)return;b
   x.lineCap='round';x.lineJoin='round';
   const path=()=>{x.beginPath();for(let i=0;i<P.length;i+=2){const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);i?x.lineTo(px,py):x.moveTo(px,py)}};
   path();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=5.5;x.stroke();path();x.strokeStyle='#fc4c02';x.lineWidth=3;x.stroke();
+  {const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<P.length;i+=2)q.push([X([P[i],P[i+1]]),Y([P[i],P[i+1]])]);B.arrows(x,q,{W,H,gap:70,size:4.5})}}
   const dot=(i,c)=>{const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);x.beginPath();x.arc(px,py,5,0,7);x.fillStyle=c;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke()};
   dot(0,'#2ea043');dot(P.length-2,'#d1242f');box.dataset.drawn='1'}
 /* cola de mapas */
@@ -3302,7 +3305,7 @@ function draw(t){
   let ok=false;if(window.BASEMAP)try{ok=window.BASEMAP.draw(x,X,Y,Wd,H)}catch(e){}
   if(!ok){x.fillStyle='#2a2e33';x.fillRect(0,0,Wd,H)}
   x.lineCap='round';x.lineJoin='round';
-  const stroke=(P,c,w1,w2)=>{if(P.length<4)return;const pth=()=>{x.beginPath();for(let i=0;i<P.length;i+=2){const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);i?x.lineTo(px,py):x.moveTo(px,py)}};pth();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=w1;x.stroke();pth();x.strokeStyle=c;x.lineWidth=w2;x.stroke()};
+  const stroke=(P,c,w1,w2)=>{if(P.length<4)return;const pth=()=>{x.beginPath();for(let i=0;i<P.length;i+=2){const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);i?x.lineTo(px,py):x.moveTo(px,py)}};pth();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=w1;x.stroke();pth();x.strokeStyle=c;x.lineWidth=w2;x.stroke();{const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<P.length;i+=2)q.push([X([P[i],P[i+1]]),Y([P[i],P[i+1]])]);B.arrows(x,q,{W,H,gap:80})}}};
   R.forEach((P,i)=>{if(STG<0||STG!==i)stroke(P,COLS[i%COLS.length],STG<0?5.5:4.5,STG<0?3:2)});
   if(STG>=0&&R[STG])stroke(R[STG],COLS[STG%COLS.length],8,5);
   const dot=(P,i,c,lab)=>{if(!P||P.length<2)return;const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);x.beginPath();x.arc(px,py,lab?8:5,0,7);x.fillStyle=c;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke();if(lab){x.fillStyle='#fff';x.font='700 10px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(lab,px,py+.5)}};
