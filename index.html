@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.126" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.126">
+<link rel="icon" href="icon.svg?v=3.127" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.127">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.126";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.126"></script>
-<script src="bikedate-runtime.js?v=3.126"></script>
-<script src="basemap-online.js?v=3.126"></script>
+<script>/*BDV*/(function(){var V="3.127";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.127"></script>
+<script src="bikedate-runtime.js?v=3.127"></script>
+<script src="basemap-online.js?v=3.127"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -155,7 +155,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.126</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.127</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -2850,6 +2850,10 @@ async function nSync(){const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected()
     if(up){const body=JSON.stringify({v:1,t:Date.now(),extra:ST.extra,seen:[...ST.seen].slice(-6000)}),b=b64enc(new TextEncoder().encode(body));
       if(f)await dcall('update_file',{fileId:f.id,contentMimeType:'application/json',base64Content:b},false);else await dcall('create_file',{title:NF,parentId:ST.fid,contentMimeType:'application/json',base64Content:b,disableConversionToGoogleType:true},false)}
     return ch}catch(e){window.__nfErr=e;return false}}
+const ZF='bikedate-zonas.json';
+EN.zFile={async read(){try{const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return undefined;await ensureIds();if(!ST.fid)return undefined;const r=jsonOf(await dcall('search_files',{query:"title = '"+ZF+"' and parentId = '"+q1(ST.fid)+"' and trashed = false",excludeContentSnippets:true,pageSize:2},false)),f=(r.files||[])[0];if(!f)return{};const R=await pRemote(f);return R&&R.z&&typeof R.z==='object'?R.z:{}}catch(e){return undefined}},
+ async write(z){try{const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return false;await ensureIds();if(!ST.fid)return false;const r=jsonOf(await dcall('search_files',{query:"title = '"+ZF+"' and parentId = '"+q1(ST.fid)+"' and trashed = false",excludeContentSnippets:true,pageSize:2},false)),f=(r.files||[])[0],b=b64enc(new TextEncoder().encode(JSON.stringify({v:1,t:Date.now(),z})));
+  if(f)await dcall('update_file',{fileId:f.id,contentMimeType:'application/json',base64Content:b},false);else await dcall('create_file',{title:ZF,parentId:ST.fid,contentMimeType:'application/json',base64Content:b,disableConversionToGoogleType:true},false);return true}catch(e){return false}}};
 EN.pTouch=pTouch;EN.pullProf=pullProf;EN.nSync=nSync;
 const CFGV2={ftp:270,hrmax:167,hrmin:39,kg:67,vo2:67,height:180};
 const applyV2=()=>{Object.assign(EN.cfg,CFGV2);for(const k in CFGV2){const el=document.getElementById(k);if(el)el.value=EN.cfg[k]}EN.saveCfg&&EN.saveCfg()};
@@ -3261,21 +3265,28 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.126').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.127').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
   if(!tot)return null;const cu=ZDATA.filter(z=>z.c===1).map(z=>z.n);let best='',bv=0;for(const n of cu){if((acc[n]||0)/tot>=.15&&acc[n]>bv){best=n;bv=acc[n]}}if(!best)for(const n in acc)if(acc[n]>bv){best=n;bv=acc[n]}
   const ps=ZPASS.filter(n=>n!==best&&(acc[n]||0)*111.2>=ZMINKM);return{m:best,p:ps}}
-function zinfo(m){if(m.sport_type==='VirtualRide')return null;const id=String(m.id);if(ZC[id]!==undefined)return ZC[id];const e=ROUTES[id];if(!ZDATA||!e||e==='-')return null;try{return ZC[id]=zcalc(e)}catch(x){return null}}
+let ZN={},ZNd=false,ZNOK=false,ZNt=0;try{ZN=JSON.parse(localStorage.getItem('bd-zn')||'{}')||{}}catch(e){ZN={}}
+const znEnc=i=>i?(i.m||'')+'|'+(i.p||[]).join(','):'-',znDec=t=>{if(t==='-')return null;const q=String(t).split('|');return{m:q[0],p:q[1]?q[1].split(','):[]}};
+function znSave(){try{localStorage.setItem('bd-zn',JSON.stringify(ZN))}catch(e){}clearTimeout(ZNt);ZNt=setTimeout(znPush,8000)}
+function znPut(id,i){const t=znEnc(i);if(ZN[id]!==t){ZN[id]=t;ZNd=true;znSave()}}
+async function znPull(){const E=window.EN;if(!E||!E.zFile)return;const R=await E.zFile.read();if(R===undefined)return;let ch=false;for(const k in R)if(!(k in ZN)){ZN[k]=R[k];ch=true}ZNOK=true;if(ch){try{localStorage.setItem('bd-zn',JSON.stringify(ZN))}catch(e){}zui();if(ZS)refilter()}
+  if(Object.keys(ZN).some(k=>!(k in R))){ZNd=true;znPush()}}
+async function znPush(){if(!ZNd)return;const E=window.EN;if(!E||!E.zFile)return;const R=await E.zFile.read();if(R===undefined)return;const M=Object.assign({},R,ZN);if(await E.zFile.write(M))ZNd=false}
+function zinfo(m){if(m.sport_type==='VirtualRide')return null;const id=String(m.id);if(ZC[id]!==undefined)return ZC[id];if(id in ZN){const i=znDec(ZN[id]);return ZC[id]=i}const e=ROUTES[id];if(!e)return null;if(e==='-')return null;if(!ZDATA)return null;try{const i=zcalc(e);ZC[id]=i;if(i)znPut(id,i);return i}catch(x){return null}}
 function zoneOf(m){const i=zinfo(m);return i?i.m:''}
 function zonesOf(m){const i=zinfo(m);return i?[i.m,...i.p].filter(Boolean):[]}
-const zpend=m=>m.sport_type!=='VirtualRide'&&!(String(m.id) in ROUTES)&&!FAIL.has(String(m.id));
+const zpend=m=>m.sport_type!=='VirtualRide'&&!(String(m.id) in ZN)&&!(String(m.id) in ROUTES)&&!FAIL.has(String(m.id));
 function zui(done,tot){const sl=document.getElementById('fdz');if(sl){const c={};for(const m of BASEL)for(const z of zonesOf(m))c[z]=(c[z]||0)+1;const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]);sl.innerHTML='<option value="">Todas las zonas</option>'+ks.map(k=>'<option value="'+esc(k)+'"'+(k===ZS?' selected':'')+'>'+esc(k)+' ('+c[k]+')</option>').join('');sl.hidden=!ks.length&&!ZS}
-  const b=document.getElementById('fdzc');if(b){const pend=BASEL.filter(zpend).length;b.hidden=!ZBUSY&&!pend;b.textContent=ZBUSY?'⏹ Calculando zonas '+(done||0)+'/'+(tot||pend)+' · parar':'📍 Calcular zonas ('+pend.toLocaleString('es-ES')+')'}}
-async function zrun(){if(ZBUSY){ZSTOP=true;return}await zload();await loadRoutes();ZBUSY=true;ZSTOP=false;const todo=BASEL.filter(zpend).sort((a,b)=>String(b.start_local).localeCompare(String(a.start_local)));let i=0,done=0;const tot=todo.length;zui(0,tot);
+  const b=document.getElementById('fdzc');if(b){const pend=BASEL.filter(zpend).length;b.hidden=!ZBUSY;b.textContent=ZBUSY?'⏹ Calculando zonas '+(done||0)+'/'+(tot||pend)+' · parar':'📍 Calcular zonas ('+pend.toLocaleString('es-ES')+')'}}
+async function zrun(){if(ZBUSY){ZSTOP=true;return}await zload();await loadRoutes();ZBUSY=true;ZSTOP=false;const todo=(D()&&D().ready()?D().metas():BASEL).filter(zpend).sort((a,b)=>String(b.start_local).localeCompare(String(a.start_local)));let i=0,done=0;const tot=todo.length;zui(0,tot);
   const wk=async()=>{while(!ZSTOP&&i<todo.length){const m=todo[i++];try{await getRoute(m)}catch(e){FAIL.add(String(m.id))}done++;if(done%10===0||done===tot)zui(done,tot)}};
-  await Promise.all([wk(),wk(),wk()]);ZBUSY=false;zui();if(ZS)refilter()}
+  await Promise.all([wk(),wk(),wk()]);try{for(const m of (D()&&D().ready()?D().metas():[]))zinfo(m)}catch(e){}ZBUSY=false;zui();if(ZS)refilter()}
 function applyF(){if(DS)return BASEL.filter(m=>String(m.start_local).slice(0,10)===DS);const q=nrm(QS).trim();return BASEL.filter(m=>(!YS||String(m.start_local).slice(0,4)===YS)&&(!BS||m.bike===BS)&&(!ZS||zonesOf(m).includes(ZS))&&(!q||nrm(m.name).includes(q)))}
 function toolbar(){const ys=[...new Set(BASEL.map(m=>String(m.start_local).slice(0,4)))].sort().reverse(),bc={};for(const m of BASEL)if(m.bike)bc[m.bike]=(bc[m.bike]||0)+1;const bs=Object.keys(bc).sort((a,b)=>bc[b]-bc[a]);
   return'<div class="fdtool"><input id="fdq" type="search" placeholder="Buscar por nombre" value="'+esc(QS)+'" aria-label="Buscar por nombre"><select id="fdy" aria-label="Año"><option value="">Todos los años</option>'+ys.map(y=>'<option'+(y===YS?' selected':'')+'>'+y+'</option>').join('')+'</select><select id="fdz" aria-label="Zona" hidden><option value="">Todas las zonas</option></select><button type="button" id="fdzc" class="fdzb" hidden></button><select id="fdb" aria-label="Bici"><option value="">Todas las bicis</option>'+bs.map(b=>'<option'+(b===BS?' selected':'')+' value="'+esc(b)+'">'+esc(b)+'</option>').join('')+'</select><span class="fdcnt" id="fdcnt"></span></div>'}
@@ -3329,10 +3340,11 @@ addEventListener('resize',()=>{clearTimeout(window.__fdr);window.__fdr=setTimeou
 for(const id of ['fst','fnst']){const el=document.getElementById(id);if(el)new MutationObserver(statTxt).observe(el,{childList:true,characterData:true,subtree:true})}
 window.FEEDAPI={showDay:k=>{DS=String(k||'');const d=D(),ALLM=d&&d.ready()?d.metas():[];if(DS&&CAT!=='all'&&!ALLM.some(m=>String(m.start_local).slice(0,10)===DS&&catOf(m)===CAT))CAT='all';SHOWN=PAGE;build();if(window.SHOWTAB)window.SHOWTAB('feed');window.scrollTo({top:0,behavior:'smooth'})}};
 loadRoutes().then(build);setTimeout(build,1500);
-let AZN=0;setInterval(()=>{try{if(ZBUSY||AZN>=6||document.hidden)return;const d=D();if(!d||!d.ready()||!BASEL.length||!BASEL.some(zpend))return;AZN++;zrun()}catch(e){}},4000);
+znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout(()=>znPull().catch(()=>{}),2500));setTimeout(()=>{ZNOK=true},12000);
+let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.126"></script>
+<script src="forma.js?v=3.127"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
