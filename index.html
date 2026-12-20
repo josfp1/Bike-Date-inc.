@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.119" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.119">
+<link rel="icon" href="icon.svg?v=3.120" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.120">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.119";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.119"></script>
-<script src="bikedate-runtime.js?v=3.119"></script>
-<script src="basemap-online.js?v=3.119"></script>
+<script>/*BDV*/(function(){var V="3.120";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.120"></script>
+<script src="bikedate-runtime.js?v=3.120"></script>
+<script src="basemap-online.js?v=3.120"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -155,7 +155,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.119</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.120</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -1127,7 +1127,7 @@ body.rtlock{overflow:hidden}
  <div class="wrap card" id="rtcard"><h2>Creador de rutas</h2>
   <p class="mut sm rtintro">Toca el mapa para añadir puntos. «Carreteras» sigue las carreteras del mapa (marca «Pistas y senderos» para gravel o MTB); «Mis caminos» va solo por donde ya has rodado; «Línea recta» une los puntos directamente. Arrastra un punto para moverlo o tócalo para seleccionarlo.</p>
   <div class="rtbar">
-   <div class="seg" role="group" aria-label="Cómo unir los puntos"><button data-m="osm" aria-pressed="true">Carreteras</button><button data-m="snap" aria-pressed="false">Mis caminos</button><button data-m="line" aria-pressed="false">Línea recta</button></div><label class="rtck"><input type="checkbox" id="rtpis"> Pistas y senderos</label>
+   <div class="seg" role="group" aria-label="Cómo unir los puntos"><button data-m="osm" aria-pressed="true">Mapa (carreteras y caminos)</button><button data-m="snap" aria-pressed="false">Mis caminos</button><button data-m="line" aria-pressed="false">Línea recta</button></div><label class="rtck"><input type="checkbox" id="rtpis"> Pistas y senderos</label><span class="mut sm" style="display:block;margin-top:4px">Línea <b>continua</b> = carretera o asfalto · línea <b>discontinua</b> = pista o sendero. Usa los caminos del mapa (OpenStreetMap).</span>
    <label class="rtck"><input type="checkbox" id="rtmapon" checked> Mapa</label><label class="rtck"><input type="checkbox" id="rthon" checked> Ver mis caminos</label><select id="rtheatyr" aria-label="Año de mis caminos" hidden style="min-height:36px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><option value="">Todos los años</option></select><select id="rtlay" aria-label="Capa del mapa" title="Capa del mapa" style="min-height:36px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"></select><button type="button" id="rtheatbtn" hidden>Crear capa de caminos</button><span id="rtheatmsg" class="mut sm"></span><span id="rtheatleg" class="yleg" hidden style="flex:1 1 100%"></span><button data-a="del" disabled>Quitar punto</button><button data-a="loop">Cerrar bucle</button><button data-a="rev">Invertir</button><button data-a="load" class="rti" aria-expanded="false" aria-controls="rtload"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Cargar track</button><form class="rtgo2" id="rtgo"><input id="rtq" type="search" placeholder="Ir a una población…" aria-label="Ir a una población" autocomplete="off"><button>Ir</button></form>
   </div>
   <div class="rtload" id="rtload" hidden><span class="mut sm">Cargar un track para editarlo:</span><button data-a="ldact" id="rtldact">Salida abierta</button><label class="rtfile"><input type="file" id="rtfile" accept=".gpx,.fit,.gz,application/gpx+xml">Archivo GPX o FIT</label><button data-a="ldx" aria-label="Cerrar">✕</button></div>
@@ -1199,7 +1199,7 @@ function draw(){if(!W)return;const x=cv.getContext('2d');x.setTransform(DPR,0,0,
  x.font='12px Barlow, system-ui, sans-serif';x.textAlign='left';x.textBaseline='alphabetic';x.fillText(L>=1000?(L/1000)+' km':L+' m',12,H-17);x.globalAlpha=1}
 /* ---------- red para guiar la ruta: carreteras del mapa o mis caminos (grafo en segundo plano) ---------- */
 const gkey=(a,b)=>(a+600000)*1200007+(b+600000);
-let PIS=false;try{PIS=localStorage.getItem('entrenos-rt-pis')==='1'}catch(e){}
+let PIS=true;try{PIS=localStorage.getItem('entrenos-rt-pis')!=='0'}catch(e){}
 function buildG(T,PW,lat0,lng0,BX,BY,CELL,NBL,CLS){const kx=111320*Math.cos(lat0*Math.PI/180),ky=110540,box=[lat0-BX,lat0+BX,lng0-BY,lng0+BY],inb=(a,o)=>a>=box[0]&&a<=box[1]&&o>=box[2]&&o<=box[3];
  const cell=new Map(),la=[],lo=[],cn=[],IX=[],IY=[],adj=[],key=(a,b)=>(a+600000)*1200007+(b+600000);
  const node=(ix,iy,a,b)=>{const k=key(ix,iy);let i=cell.get(k);if(i===undefined){i=la.length;cell.set(k,i);la.push(a);lo.push(b);cn.push(1);IX.push(ix);IY.push(iy);adj.push([])}else{la[i]+=a;lo[i]+=b;cn[i]++}return i};
@@ -1330,7 +1330,7 @@ $('#rtcard').addEventListener('click',async e=>{const b=e.target.closest('button
  if(a==='back'){if(WP.length<2)return;snap();const n=WP.length;for(let i=n-2;i>=0;i--){WP.push(WP[i]);SG.push(Object.assign({},SG[i],{p:SG[i].p.slice().reverse()},SG[i].t?{t:SG[i].t.split('').reverse().join('')}:{}))}changed();return}
  if(a==='loop'){queue(async()=>{if(WP.length<2)return;const s=await segA(WP[WP.length-1],WP[0],MODE);snap();SG.push(s);WP.push(WP[0]);changed()});return}});
 $('#rtpis').checked=PIS;$('#rtpis').addEventListener('change',async e=>{PIS=e.target.checked;try{localStorage.setItem('entrenos-rt-pis',PIS?'1':'0')}catch(x){}heatLayer();draw();
- if(!SG.some(s=>s.m==='osm')){msg(PIS?'Pistas y senderos activados: la ruta podrá ir por ellos (se ven marcados al acercar el mapa).':'Solo carreteras: la ruta evitará pistas y senderos.');return}
+ if(!SG.some(s=>s.m==='osm')){msg(PIS?'Pistas y senderos activados: la ruta podrá ir por ellos (se ven marcados al acercar el mapa).':'Solo carreteras: la ruta evitará pistas y senderos. Actívalo de nuevo para que siga los caminos del mapa.');return}
  queue(async()=>{const idx=SG.map((s,i)=>s.m==='osm'?i:-1).filter(i=>i>=0);snap();msg('<b>Recalculando la ruta '+(PIS?'con pistas y senderos':'solo por carreteras')+'…</b>');const before=SG.reduce((d,s)=>d+plen(s.p),0);
   for(const i of idx){const g=await prepG([WP[i],WP[i+1]],'osm');SG[i]=segWith(g,WP[i],WP[i+1],'osm')}changed();const after=SG.reduce((d,s)=>d+plen(s.p),0),df=Math.round((after-before)/100)/10;
   if(!SG.some(s=>s.off))msg(Math.abs(df)<.1?'Ruta recalculada: no cambia, las carreteras ya eran el mejor camino.':'Ruta recalculada '+(PIS?'con pistas y senderos':'solo por carreteras')+': '+(df>0?'+':'')+df.toLocaleString('es-ES')+' km.')})});
@@ -3226,7 +3226,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.119').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.120').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3297,7 +3297,7 @@ loadRoutes().then(build);setTimeout(build,1500);
 let AZN=0;setInterval(()=>{try{if(ZBUSY||AZN>=6||document.hidden)return;const d=D();if(!d||!d.ready()||!BASEL.length||!BASEL.some(zpend))return;AZN++;zrun()}catch(e){}},4000);
 })();
 </script>
-<script src="forma.js?v=3.119"></script>
+<script src="forma.js?v=3.120"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
