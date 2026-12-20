@@ -22,7 +22,7 @@ function compute(){
   const L=d.metas().filter(m=>m.start_local);if(!L.length)return null;
   const day=new Map(),wk=new Map(),yr=new Map(),cov={p:0,h:0,e:0};
   const rc=[];
-  for(const m of L){const t=new Date(m.start_local).getTime();if(!isFinite(t))continue;
+  for(const m of L){const t=new Date(m.start_local).getTime();if(!isFinite(t)||t<new Date('1995-01-01').getTime()||t>Date.now()+864e5)continue;
     const ld=loadOf(m);if(!ld)continue;const k=dkey(t),s=m.summary||{};
     const o=day.get(k)||{tss:0,h:0};o.tss+=ld.tss;o.h+=(+s.moving_time||0)/3600;day.set(k,o);
     rc.push({t,src:ld.src});
@@ -37,7 +37,7 @@ function compute(){
     ctl+=(tss-ctl)*kc;atl+=(tss-atl)*ka;S.push({k,ctl,atl,tsb:pc-pa,tss});
     const Y=yr.get(k.slice(0,4));if(Y&&ctl>Y.ctl)Y.ctl=ctl}
   const cut=Date.now()-90*864e5;let n=0;for(const r of rc)if(r.t>=cut){n++;cov[r.src]++}
-  return{S,wk,yr,cov,n,days:S.length,first:keys[0]};
+  return{S,wk,yr,cov,n,days:S.length,adays:keys.length,nact:rc.length,first:keys[0]};
 }
 const state=t=>t>25?['Transición / muy descansado','#7c8aa0']:t>5?['Fresco: listo para rendir','#2ea043']:t>-10?['Neutral','#b97d00']:t>-30?['Zona productiva (cargando)','#2f6fde']:['Sobrecarga: riesgo de fatiga','#d1242f'];
 const css=`#frmwrap{padding:12px 0 40px}.fm h2{margin:0 0 4px;font-size:1.25rem}.fm .sub{color:var(--mut);font-size:.9rem;margin-bottom:12px}
@@ -82,7 +82,7 @@ function render(){
   const pcs=C.n?Math.round(100*C.cov.p/C.n):0,phs=C.n?Math.round(100*C.cov.h/C.n):0,pes=Math.max(0,100-pcs-phs);
   const rel=C.days>=180?'fiable':C.days>=42?'orientativa':'aún poco fiable (menos de 6 semanas)';
   const wks=[...C.wk.entries()].sort().slice(-12).reverse(),wmx=Math.max(1,...wks.map(e=>e[1].tss));
-  W.innerHTML='<div class="fm"><h2>Estado de forma</h2><p class="sub">Calculado con tus '+nf(C.days)+' días de historial desde '+esc(C.first)+' · carga '+rel+'.</p>'+
+  W.innerHTML='<div class="fm"><h2>Estado de forma</h2><p class="sub">Calculado con tus '+nf(C.nact)+' actividades en '+nf(C.adays)+' días con salida (la primera, el '+esc(C.first.slice(8)+'/'+C.first.slice(5,7)+'/'+C.first.slice(0,4))+') · carga '+rel+'.</p>'+
    '<div class="fmg"><div class="fmc"><small>Fitness (CTL)</small><b style="color:#2f6fde">'+nf(last.ctl,0)+'</b><i>carga media 42 días</i></div>'+
    '<div class="fmc"><small>Fatiga (ATL)</small><b style="color:#d1242f">'+nf(last.atl,0)+'</b><i>carga media 7 días</i></div>'+
    '<div class="fmc"><small>Forma (TSB)</small><b style="color:'+stt[1]+'">'+(last.tsb>0?'+':'')+nf(last.tsb,0)+'</b><i>'+esc(stt[0])+'</i></div>'+
