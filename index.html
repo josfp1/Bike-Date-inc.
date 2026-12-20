@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.122" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.122">
+<link rel="icon" href="icon.svg?v=3.123" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.123">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.122";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.122"></script>
-<script src="bikedate-runtime.js?v=3.122"></script>
-<script src="basemap-online.js?v=3.122"></script>
+<script>/*BDV*/(function(){var V="3.123";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.123"></script>
+<script src="bikedate-runtime.js?v=3.123"></script>
+<script src="basemap-online.js?v=3.123"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -155,7 +155,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.122</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.123</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -1393,7 +1393,7 @@ const gpxGo=async share=>{const P=fullPath(),b=$('#rtgpx'),sm=$('#rtsmsg');if(P.
  const gpx='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Bike Date inc." xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>'+xe(name)+'</name></metadata>\n<trk><name>'+xe(name)+'</name><type>cycling</type><trkseg>\n'+P.map(p=>{const el=window.ELEV?window.ELEV.at(p[0],p[1]):NaN;return '<trkpt lat="'+p[0].toFixed(6)+'" lon="'+p[1].toFixed(6)+'">'+(isFinite(el)?'<ele>'+el.toFixed(1)+'</ele>':'')+'</trkpt>'}).join('\n')+'\n</trkseg></trk>\n</gpx>\n';
  const fn=name.replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,70)||'Ruta';
  try{const blob=new Blob([gpx],{type:'application/gpx+xml'});let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
-  if(share){const file=new File([blob],fn+'.gpx',{type:'application/gpx+xml'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});sm.textContent='Compartido: elige Garmin Connect, Hammerhead o Drive.'}catch(e){sm.textContent=e&&e.name==='AbortError'?'Compartir cancelado.':'No se pudo compartir; usa «Exportar GPX».'}return}sm.textContent='Este dispositivo no permite compartir archivos; se descarga el GPX.'}
+  if(share){let file=null;for(const ty of ['application/gpx+xml','application/octet-stream','text/xml','application/xml','text/plain']){try{const f=new File([blob],fn+'.gpx',{type:ty});if(navigator.canShare&&navigator.canShare({files:[f]})){file=f;break}}catch(e){}}if(file){try{await navigator.share({files:[file],title:name});sm.textContent='Compartido: elige Garmin Connect, Hammerhead o Drive.'}catch(e){sm.textContent=e&&e.name==='AbortError'?'Compartir cancelado.':'No se pudo compartir; usa «Exportar GPX».'}return}sm.textContent='Este navegador no deja compartir archivos GPX; se descarga el GPX.'}
   if(dl&&dl.save)await dl.save({filename:fn+'.gpx',data:blob});else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn+'.gpx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
   sm.textContent='GPX descargado ('+fn+'.gpx): súbelo a tu Garmin, Hammerhead o Strava.'}
  catch(e){sm.textContent=e&&e.code==='declined'?'Descarga cancelada.':e&&e.code==='rate_limited'?'Espera un momento y repite.':'No se pudo guardar el GPX'+(e&&e.code?' ('+e.code+')':'')+'.'}finally{b.disabled=false}};
@@ -3229,7 +3229,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.122').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.123').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3300,7 +3300,7 @@ loadRoutes().then(build);setTimeout(build,1500);
 let AZN=0;setInterval(()=>{try{if(ZBUSY||AZN>=6||document.hidden)return;const d=D();if(!d||!d.ready()||!BASEL.length||!BASEL.some(zpend))return;AZN++;zrun()}catch(e){}},4000);
 })();
 </script>
-<script src="forma.js?v=3.122"></script>
+<script src="forma.js?v=3.123"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
