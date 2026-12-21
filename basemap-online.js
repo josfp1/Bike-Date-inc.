@@ -161,10 +161,10 @@
     try {
       if (!pts || pts.length < 2) return;
       o = o || {};
-      const W = o.W || 1e9, H = o.H || 1e9, gap = o.gap || 80, sz = o.size || 5.5;
+      const W = o.W || 1e9, H = o.H || 1e9, gap = o.gap || 80, sz = o.size || 4.5;
       let acc = o.off != null ? o.off : gap / 2;
       x.save(); x.lineJoin = 'round'; x.lineCap = 'round';
-      x.fillStyle = o.fill || '#fff'; x.strokeStyle = o.stroke || 'rgba(20,22,25,.85)'; x.lineWidth = 1.6; x.globalAlpha = 1;
+      x.fillStyle = o.fill || 'rgba(255,255,255,.95)'; x.strokeStyle = o.stroke || 'rgba(20,22,25,.7)'; x.lineWidth = 1.2; x.globalAlpha = 1;
       for (let i = 0; i < pts.length - 1; i++) {
         const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
         if (!(d > 0)) continue;

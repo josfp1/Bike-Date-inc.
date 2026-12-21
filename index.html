@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.127" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.127">
+<link rel="icon" href="icon.svg?v=3.128" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.128">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.127";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.127"></script>
-<script src="bikedate-runtime.js?v=3.127"></script>
-<script src="basemap-online.js?v=3.127"></script>
+<script>/*BDV*/(function(){var V="3.128";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.128"></script>
+<script src="bikedate-runtime.js?v=3.128"></script>
+<script src="basemap-online.js?v=3.128"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -155,7 +155,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.127</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.128</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -655,7 +655,7 @@ function drawMini(c,a,hl,mk){const [x,W,H]=cv(c),R=a&&a.route,v=MZ.get(c)||{k:1,
  const B=hl&&hl.length>1?hl:mk?mk:R;let la0=90,la1=-90,lo0=180,lo1=-180;for(const p of B){la0=Math.min(la0,p[0]);la1=Math.max(la1,p[0]);lo0=Math.min(lo0,p[1]);lo1=Math.max(lo1,p[1])}
  if(B!==R){const dl=Math.max(la1-la0,lo1-lo0,.003)*.45;la0-=dl;la1+=dl;lo0-=dl;lo1+=dl}
  const k=Math.cos((la0+la1)/2*Math.PI/180),w=Math.max((lo1-lo0)*k,1e-6),h=Math.max(la1-la0,1e-6),pad=12,sc=Math.min((W-2*pad)/w,(H-2*pad)/h),ox=(W-w*sc)/2,oy=(H-h*sc)/2,X0=p=>ox+(p[1]-lo0)*k*sc,Y0=p=>H-oy-(p[0]-la0)*sc,X=p=>(X0(p)-W/2)*v.k+W/2+v.x,Y=p=>(Y0(p)-H/2)*v.k+H/2+v.y;MZW.set(c,[W,H]);c.style.touchAction=v.k!==1?'none':'pan-y';
- window.BASEMAP&&window.BASEMAP.draw(x,X,Y,W,H);heatDraw(x,X,Y,W,H,v.k>3?3:2);x.lineCap='round';x.lineJoin='round';x.lineWidth=3;x.strokeStyle=col('--ink');x.globalAlpha=HON&&HEAT.length?.7:.4;x.beginPath();const st=Math.max(1,Math.floor(R.length/2000));x.moveTo(X(R[0]),Y(R[0]));for(let i=st;i<R.length;i+=st)x.lineTo(X(R[i]),Y(R[i]));x.lineTo(X(R[R.length-1]),Y(R[R.length-1]));x.stroke();x.globalAlpha=1;{const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<R.length;i+=st)q.push([X(R[i]),Y(R[i])]);B.arrows(x,q,{W,H,gap:90})}}
+ window.BASEMAP&&window.BASEMAP.draw(x,X,Y,W,H);heatDraw(x,X,Y,W,H,v.k>3?3:2);x.lineCap='round';x.lineJoin='round';const st=Math.max(1,Math.floor(R.length/2000)),ln=()=>{x.beginPath();x.moveTo(X(R[0]),Y(R[0]));for(let i=st;i<R.length;i+=st)x.lineTo(X(R[i]),Y(R[i]));x.lineTo(X(R[R.length-1]),Y(R[R.length-1]))};ln();x.strokeStyle='rgba(255,255,255,.92)';x.lineWidth=6;x.stroke();ln();x.strokeStyle='#fc4c02';x.lineWidth=3.5;x.stroke();{const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<R.length;i+=st)q.push([X(R[i]),Y(R[i])]);B.arrows(x,q,{W,H,gap:260})}}
  if(hl&&hl.length>1){x.lineWidth=6;x.strokeStyle='#fc4c02';x.beginPath();x.moveTo(X(hl[0]),Y(hl[0]));for(const p of hl)x.lineTo(X(p),Y(p));x.stroke()}
  const dot=(p,cl)=>{x.beginPath();x.arc(X(p),Y(p),5,0,7);x.fillStyle=cl;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke()};
  if(hl&&hl.length>1){dot(hl[0],'#2ea043');dot(hl[hl.length-1],'#d4313d')}else if(mk){dot(mk[0],'#2ea043');dot(mk[1],'#d4313d')}}
@@ -685,9 +685,9 @@ function drawMap(a){window.MPV=null;{const h=document.querySelector('#coach .rhe
  MP0={X0,Y0,W,H,R,inv:(sx,sy)=>{const bx=(sx-W/2-ZM.x)/ZM.k+W/2,by=(sy-H/2-ZM.y)/ZM.k+H/2;return[(H-oy-by)/sc+la0,(bx-ox)/(k*sc)+lo0]}};$('.mapz [data-z=seg]').hidden=!H0;
  window.BASEMAP&&window.BASEMAP.draw(x,X,Y,W,H);const ZB=window.ZWBG&&window.ZWBG.draw(x,X,Y,R,()=>drawMap(a));if(!(ZB&&window.ZWBG.fq&&!window.ZWBG.fq()))heatDraw(x,X,Y,W,H,ZM.k>3?3:2);x.lineWidth=3;x.lineCap='round';x.lineJoin='round';
  const step=Math.max(1,Math.floor(R.length/(1500*Math.min(ZM.k,6))));
- x.strokeStyle=ZB?'#e0007a':col('--ink');if(ZB)x.lineWidth=4.5;x.globalAlpha=ZB?1:HON&&HEAT.length?.85:.55;x.beginPath();x.moveTo(X(R[0]),Y(R[0]));for(let i=step;i<R.length;i+=step)x.lineTo(X(R[i]),Y(R[i]));x.lineTo(X(R[R.length-1]),Y(R[R.length-1]));x.stroke();x.globalAlpha=1;
+ {const ln=()=>{x.beginPath();x.moveTo(X(R[0]),Y(R[0]));for(let i=step;i<R.length;i+=step)x.lineTo(X(R[i]),Y(R[i]));x.lineTo(X(R[R.length-1]),Y(R[R.length-1]))};ln();x.strokeStyle='rgba(255,255,255,.92)';x.lineWidth=ZB?7:6;x.stroke();ln();x.strokeStyle=ZB?'#e0007a':'#fc4c02';x.lineWidth=ZB?4.5:3.5;x.stroke()}
  const H2=window.SVHL;let hl=null;if(H2){const P=R.filter(p=>isFinite(p[3])&&p[3]>=H2.t0&&p[3]<=H2.t1);if(P.length>1){hl=P;x.lineWidth=7;x.strokeStyle='#fc4c02';x.beginPath();x.moveTo(X(P[0]),Y(P[0]));for(const p of P)x.lineTo(X(p),Y(p));x.stroke()}}
- {const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<R.length;i+=step)q.push([X(R[i]),Y(R[i])]);B.arrows(x,q,{W,H,gap:90})}}
+ {const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<R.length;i+=step)q.push([X(R[i]),Y(R[i])]);B.arrows(x,q,{W,H,gap:260})}}
  const dot=(p,c2)=>{x.beginPath();x.arc(X(p),Y(p),6,0,7);x.fillStyle=c2;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke()};
  dot(R[0],'#2ea043');dot(R[R.length-1],'#d4313d');if(window.ZONE){const Zn=window.ZONE,pc=[Zn.lat,Zn.lng],rp=Zn.r/110.574*sc*ZM.k;x.beginPath();x.arc(X(pc),Y(pc),rp,0,7);x.fillStyle='rgba(252,76,2,.12)';x.fill();x.strokeStyle='#fc4c02';x.lineWidth=2;x.stroke();x.beginPath();x.arc(X(pc),Y(pc),4,0,7);x.fillStyle='#fc4c02';x.fill()}
  window.MPV={X,Y,R};window.SEGDRAW&&window.SEGDRAW(x,X,Y,R);c.style.touchAction=ZM.k!==1?'none':'pan-y';
@@ -1189,7 +1189,7 @@ function draw(){if(!W)return;const x=cv.getContext('2d');x.setTransform(DPR,0,0,
   if(s.off){x.strokeStyle='#fc4c02';x.globalAlpha=.75;x.lineWidth=3.5;x.setLineDash([1,7]);x.lineCap='round';path(s.p);x.stroke();x.globalAlpha=1;x.setLineDash([]);continue}
   if(!s.t){x.strokeStyle='#fc4c02';x.lineWidth=4.5;x.stroke();continue}
   let k0=0;const t=s.t;while(k0<t.length){let k1=k0;while(k1+1<t.length&&t[k1+1]===t[k0])k1++;const sub=s.p.slice(k0,k1+2);path(sub);x.strokeStyle='#fc4c02';x.lineWidth=4.5;x.setLineDash(t[k0]==='1'?[9,6]:[]);x.lineCap=t[k0]==='1'?'butt':'round';x.stroke();x.setLineDash([]);x.lineCap='round';k0=k1+1}}
- {const B=window.BASEMAP;if(B&&B.arrows)for(const s of SG){if(s.hide||s.off||!s.p||s.p.length<2)continue;B.arrows(x,s.p.map(q=>px(q[0],q[1])),{W,H,gap:90})}}
+ {const B=window.BASEMAP;if(B&&B.arrows)for(const s of SG){if(s.hide||s.off||!s.p||s.p.length<2)continue;B.arrows(x,s.p.map(q=>px(q[0],q[1])),{W,H,gap:240})}}
  if(PREV){x.setLineDash([6,6]);x.strokeStyle='#fc4c02';x.lineWidth=3;for(const [a,b] of PREV){path([a,b]);x.stroke()}x.setLineDash([])}
  if(PHOV){const [a,b]=px(PHOV[0],PHOV[1]);x.beginPath();x.arc(a,b,8,0,7);x.fillStyle='#fff';x.fill();x.beginPath();x.arc(a,b,5.5,0,7);x.fillStyle='#fc4c02';x.fill()}
  if(TMP){const [a,b]=px(TMP[0],TMP[1]);x.beginPath();x.arc(a,b,7,0,7);x.fillStyle='#fc4c02';x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke()}
@@ -3213,7 +3213,7 @@ function drawMap(box,m,enc){const cv=box.querySelector('canvas');if(!cv)return;b
   x.lineCap='round';x.lineJoin='round';
   const path=()=>{x.beginPath();for(let i=0;i<P.length;i+=2){const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);i?x.lineTo(px,py):x.moveTo(px,py)}};
   path();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=5.5;x.stroke();path();x.strokeStyle='#fc4c02';x.lineWidth=3;x.stroke();
-  {const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<P.length;i+=2)q.push([X([P[i],P[i+1]]),Y([P[i],P[i+1]])]);B.arrows(x,q,{W,H,gap:70,size:4.5})}}
+  {const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<P.length;i+=2)q.push([X([P[i],P[i+1]]),Y([P[i],P[i+1]])]);B.arrows(x,q,{W,H,gap:170,size:4})}}
   const dot=(i,c)=>{const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);x.beginPath();x.arc(px,py,5,0,7);x.fillStyle=c;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke()};
   dot(0,'#2ea043');dot(P.length-2,'#d1242f');box.dataset.drawn='1'}
 /* cola de mapas */
@@ -3265,7 +3265,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.127').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.128').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3344,7 +3344,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.127"></script>
+<script src="forma.js?v=3.128"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3424,7 +3424,7 @@ function draw(t){
   let ok=false;if(window.BASEMAP)try{ok=window.BASEMAP.draw(x,X,Y,Wd,H)}catch(e){}
   if(!ok){x.fillStyle='#2a2e33';x.fillRect(0,0,Wd,H)}
   x.lineCap='round';x.lineJoin='round';
-  const stroke=(P,c,w1,w2)=>{if(P.length<4)return;const pth=()=>{x.beginPath();for(let i=0;i<P.length;i+=2){const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);i?x.lineTo(px,py):x.moveTo(px,py)}};pth();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=w1;x.stroke();pth();x.strokeStyle=c;x.lineWidth=w2;x.stroke();{const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<P.length;i+=2)q.push([X([P[i],P[i+1]]),Y([P[i],P[i+1]])]);B.arrows(x,q,{W,H,gap:80})}}};
+  const stroke=(P,c,w1,w2)=>{if(P.length<4)return;const pth=()=>{x.beginPath();for(let i=0;i<P.length;i+=2){const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);i?x.lineTo(px,py):x.moveTo(px,py)}};pth();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=w1;x.stroke();pth();x.strokeStyle=c;x.lineWidth=w2;x.stroke();{const B=window.BASEMAP;if(B&&B.arrows){const q=[];for(let i=0;i<P.length;i+=2)q.push([X([P[i],P[i+1]]),Y([P[i],P[i+1]])]);B.arrows(x,q,{W,H,gap:200,size:4.5})}}};
   R.forEach((P,i)=>{if(STG<0||STG!==i)stroke(P,COLS[i%COLS.length],STG<0?5.5:4.5,STG<0?3:2)});
   if(STG>=0&&R[STG])stroke(R[STG],COLS[STG%COLS.length],8,5);
   const dot=(P,i,c,lab)=>{if(!P||P.length<2)return;const px=X([P[i],P[i+1]]),py=Y([P[i],P[i+1]]);x.beginPath();x.arc(px,py,lab?8:5,0,7);x.fillStyle=c;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke();if(lab){x.fillStyle='#fff';x.font='700 10px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(lab,px,py+.5)}};
