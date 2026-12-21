@@ -21,6 +21,7 @@
   const LAYERS = {
     osm:   { n: 'Calle',       u: (z, x, y) => 'https://tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png', z: 18, at: '© OpenStreetMap contributors' },
     min:   { n: 'Mínimo',      u: (z, x, y, dk) => 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + (dk ? 'World_Dark_Gray_Base' : 'World_Light_Gray_Base') + '/MapServer/tile/' + z + '/' + y + '/' + x, z: 16, at: 'Esri, HERE, Garmin, © OpenStreetMap contributors' },
+    rutas: { n: 'Rutas ciclistas', u: (z, x, y, dk) => 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + (dk ? 'World_Dark_Gray_Base' : 'World_Light_Gray_Base') + '/MapServer/tile/' + z + '/' + y + '/' + x, o: (z, x, y) => 'https://tile.waymarkedtrails.org/cycling/' + z + '/' + x + '/' + y + '.png', z: 16, at: 'Esri · © OpenStreetMap contributors · Waymarked Trails (CC-BY-SA)' },
     sat:   { n: 'Satélite',    u: (z, x, y) => 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + z + '/' + y + '/' + x, z: 18, at: 'Imágenes © Esri, Maxar, Earthstar Geographics' },
     topo:  { n: 'Topográfico', u: (z, x, y) => 'https://' + 'abc'[(x + y) % 3] + '.tile.opentopomap.org/' + z + '/' + x + '/' + y + '.png', z: 17, at: '© OpenStreetMap, SRTM · © OpenTopoMap (CC-BY-SA)' },
     cyclo: { n: 'Ciclista',    u: (z, x, y) => 'https://' + 'abc'[(x + y) % 3] + '.tile-cyclosm.openstreetmap.fr/cyclosm/' + z + '/' + x + '/' + y + '.png', z: 18, at: '© OpenStreetMap contributors · CyclOSM' }
@@ -47,10 +48,10 @@
   }
 
   let TOK = 0, TERR = 0;
-  function tile(z, x, y, dk) {
+  function tile(z, x, y, dk, ov) {
     const n = 1 << z; x = ((x % n) + n) % n;
     if (y < 0 || y >= n) return null;
-    const url = LAYERS[LAY].u(z, x, y, dk);
+    const url = ov ? LAYERS[LAY].o(z, x, y, dk) : LAYERS[LAY].u(z, x, y, dk);
     let e = TC.get(url);
     if (!e) {
       e = { ok: false, im: new Image() };
@@ -78,6 +79,12 @@
     x.fillStyle = LAY === 'sat' ? '#1c1f23' : dk ? '#1c1f23' : '#eae6df'; x.fillRect(0, 0, W, H);
     for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
       const e = tile(z, tx, ty, dk); if (!e || !e.ok) continue;
+      const nw = [latOf(ty, z), lngOf(tx, z)], se = [latOf(ty + 1, z), lngOf(tx + 1, z)];
+      const px = X(nw), py = Y(nw), qx = X(se), qy = Y(se);
+      x.drawImage(e.im, px, py, qx - px + 0.7, qy - py + 0.7);
+    }
+    if (LAYERS[LAY].o) for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+      const e = tile(z, tx, ty, dk, true); if (!e || !e.ok) continue;
       const nw = [latOf(ty, z), lngOf(tx, z)], se = [latOf(ty + 1, z), lngOf(tx + 1, z)];
       const px = X(nw), py = Y(nw), qx = X(se), qy = Y(se);
       x.drawImage(e.im, px, py, qx - px + 0.7, qy - py + 0.7);
