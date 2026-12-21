@@ -20,6 +20,7 @@
   /* ----- capas de mapa ----- */
   const LAYERS = {
     osm:   { n: 'Calle',       u: (z, x, y) => 'https://tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png', z: 18, at: '© OpenStreetMap contributors' },
+    min:   { n: 'Mínimo',      u: (z, x, y, dk) => 'https://' + 'abcd'[(x + y) % 4] + '.basemaps.cartocdn.com/' + (dk ? 'dark_all' : 'light_all') + '/' + z + '/' + x + '/' + y + '.png', z: 19, at: '© OpenStreetMap contributors · © CARTO' },
     sat:   { n: 'Satélite',    u: (z, x, y) => 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + z + '/' + y + '/' + x, z: 18, at: 'Imágenes © Esri, Maxar, Earthstar Geographics' },
     topo:  { n: 'Topográfico', u: (z, x, y) => 'https://' + 'abc'[(x + y) % 3] + '.tile.opentopomap.org/' + z + '/' + x + '/' + y + '.png', z: 17, at: '© OpenStreetMap, SRTM · © OpenTopoMap (CC-BY-SA)' },
     cyclo: { n: 'Ciclista',    u: (z, x, y) => 'https://' + 'abc'[(x + y) % 3] + '.tile-cyclosm.openstreetmap.fr/cyclosm/' + z + '/' + x + '/' + y + '.png', z: 18, at: '© OpenStreetMap contributors · CyclOSM' }
@@ -49,7 +50,7 @@
   function tile(z, x, y, dk) {
     const n = 1 << z; x = ((x % n) + n) % n;
     if (y < 0 || y >= n) return null;
-    const url = LAYERS[LAY].u(z, x, y);
+    const url = LAYERS[LAY].u(z, x, y, dk);
     let e = TC.get(url);
     if (!e) {
       e = { ok: false, im: new Image() };
