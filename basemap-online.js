@@ -21,7 +21,7 @@
   const LAYERS = {
     osm:   { n: 'Calle',       u: (z, x, y) => 'https://tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png', z: 18, at: '© OpenStreetMap contributors' },
     min:   { n: 'Mínimo',      u: (z, x, y, dk) => 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + (dk ? 'World_Dark_Gray_Base' : 'World_Light_Gray_Base') + '/MapServer/tile/' + z + '/' + y + '/' + x, z: 16, at: 'Esri, HERE, Garmin, © OpenStreetMap contributors' },
-    rutas: { n: 'Rutas ciclistas', u: (z, x, y, dk) => 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + (dk ? 'World_Dark_Gray_Base' : 'World_Light_Gray_Base') + '/MapServer/tile/' + z + '/' + y + '/' + x, o: (z, x, y) => 'https://tile.waymarkedtrails.org/cycling/' + z + '/' + x + '/' + y + '.png', z: 16, at: 'Esri · © OpenStreetMap contributors · Waymarked Trails (CC-BY-SA)' },
+    rutas: { bike: 1, n: 'Rutas ciclistas', u: (z, x, y, dk) => 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + (dk ? 'World_Dark_Gray_Base' : 'World_Light_Gray_Base') + '/MapServer/tile/' + z + '/' + y + '/' + x, o: (z, x, y) => 'https://tile.waymarkedtrails.org/cycling/' + z + '/' + x + '/' + y + '.png', z: 16, at: 'Esri · © OpenStreetMap contributors · Waymarked Trails (CC-BY-SA)' },
     sat:   { n: 'Satélite',    u: (z, x, y) => 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + z + '/' + y + '/' + x, z: 18, at: 'Imágenes © Esri, Maxar, Earthstar Geographics' },
     topo:  { n: 'Topográfico', u: (z, x, y) => 'https://' + 'abc'[(x + y) % 3] + '.tile.opentopomap.org/' + z + '/' + x + '/' + y + '.png', z: 17, at: '© OpenStreetMap, SRTM · © OpenTopoMap (CC-BY-SA)' },
     cyclo: { n: 'Ciclista',    u: (z, x, y) => 'https://' + 'abc'[(x + y) % 3] + '.tile-cyclosm.openstreetmap.fr/cyclosm/' + z + '/' + x + '/' + y + '.png', z: 18, at: '© OpenStreetMap contributors · CyclOSM' }
@@ -89,6 +89,7 @@
       const px = X(nw), py = Y(nw), qx = X(se), qy = Y(se);
       x.drawImage(e.im, px, py, qx - px + 0.7, qy - py + 0.7);
     }
+    if (LAYERS[LAY].bike) try { bikeDraw(x, X, Y, lo0, lo1, la0, la1); } catch (e) {}
     x.font = '10px system-ui, sans-serif'; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
     const at = LAYERS[LAY].at; try { layerBtn(x.canvas); } catch (e) {}
     x.strokeStyle = dk ? 'rgba(20,22,25,.9)' : 'rgba(255,255,255,.9)'; x.lineWidth = 3; x.strokeText(at, W - 6, H - 5);
@@ -195,6 +196,44 @@
       }
       x.restore();
     } catch (e) {}
+  }
+
+  /* ----- carriles bici (Overpass), en verde, por celdas de z=11 ----- */
+  const BC = new Map(), BZ = 11;
+  async function bikeCell(cx, cy, key) {
+    const w = lngOf(cx, BZ), e = lngOf(cx + 1, BZ), n = latOf(cy, BZ), s = latOf(cy + 1, BZ), bb = '(' + s.toFixed(5) + ',' + w.toFixed(5) + ',' + n.toFixed(5) + ',' + e.toFixed(5) + ')';
+    const q = '[out:json][timeout:60];(way["highway"="cycleway"]' + bb + ';way["highway"]["cycleway"~"^(lane|track|opposite_lane|opposite_track)$"]' + bb + ';way["highway"]["cycleway:left"~"^(lane|track|opposite_lane|opposite_track)$"]' + bb + ';way["highway"]["cycleway:right"~"^(lane|track|opposite_lane|opposite_track)$"]' + bb + ';way["highway"]["cycleway:both"~"^(lane|track)$"]' + bb + ';);out geom;';
+    for (const u of OVP) {
+      try {
+        const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
+        if (!r.ok) continue;
+        const j = await r.json(), out = [];
+        for (const wy of j.elements || []) {
+          const g = wy.geometry; if (!g || g.length < 2) continue;
+          const f = new Float64Array(g.length * 2); for (let i = 0; i < g.length; i++) { f[2 * i] = g[i].lat; f[2 * i + 1] = g[i].lon; }
+          out.push({ f, c: wy.tags && wy.tags.highway === 'cycleway' ? 1 : 0 });
+        }
+        BC.set(key, { ok: true, w: out }); notify(); return;
+      } catch (err) {}
+    }
+    BC.set(key, { ok: false, t: Date.now() });
+  }
+  function bikeDraw(x, X, Y, lo0, lo1, la0, la1) {
+    const x0 = Math.floor(tileX(lo0, BZ)), x1 = Math.floor(tileX(lo1, BZ)), y0 = Math.floor(tileY(la1, BZ)), y1 = Math.floor(tileY(la0, BZ));
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) > 12) return;
+    x.save(); x.lineCap = 'round'; x.lineJoin = 'round'; const q = [0, 0];
+    for (let cy = y0; cy <= y1; cy++) for (let cx = x0; cx <= x1; cx++) {
+      const key = cx + '/' + cy; let c = BC.get(key);
+      if (!c || (c.pending) || (!c.ok && c.t && Date.now() - c.t > 30000)) { if (!c || !c.pending) { BC.set(key, { pending: 1 }); bikeCell(cx, cy, key); } continue; }
+      if (!c.ok) continue;
+      for (const pass of [0, 1]) for (const wy of c.w) {
+        const f = wy.f; x.beginPath();
+        for (let i = 0; i < f.length; i += 2) { q[0] = f[i]; q[1] = f[i + 1]; const px = X(q), py = Y(q); i ? x.lineTo(px, py) : x.moveTo(px, py); }
+        if (pass === 0) { x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = wy.c ? 4.5 : 3.8; } else { x.strokeStyle = wy.c ? '#0f8a3c' : '#5ccf7f'; x.lineWidth = wy.c ? 2.6 : 1.8; }
+        x.stroke();
+      }
+    }
+    x.restore();
   }
 
   window.BASEMAP = {
