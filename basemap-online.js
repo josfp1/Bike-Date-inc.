@@ -90,7 +90,6 @@
       x.drawImage(e.im, px, py, qx - px + 0.7, qy - py + 0.7);
     }
     if (LAYERS[LAY].bike) try { bikeDraw(x, X, Y, lo0, lo1, la0, la1); } catch (e) {}
-    if (LAYERS[LAY].bike && W >= 280 && H >= 240) try { bikeLegend(x, W, H, dk); } catch (e) {}
     x.font = '10px system-ui, sans-serif'; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
     const at = LAYERS[LAY].at; try { layerBtn(x.canvas); } catch (e) {}
     x.strokeStyle = dk ? 'rgba(20,22,25,.9)' : 'rgba(255,255,255,.9)'; x.lineWidth = 3; x.strokeText(at, W - 6, H - 5);
@@ -234,16 +233,6 @@
         x.stroke();
       }
     }
-    x.restore();
-  }
-
-  function bikeLegend(x, W, H, dk) {
-    const rows = [['#0f8a3c', 3, 'Vía ciclista / carril bici segregado'], ['#5ccf7f', 2, 'Carril bici pintado en la calzada'], ['*', 3, 'Línea de color: ruta señalizada (nacional, regional, local o MTB)']];
-    x.save(); x.font = '11px system-ui, sans-serif'; x.textBaseline = 'middle'; x.textAlign = 'left';
-    let w = 0; for (const r of rows) w = Math.max(w, x.measureText(r[2]).width); w += 44; const rh = 17, h = rows.length * rh + 10, bx = 8, by = H - 46 - h;
-    x.fillStyle = dk ? 'rgba(20,22,25,.82)' : 'rgba(255,255,255,.88)'; x.strokeStyle = dk ? 'rgba(255,255,255,.15)' : 'rgba(0,0,0,.18)'; x.lineWidth = 1;
-    x.beginPath(); if (x.roundRect) x.roundRect(bx, by, w, h, 7); else x.rect(bx, by, w, h); x.fill(); x.stroke();
-    rows.forEach((r, i) => { const y = by + 5 + rh * i + rh / 2; x.lineWidth = r[1]; x.lineCap = 'round'; if (r[0] === '*') { ['#d63a3a', '#2f6fde', '#8a3fc0'].forEach((cc, k) => { x.strokeStyle = cc; x.beginPath(); x.moveTo(bx + 8 + k * 7, y); x.lineTo(bx + 13 + k * 7, y); x.stroke(); }); } else { x.strokeStyle = r[0]; x.beginPath(); x.moveTo(bx + 8, y); x.lineTo(bx + 28, y); x.stroke(); } x.fillStyle = dk ? '#e6e3dc' : '#2b2823'; x.fillText(r[2], bx + 36, y); });
     x.restore();
   }
 
