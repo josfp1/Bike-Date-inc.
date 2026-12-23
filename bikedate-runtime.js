@@ -345,10 +345,9 @@
     const b = document.getElementById('bdbar'); if (!b) return;
     const ok = token && Date.now() < exp - 60000, has = !!clientId();
     const s = b.querySelector('[data-s]'), who = ACCT && (ACCT.name || ACCT.email);
-    s.textContent = ok ? ('Conectado a Google Drive' + (who ? ' · ' + who : '')) : has ? ('Google Drive sin conectar' + (who ? ' · última cuenta: ' + who : '')) : 'Falta el ID de cliente de Google';
-    const im = b.querySelector('[data-av]');
-    const ph = window.BD_PHOTO && window.BD_PHOTO.get();
-    if (ph) { im.src = ph; im.hidden = false; } else im.hidden = true;
+    s.textContent = ok ? ('Drive conectado' + (who ? ' · ' + who : '')) : has ? ('Drive sin conectar' + (who ? ' · ' + who : '')) : 'Falta el ID de cliente de Google';
+    s.title = s.textContent;
+    b.querySelector('[data-dot]').style.background = ok ? '#2fa37a' : has ? '#d9a400' : '#d1242f';
     b.querySelector('[data-go]').textContent = ok ? 'Reconectar' : 'Conectar Google Drive';
     const sw = b.querySelector('[data-sw]'); if (sw) sw.hidden = !has;
   }
@@ -356,11 +355,17 @@
     if (document.getElementById('bdbar')) return;
     const b = document.createElement('div');
     b.id = 'bdbar';
-    b.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;background:#21252a;color:#dfe2e5;font:14px system-ui,sans-serif';
-    b.innerHTML = '<img data-av hidden referrerpolicy="no-referrer" alt="" width="28" height="28" style="border-radius:50%"><b data-s></b><button data-go type="button" style="min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--ac,#fc4c02);background:var(--ac,#fc4c02);color:#fff;font:inherit;font-weight:600;cursor:pointer"></button><button data-sw type="button" title="Entrar con otra cuenta de Google" style="min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #555;background:none;color:inherit;font:inherit;cursor:pointer">Cambiar cuenta</button>' +
-      '<details style="margin-left:auto"><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center">ID de cliente</summary>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><input data-cid type="text" placeholder="xxxxxxxx.apps.googleusercontent.com" style="min-height:40px;padding:0 8px;border-radius:8px;border:1px solid #555;width:min(420px,80vw);font:inherit">' +
-      '<button data-save type="button" style="min-height:40px;padding:0 12px;border-radius:8px;font:inherit;cursor:pointer">Guardar</button></div></details>';
+    b.style.cssText = 'position:relative;display:flex;gap:8px;align-items:center;padding:4px 12px;min-height:40px;background:#21252a;color:#dfe2e5;font:13px system-ui,sans-serif';
+    const bt = 'min-height:32px;padding:0 12px;border-radius:8px;font:inherit;cursor:pointer;';
+    b.innerHTML = '<span data-dot style="width:8px;height:8px;border-radius:50%;flex:none;background:#d9a400"></span>' +
+      '<b data-s style="font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>' +
+      '<button data-go type="button" style="' + bt + 'border:1px solid var(--ac,#fc4c02);background:var(--ac,#fc4c02);color:#fff;font-weight:600;white-space:nowrap"></button>' +
+      '<details data-more><summary aria-label="Opciones de conexión" title="Opciones de conexión" style="cursor:pointer;list-style:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid #555;font-size:16px">⚙</summary>' +
+      '<div style="position:absolute;left:8px;right:8px;top:100%;z-index:60;background:#2b3036;border:1px solid #444;border-radius:10px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:8px">' +
+      '<button data-sw type="button" title="Entrar con otra cuenta de Google" style="' + bt + 'border:1px solid #555;background:none;color:inherit;text-align:left">Cambiar de cuenta de Google</button>' +
+      '<label style="font-size:12px;color:#b4bac1">ID de cliente de Google</label>' +
+      '<div style="display:flex;gap:6px"><input data-cid type="text" placeholder="xxxxxxxx.apps.googleusercontent.com" style="flex:1;min-width:0;min-height:36px;padding:0 8px;border-radius:8px;border:1px solid #555;font:inherit">' +
+      '<button data-save type="button" style="' + bt + '">Guardar</button></div></div></details>';
     document.body.insertBefore(b, document.body.firstChild);
     b.querySelector('[data-cid]').value = clientId();
     b.querySelector('[data-save]').onclick = () => { LS.set('bd-client-id', b.querySelector('[data-cid]').value.trim()); bar(); };
