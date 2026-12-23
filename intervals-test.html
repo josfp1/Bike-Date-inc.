@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prueba Intervals.icu · Bike Date inc.</title>
+<style>body{font:15px system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;background:#0a0b0d;color:#e6e3dc}input,button{font:inherit;min-height:44px;border-radius:8px;border:1px solid #444;padding:0 12px;background:#14171b;color:inherit}button{background:#fc4c02;border-color:#fc4c02;color:#fff;font-weight:600;cursor:pointer}pre{background:#14171b;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word}.ok{color:#2fa37a}.ko{color:#e5534b}small{color:#9aa0a6}</style></head><body>
+<h1>Prueba con Intervals.icu</h1>
+<p>Comprueba si tu navegador puede pedir tus actividades a Intervals.icu y si los FIT que entrega traen los datos que usa la app. La clave solo se usa en este navegador y no se guarda ni se envía a ningún otro sitio.</p>
+<p><input id="k" type="password" placeholder="Clave de API de Intervals.icu" autocomplete="off" style="width:100%;box-sizing:border-box"></p>
+<p><label>FIT original de Garmin para comparar (opcional): <input id="o" type="file" accept=".fit,.zip"></label></p>
+<p><button id="go">Probar</button></p><pre id="out">Pega tu clave y pulsa «Probar».</pre>
+<script>
+const $=s=>document.querySelector(s),out=$('#out'),log=t=>{out.textContent+=t+'\n'};
+async function gunzip(u8){const ds=new DecompressionStream('gzip'),w=ds.writable.getWriter();w.write(u8);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer())}
+async function unzip(u8){const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;let p=dv.getUint32(e+16,true);const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),lo=dv.getUint32(p+42,true),ln=dv.getUint16(lo+26,true),lx=dv.getUint16(lo+28,true),raw=u8.subarray(lo+30+ln+lx,lo+30+ln+lx+cs);if(meth===0)return raw;const ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(raw);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer())}
+function stats(u8){const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);let p=u8[0];const end=u8.length-2,defs={},c={},R={recs:0,gearEv:0,hr:0,pw:0,gps:0,dev:0,msgs:{}};
+ try{while(p<end){let h=u8[p++],lt;if(h&0x80)lt=(h>>5)&3;else if(h&0x40){p++;const le=u8[p++]===0,gm=dv.getUint16(p,le);p+=2;const nf=u8[p++],fl=[];for(let i=0;i<nf;i++){fl.push([u8[p],u8[p+1]]);p+=3}if(h&0x20){const nd=u8[p++];for(let i=0;i<nd;i++){fl.push([255,u8[p+1]]);p+=3;R.dev++}}defs[h&15]=[gm,fl,le];continue}else lt=h&15;
+  const d=defs[lt];if(!d)break;const gm=d[0];R.msgs[gm]=(R.msgs[gm]||0)+1;let ev=-1;for(const[n,z]of d[1]){if(gm===20){if(n===3&&u8[p]!==255)R.hr++;if(n===7&&z>=2&&dv.getUint16(p,d[2])!==65535)R.pw++;if(n===0&&dv.getInt32(p,d[2])!==0x7fffffff)R.gps++}if(gm===21&&n===0)ev=u8[p];p+=z}
+  if(gm===20)R.recs++;if(gm===21&&(ev===42||ev===43))R.gearEv++}}catch(e){}return R}
+const fmt=(n,R)=>`${n}: registros ${R.recs}, con pulso ${R.hr}, con potencia ${R.pw}, con GPS ${R.gps}, cambios de marcha ${R.gearEv}, campos de desarrollador ${R.dev}`;
+$('#go').onclick=async()=>{out.textContent='';const key=$('#k').value.trim();if(!key){log('Falta la clave.');return}
+ const of=$('#o').files[0];if(of){let u=new Uint8Array(await of.arrayBuffer());if(u[0]===0x50&&u[1]===0x4b)u=await unzip(u);log('ORIGINAL (Garmin) → '+fmt(of.name,stats(u)));log('')}
+ const H={Authorization:'Basic '+btoa('API_KEY:'+key)},d=new Date(),n=d.toISOString().slice(0,10),o=new Date(d-21*864e5).toISOString().slice(0,10);
+ let list;try{const r=await fetch(`https://intervals.icu/api/v1/athlete/0/activities?oldest=${o}&newest=${n}`,{headers:H});log('Lista de actividades: HTTP '+r.status+(r.ok?'  ✓ el navegador SÍ puede pedirlas (CORS correcto)':''));if(!r.ok){log(await r.text());return}list=await r.json()}catch(e){log('✗ El navegador NO puede pedir la lista (probablemente bloqueado por CORS): '+e.message);return}
+ log('Actividades en los últimos 21 días: '+list.length);
+ for(const a of list.slice(-4).reverse()){log('');log(`• ${a.start_date_local||''} · ${a.name||''} · ${a.type||''} · ${a.distance?(a.distance/1000).toFixed(1)+' km':''} · origen ${a.source||'?'} · tipo de archivo ${a.file_type||'?'}`);
+  try{const r=await fetch(`https://intervals.icu/api/v1/activity/${a.id}/file`,{headers:H});if(!r.ok){log('  ✗ archivo: HTTP '+r.status);continue}let u=new Uint8Array(await r.arrayBuffer());if(u[0]===0x1f&&u[1]===0x8b)u=await gunzip(u);log('  '+(u[8]===0x2e?'FIT':'no es FIT')+' · '+u.length+' bytes');if(u[8]===0x2e)log('  '+fmt('Intervals',stats(u)))}catch(e){log('  ✗ archivo bloqueado: '+e.message)}}
+ log('');log('Fin de la prueba.')};
+</script></body></html>
