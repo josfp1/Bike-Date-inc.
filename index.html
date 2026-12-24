@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.163" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.163">
+<link rel="icon" href="icon.svg?v=3.164" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.164">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.163";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.163"></script>
-<script src="bikedate-runtime.js?v=3.163"></script>
-<script src="basemap-online.js?v=3.163"></script>
+<script>/*BDV*/(function(){var V="3.164";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.164"></script>
+<script src="bikedate-runtime.js?v=3.164"></script>
+<script src="basemap-online.js?v=3.164"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.163</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.164</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -368,7 +368,7 @@ body.mapfslock{overflow:hidden}
   .spi{position:relative}.spk{flex:none;width:44px;text-align:center;font-size:11px;color:var(--mut);line-height:1.1}.spk b{display:block;font:600 22px/1 "Barlow Condensed",Barlow,sans-serif;color:var(--ink)}
   .spi .sgn small{font-size:14px;color:var(--mut);font-weight:400}.spi .up{color:var(--hr)}.spi .dn{color:#2fa37a}
   .spi .spb{position:absolute;left:0;bottom:0;height:3px;background:var(--ac);opacity:.55}
-  .rko{display:inline-block;vertical-align:-4px;margin-left:5px}
+  .rko{display:inline-block;vertical-align:-4px;margin-left:5px}.sgp .hist{font-size:10px;color:var(--mut);letter-spacing:.03em}
   .spi.best .sgp{color:#2fa37a;font-weight:700}.spi.worst .sgp{color:var(--hr);font-weight:700}
   #spsum{font-size:14px;color:var(--mut);margin:0 0 8px}#spsum:empty{display:none}
   .spx{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:light-dark(#fafaf7,#16191d)}#spclas{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
@@ -1593,6 +1593,11 @@ window.TRAMO_FROM_RANGE=async(t0,t1,name)=>{const E=G(),a=E.act(),R=a&&a.route;w
  const seg={n:String(name).slice(0,60),a:A,b:B,len,c:Date.now(),pg:3,passes:[],seen:[]};
  if((a.sid||a.fid)&&isFinite(R[j][3])&&R[j][3]>R[i][3]){seg.passes.push({id:a.sid||a.fid,d:a.date.getTime(),n:a.name,s:Math.round(R[j][3]-R[i][3]),m:len});seg.seen.push(a.sid||a.fid)}
  try{const ref=COL.doc('seg-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));await ref.set(seg);if(!SEGS.some(s=>s.id===ref.id))SEGS.push(Object.assign({id:ref.id},seg));SEL=ref.id;renderSegs();msg('Tramo creado. Busco tus otras pasadas…');scan(ref.id)}catch(e){msg('No se pudo crear el tramo. Inténtalo de nuevo.')}};
+window.SEGRANK=(t0,t1)=>{try{const E=G(),a=E&&E.act&&E.act(),R=a&&a.route;if(!R||R.length<2||!SEGS.length)return null;
+ const nr=t=>{let bi=0,bd=1e18;for(let i=0;i<R.length;i++){const d=Math.abs(R[i][3]-t);if(d<bd){bd=d;bi=i}}return bi},i=nr(t0),j=nr(t1);if(j<=i)return null;
+ const A=[R[i][0],R[i][1]],B=[R[j][0],R[j][1]],ex=SEGS.find(q=>q.a&&q.b&&dm(q.a,A)<40&&dm(q.b,B)<40);if(!ex||!ex.passes||ex.passes.length<2)return null;
+ const me=ex.passes.find(p=>p.id===(a.sid||a.fid)),mine=me?me.s:Math.round(R[j][3]-R[i][3]);if(!isFinite(mine)||mine<=0)return null;
+ return{pos:ex.passes.filter(p=>p.s<mine).length+1,n:ex.passes.length,name:ex.n}}catch(e){return null}};
 const DV=()=>{const E=G();return E&&E.DRV&&E.DRV.on&&E.DRV.on()?E.DRV:null};
 function nearHeat(t,seg){const b=t.b,pad=.006,ok=q=>q[0]>=b[0]-pad&&q[0]<=b[1]+pad&&q[1]>=b[2]-pad&&q[1]<=b[3]+pad;if(!ok(seg.a)||!ok(seg.b))return false;
  const p=t.p,P=[];for(let i=0;i<p.length;i+=2)P.push([p[i],p[i+1]]);if(P.length<2)return false;const hit=Q=>{for(let i=0;i<P.length-1;i++)if(sd(P[i],P[i+1],Q)[0]<500)return true;return false};return hit(seg.a)&&hit(seg.b)}
@@ -1626,7 +1631,7 @@ async function scan(id,more){const E=G(),seg=SEGS.find(s=>s.id===id);if(!seg||bu
  }catch(e){fail=e}
  await save();busy=false;sgp(null);msg(fail?'La búsqueda se ha interrumpido ('+((fail&&(fail.code||fail.message))||'error')+'). Lo encontrado hasta ahora está guardado.':'Búsqueda terminada: '+passes.length+' pasada'+(passes.length===1?'':'s')+'.');renderSegs();bikes()}
 
-function renderSegs(){const E=G();if(!E)return;
+function renderSegs(){const E=G();if(!E)return;setTimeout(()=>document.dispatchEvent(new Event('tramos-upd')),0);
  $('#seglist').innerHTML=SEGS.map(s=>'<button data-id="'+E.esc(s.id)+'" aria-pressed="'+(s.id===SEL)+'">'+E.esc(s.n)+' · '+E.f1(s.len/1000)+' km</button>').join('');
  const s=SEGS.find(x=>x.id===SEL),o=$('#segres');$('#tgctl').hidden=!s;$('#tgmini').hidden=true;if(!s){o.innerHTML='';return}
  const all=s.passes||[],inT=p=>(TGR.from==null||p.d>=TGR.from)&&(TGR.to==null||p.d<TGR.to+864e5)&&(!TGR.bike||BK[p.id]===TGR.bike),P=all.filter(inT);
@@ -2337,6 +2342,7 @@ new MutationObserver(()=>renderAll()).observe(document.documentElement,{attribut
 /* ---------- parciales por km ---------- */
 const SPL={l:1,sel:null};
 function splitsOf(a,L){const out=[];let d=0,s0=null,k=1;for(let s=0;s<a.N;s++){if(a.paused[s])continue;if(s0==null)s0=s;const v=a.spd[s];if(isFinite(v))d+=v/3600;if(d>=k*L){out.push([s0,s]);s0=null;k++}}if(s0!=null&&d-(k-1)*L>=Math.min(.2,L*.1))out.push([s0,a.N-1]);return out}
+document.addEventListener('tramos-upd',()=>{try{if(document.getElementById('spwrap')&&act())renderSplits()}catch(e){}});
 const rkIco=p=>{if(p===1)return'<svg class="rko" width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Mejor tiempo (KOM)"><title>Tu mejor tiempo en este parcial</title><path fill="#e5a50a" stroke="#b97d00" stroke-width="1" stroke-linejoin="round" d="M3 18.5 2 7l5.2 4.3L12 4l4.8 7.3L22 7l-1 11.5z"/><rect x="3" y="19.5" width="18" height="2.4" rx="1" fill="#e5a50a" stroke="#b97d00" stroke-width="1"/></svg>';
   const c=p===2?['#b8bec6','#7d858f','2','Segundo mejor tiempo']:p===3?['#b9763a','#7a4a1f','3','Tercer mejor tiempo']:null;if(!c)return'';
   return'<svg class="rko" width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="'+c[3]+'"><title>'+c[3]+'</title><circle cx="12" cy="12" r="10" fill="'+c[0]+'" stroke="'+c[1]+'" stroke-width="1.6"/><text x="12" y="16.6" text-anchor="middle" font-family="Barlow Condensed,Barlow,sans-serif" font-weight="700" font-size="14" fill="#fff" stroke="'+c[1]+'" stroke-width=".5">'+c[2]+'</text></svg>'};
@@ -2345,7 +2351,7 @@ function renderSplits(){const a=act(),box=$('#spwrap');if(!a||!box)return;
   const L=SPL.l,sp=splitsOf(a,L);if(!sp.length){box.innerHTML='<p class="mut" style="padding:10px;margin:0">La salida es demasiado corta.</p>';$('#spsum').textContent='';return}
   const R=sp.map(([i0,i1],i)=>{const o=stats(a,i0,i1);let z0=NaN,z1=NaN;for(let s=i0;s<=i1&&!isFinite(z0);s++)z0=a.alt[s];for(let s=i1;s>=i0&&!isFinite(z1);s--)z1=a.alt[s];
     const dz=z1-z0;return{i0,i1,k:i+1,o,dz,gr:o.dist>0&&isFinite(dz)?dz/(o.dist*1000)*100:NaN,v:o.vAvg,p:o.pAvg,h:o.hAvg,full:o.dist>=L*.95}});
-  const ranked=R.filter(r=>r.full&&isFinite(r.v)).sort((x,y)=>y.v-x.v);ranked.forEach((r,i)=>r.pos=i+1);const nR=ranked.length,fast=ranked[0],slow=ranked[nR-1];
+  const ranked=R.filter(r=>r.full&&isFinite(r.v)).sort((x,y)=>y.v-x.v);ranked.forEach((r,i)=>r.pos=i+1);if(window.SEGRANK)for(const r of R)r.hr=window.SEGRANK(r.i0,r.i1);const nR=ranked.length,fast=ranked[0],slow=ranked[nR-1];
   const ter=$('#spter').value,srt=$('#spsort').value;
   let V=R.filter(r=>!ter||(ter==='up'?r.gr>2:ter==='dn'?r.gr<-2:Math.abs(r.gr)<=2));
   if(srt!=='k')V=[...V].sort((x,y)=>(isFinite(y[srt])?y[srt]:-1e9)-(isFinite(x[srt])?x[srt]:-1e9));
@@ -2354,7 +2360,7 @@ function renderSplits(){const a=act(),box=$('#spwrap');if(!a||!box)return;
   box.innerHTML='<div class="sgh2"><b>'+(ter?{up:'Subidas',dn:'Bajadas',flat:'Llano'}[ter]:'Parciales')+'</b><span>'+V.length+'</span></div>'+(V.length?V.map(r=>{const o=r.o,on=SPL.sel===r.i0+'-'+r.i1,to=r.full?r.k*L:f1((r.k-1)*L+o.dist),m=[fmtT(o.mov)];
     const vw=(isFinite(o.vAvg)?f1(o.vAvg)+' km/h':'')+(isFinite(o.pAvg)&&o.pAvg>0?' - '+f0(o.pAvg)+' W':'');if(vw)m.push(vw);if(isFinite(o.hAvg))m.push(f0(o.hAvg)+' ppm');if(isFinite(o.cAvg))m.push(f0(o.cAvg)+' rpm');
     const dzs=isFinite(r.dz)?' · <span class="'+(r.dz>=0?'up':'dn')+'">'+(r.dz>=0?'+':'−')+f0(Math.abs(r.dz))+' m</span> · '+f1(r.gr)+' %':'';
-    return'<div class="sgi spi'+(on?' on':'')+(r===fast?' best':'')+(r===slow&&r!==fast?' worst':'')+'" data-s="'+r.i0+'" data-e="'+r.i1+'" data-k="'+r.k+'" tabindex="0" role="button"><span class="spk">km<b>'+r.k*L+'</b></span><div class="sgb"><div class="sgn">Km '+((r.k-1)*L)+'–'+to+'<small>'+dzs+'</small></div><div class="sgm">'+m.join('<span class="sp"></span>')+'</div></div><span class="sgp">'+(r.pos?r.pos+'º/'+nR+rkIco(r.pos):'')+'</span><i class="spb" style="width:'+((isFinite(r.v)?r.v:0)/mx*100).toFixed(1)+'%"></i></div>'+(on?'<div class="spx"><button id="spclas">Clasificación de mis pasadas</button><span class="mut sm">Crea un tramo con este parcial y busca todas tus salidas que pasan por él.</span></div>':'')}).join(''):'<p class="mut" style="padding:10px;margin:0">Ningún parcial con ese terreno.</p>')}
+    return'<div class="sgi spi'+(on?' on':'')+(r===fast?' best':'')+(r===slow&&r!==fast?' worst':'')+'" data-s="'+r.i0+'" data-e="'+r.i1+'" data-k="'+r.k+'" tabindex="0" role="button"><span class="spk">km<b>'+r.k*L+'</b></span><div class="sgb"><div class="sgn">Km '+((r.k-1)*L)+'–'+to+'<small>'+dzs+'</small></div><div class="sgm">'+m.join('<span class="sp"></span>')+'</div></div><span class="sgp">'+(r.hr?r.hr.pos+'º/'+r.hr.n+' <small class="hist" title="Puesto entre tus '+r.hr.n+' pasadas por este tramo, en todas tus salidas">hist.</small>'+rkIco(r.hr.pos):(r.pos?r.pos+'º/'+nR:''))+'</span><i class="spb" style="width:'+((isFinite(r.v)?r.v:0)/mx*100).toFixed(1)+'%"></i></div>'+(on?'<div class="spx"><button id="spclas">Clasificación de mis pasadas</button><span class="mut sm">Crea un tramo con este parcial y busca todas tus salidas que pasan por él. Después verás aquí tu puesto histórico, con corona para tu mejor tiempo.</span></div>':'')}).join(''):'<p class="mut" style="padding:10px;margin:0">Ningún parcial con ese terreno.</p>')}
 const spPick=e=>{if(e.target.closest('#spclas')){const p=String(SPL.sel||'').split('-'),a=act();if(p.length===2&&window.TRAMO_FROM_RANGE)window.TRAMO_FROM_RANGE(+p[0],+p[1],((window.SVHL&&window.SVHL.n)||'Tramo')+' · '+a.date.toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'2-digit'}));return}const r=e.target.closest('[data-s][data-k]');if(!r)return;const i0=+r.dataset.s,i1=+r.dataset.e,key=i0+'-'+i1;
   if(SPL.sel===key){SPL.sel=null;S.sel=null;window.SVHL=null}else{SPL.sel=key;S.sel=[i0,i1];const L=SPL.l,k=+r.dataset.k;window.SVHL={t0:i0,t1:i1,n:'Km '+((k-1)*L)+'–'+(k*L)}}
   renderPart();drawChart();renderLaps();renderSplits();document.dispatchEvent(new Event('en-form'))};
@@ -3393,7 +3399,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.163').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.164').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3486,7 +3492,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.163"></script>
+<script src="forma.js?v=3.164"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
