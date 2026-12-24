@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.161" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.161">
+<link rel="icon" href="icon.svg?v=3.162" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.162">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.161";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.161"></script>
-<script src="bikedate-runtime.js?v=3.161"></script>
-<script src="basemap-online.js?v=3.161"></script>
+<script>/*BDV*/(function(){var V="3.162";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.162"></script>
+<script src="bikedate-runtime.js?v=3.162"></script>
+<script src="basemap-online.js?v=3.162"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.161</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.162</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -875,6 +875,8 @@ $('#aibtn').addEventListener('click',async()=>{const out=$('#aiout'),b=$('#aibtn
 .axr .bar i{display:block;height:100%;background:light-dark(#e31837,#ff3b55)}
 .axr .v{text-align:right;font:500 21px/1 "Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 #gearbody details{margin-top:18px}
+.axr.fp{cursor:pointer;border-radius:10px;margin-left:-6px;margin-right:-6px;padding:4px 6px}.axr.fp:hover{background:light-dark(#0000000a,#ffffff0d)}.axr.fp.on{background:light-dark(#e318370f,#ff3b5522);outline:2px solid light-dark(#e31837,#ff3b55)}.axr.fp:focus-visible{outline:2px solid var(--ink)}
+.axhint{margin:2px 0 8px;font-size:.8rem}.axhint button{margin-left:8px;min-height:30px;padding:0 10px;font-size:13px}
 @media(max-width:600px){.axr{grid-template-columns:34px minmax(0,1fr) 70px;gap:8px}.axs h3{margin-left:42px}}
 </style>
 <section class="band" style="padding-top:0">
@@ -882,7 +884,7 @@ $('#aibtn').addEventListener('click',async()=>{const out=$('#aiout'),b=$('#aibtn
   <div class="title"><h2>Tiempo en cada marcha</h2><div class="axtop"><span class="mut sm" id="gearsum"></span><div class="seg" role="group" aria-label="Medir por"><button data-ax="t" aria-pressed="true">Tiempo</button><button data-ax="d" aria-pressed="false">Distancia</button></div></div></div>
   <div id="nogear" class="mut" hidden>Esta actividad no trae datos de cambio. El tiempo por marcha solo existe en archivos .FIT grabados con cambio electrónico (Shimano Di2, SRAM AXS, Campagnolo EPS) conectado al ciclocomputador. El .GPX o .TCX que genera Strava no lo incluye.</div>
   <div id="gearbody">
-   <div class="axs"><div class="leg" id="axleg"></div><h3>Platos</h3><div class="axh axu"></div><div id="axF"></div><h3>Piñones</h3><div class="axh axu"></div><div id="axR"></div></div>
+   <div class="axs"><div class="leg" id="axleg"></div><h3>Platos</h3><p class="mut axhint" id="axhint"></p><div class="axh axu"></div><div id="axF"></div><h3 id="axRh">Piñones</h3><div class="axh axu"></div><div id="axR"></div></div>
    <details><summary>Detalle por combinación plato × piñón</summary>
     <div class="scroll"><table id="gt"><thead><tr><th>Marcha</th><th>Tiempo</th><th>%</th><th>Desarr.</th><th>Pot.</th><th>Cad.</th><th>Vel.</th></tr></thead><tbody></tbody></table></div>
    </details>
@@ -2158,18 +2160,19 @@ function renderGears(o){const has=act().has.gear;$('#nogear').hidden=has;$('#nog
   const mx=Math.max(...gs.map(g=>g.t),1);
   $('#gearsum').textContent=`${o.shifts} cambios · ${f1(o.shifts/((o.mov||1)/3600))} por hora`;
   const isD=S.ax==='d',val=g=>isD?g.vS/3600:g.t,fmtV=v=>isD?(v>=0.05?v.toLocaleString('es-ES',{maximumFractionDigits:1}):'--'):(v>=1?fmtT(v):'--');
-  const fs=[...new Set(gs.map(g=>g.fN))].sort((a,b)=>a-b),fcol=f=>fs.length>1&&f!==fs[fs.length-1]?'var(--ax2)':'var(--ax1)';
-  const agg=(k,tk)=>{const m=new Map();for(const g of gs){let e=m.get(g[k]);if(!e){e={v:0,tt:0,pS:0,pN:0,cS:0,cN:0,vS:0,vN:0,by:new Map()};m.set(g[k],e)}const x=val(g);e.v+=x;if(g[tk])e.tt=g[tk];e.pS+=g.pS;e.pN+=g.pN;e.cS+=g.cS;e.cN+=g.cN;e.vS+=g.vS;e.vN+=g.vN;e.by.set(g.fN,(e.by.get(g.fN)||0)+x)}return m};
-  const T0=gs.reduce((x,g)=>x+val(g),0)||1;
-  const sub=e=>[f0(e.v/T0*100)+'%',e.pN?f0(e.pS/e.pN)+' W':'',e.pN?f2(e.pS/e.pN/cfg.kg)+' W/kg':'',e.cN?f0(e.cS/e.cN)+' rpm':'',e.vN?f1(e.vS/e.vN)+' km/h':''].filter(Boolean).join(' · ');
-  const axRows=(m,el,front)=>{const n=Math.max(...m.keys()),mv=Math.max(...[...m.values()].map(e=>e.v))||1;let h='';for(let i=1;i<=n;i++){const e=m.get(i);
-    const segs=!e?'':front?`<i style="width:${(e.v/mv*100).toFixed(2)}%;background:${fcol(i)}"></i>`:fs.filter(f=>e.by.get(f)).map(f=>`<i style="width:${(e.by.get(f)/mv*100).toFixed(2)}%;background:${fcol(f)}" title="Plato ${f}"></i>`).join('');
-    h+=`<div class="axr"><b>${i}${e&&e.tt?`<small>${e.tt}d</small>`:''}</b><div><div class="bar">${segs}</div>${e&&e.v>0?`<div class="sub">${sub(e)}</div>`:''}</div><span class="v">${fmtV(e?e.v:0)}</span></div>`}el.innerHTML=h};
-  const F=agg('fN','fT');axRows(F,$('#axF'),true);axRows(agg('rN','rT'),$('#axR'),false);
+  const fs=[...new Set(gs.map(g=>g.fN))].sort((a,b)=>a-b);if(S.fsel&&!fs.includes(S.fsel))S.fsel=null;const FS=S.fsel||0,gsel=FS?gs.filter(g=>g.fN===FS):gs,fcol=f=>fs.length>1&&f!==fs[fs.length-1]?'var(--ax2)':'var(--ax1)';
+  const agg=(k,tk,src)=>{const m=new Map();for(const g of (src||gs)){let e=m.get(g[k]);if(!e){e={v:0,tt:0,pS:0,pN:0,cS:0,cN:0,vS:0,vN:0,by:new Map()};m.set(g[k],e)}const x=val(g);e.v+=x;if(g[tk])e.tt=g[tk];e.pS+=g.pS;e.pN+=g.pN;e.cS+=g.cS;e.cN+=g.cN;e.vS+=g.vS;e.vN+=g.vN;e.by.set(g.fN,(e.by.get(g.fN)||0)+x)}return m};
+  const T0=gs.reduce((x,g)=>x+val(g),0)||1,TS=gsel.reduce((x,g)=>x+val(g),0)||1;
+  const sub=(e,den)=>[f0(e.v/(den||T0)*100)+'%',e.pN?f0(e.pS/e.pN)+' W':'',e.pN?f2(e.pS/e.pN/cfg.kg)+' W/kg':'',e.cN?f0(e.cS/e.cN)+' rpm':'',e.vN?f1(e.vS/e.vN)+' km/h':''].filter(Boolean).join(' · ');
+  const axRows=(m,el,front,nmax,den)=>{const n=nmax||Math.max(...m.keys()),mv=Math.max(...[...m.values()].map(e=>e.v))||1;let h='';for(let i=1;i<=n;i++){const e=m.get(i);
+    const segs=!e?'':front?`<i style="width:${(e.v/mv*100).toFixed(2)}%;background:${fcol(i)}"></i>`:FS?`<i style="width:${(e.v/mv*100).toFixed(2)}%;background:${fcol(FS)}"></i>`:fs.filter(f=>e.by.get(f)).map(f=>`<i style="width:${(e.by.get(f)/mv*100).toFixed(2)}%;background:${fcol(f)}" title="Plato ${f}"></i>`).join('');
+    h+=`<div class="axr${front?' fp'+(FS===i?' on':''):''}"${front?` data-fr="${i}" role="button" tabindex="0" aria-pressed="${FS===i}" title="${FS===i?'Pulsa para ver todos los platos':'Pulsa para ver cómo usaste los piñones con este plato'}"`:''}><b>${i}${e&&e.tt?`<small>${e.tt}d</small>`:''}</b><div><div class="bar">${segs}</div>${e&&e.v>0?`<div class="sub">${sub(e,den)}</div>`:''}</div><span class="v">${fmtV(e?e.v:0)}</span></div>`}el.innerHTML=h};
+  const F=agg('fN','fT');axRows(F,$('#axF'),true);const nR=Math.max(...gs.map(g=>g.rN));axRows(agg('rN','rT',gsel),$('#axR'),false,nR,TS);
+  {const tt=FS&&F.get(FS)&&F.get(FS).tt;$('#axRh').textContent=FS?tt?`Piñones con el plato de ${tt} dientes`:`Piñones con el plato ${FS}`:'Piñones';const hh=$('#axhint');hh.innerHTML=FS?`Mostrando solo cómo usaste los piñones con el plato ${tt?'de '+tt+' dientes':FS}.<button id="axclr">Ver todos los platos</button>`:(fs.length>1?'Pulsa un plato para ver cómo usaste los piñones con él.':'')}
   $('#axleg').innerHTML=fs.length>1?fs.map(f=>`<span><i style="background:${fcol(f)}"></i>Plato ${f}${F.get(f)&&F.get(f).tt?` · ${F.get(f).tt}d`:''}</span>`).join(''):'';
   for(const u of document.querySelectorAll('.axu'))u.textContent=isD?'Distancia (km)':'Tiempo/marcha';
-  gs.sort((x,y)=>y.t-x.t);
-  $('#gt tbody').innerHTML=gs.map(g=>`<tr><td>${g.fT&&g.rT?`${g.fT}×${g.rT}`:`${g.fN}×${g.rN}`}</td><td>${fmtT(g.t)}</td><td>${f0(g.t/tot*100)}%</td><td>${g.fT&&g.rT?f2(g.fT/g.rT*W)+' m':'—'}</td><td>${f0(g.pS/g.pN)} W</td><td>${f0(g.cS/g.cN)}</td><td>${f1(g.vS/g.vN)}</td></tr>`).join('')}
+  gs.sort((x,y)=>y.t-x.t);const totS=gsel.reduce((x,g)=>x+g.t,0)||1;
+  $('#gt tbody').innerHTML=gs.filter(g=>!FS||g.fN===FS).map(g=>`<tr><td>${g.fT&&g.rT?`${g.fT}×${g.rT}`:`${g.fN}×${g.rN}`}</td><td>${fmtT(g.t)}</td><td>${f0(g.t/totS*100)}%</td><td>${g.fT&&g.rT?f2(g.fT/g.rT*W)+' m':'—'}</td><td>${f0(g.pS/g.pN)} W</td><td>${f0(g.cS/g.cN)}</td><td>${f1(g.vS/g.vN)}</td></tr>`).join('')}
 function renderSel(){const a=act(),el=$('#selinfo');
   if(!S.sel&&!S.view){el.innerHTML=a.laps.length?'':'';return}
   let h='';if(S.sel){const[i0,i1]=S.sel;h+=`<span>Tramo seleccionado: <b>${fmtT(a.pos[i0])} – ${fmtT(a.pos[i1])}</b> (${fmtT(a.pos[i1]-a.pos[i0])} en movimiento). Las cifras y análisis de abajo son solo de este tramo.</span><button id="zin">Ampliar tramo</button><button id="clr">Quitar selección</button>`}
@@ -2483,6 +2486,10 @@ $('#onlyride').addEventListener('change',()=>{renderStrava();countMsg()});
 try{$('#svirt').checked=localStorage.getItem('entrenos-virt')!=='0'}catch(e){$('#svirt').checked=true}
 const vchip=()=>{const on=$('#svirt').checked,b=$('#svirtb');b.textContent=on?'Ocultar Zwift':'Mostrar Zwift';b.setAttribute('aria-pressed',String(!on))};vchip();
 $('#svirtb').addEventListener('click',()=>{$('#svirt').checked=!$('#svirt').checked;try{localStorage.setItem('entrenos-virt',$('#svirt').checked?'1':'0')}catch(e){}vchip();renderStrava();countMsg()});
+const pickFr=n=>{S.fsel=S.fsel===n?null:n;renderPart()};
+$('#axF').addEventListener('click',e=>{const r=e.target.closest('[data-fr]');if(r)pickFr(+r.dataset.fr)});
+$('#axF').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const r=e.target.closest('[data-fr]');if(r){e.preventDefault();pickFr(+r.dataset.fr)}});
+$('#axhint').addEventListener('click',e=>{if(e.target.closest('#axclr')){S.fsel=null;renderPart()}});
 document.querySelectorAll('[data-ax]').forEach(b=>b.addEventListener('click',()=>{S.ax=b.dataset.ax;document.querySelectorAll('[data-ax]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPart()}));
 
 S.acts=[makeSample()];S.cur=0;renderAll();
@@ -3382,7 +3389,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.161').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.162').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3475,7 +3482,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.161"></script>
+<script src="forma.js?v=3.162"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
