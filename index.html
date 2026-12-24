@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.166" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.166">
+<link rel="icon" href="icon.svg?v=3.167" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.167">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.166";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.166"></script>
-<script src="bikedate-runtime.js?v=3.166"></script>
-<script src="basemap-online.js?v=3.166"></script>
+<script>/*BDV*/(function(){var V="3.167";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.167"></script>
+<script src="bikedate-runtime.js?v=3.167"></script>
+<script src="basemap-online.js?v=3.167"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.166</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.167</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -169,6 +169,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
    <label>FTP <input id="ftp" type="number" inputmode="numeric" min="50" max="600" value="250"> W</label>
    <label>FC máx <input id="hrmax" type="number" inputmode="numeric" min="120" max="230" value="185"> ppm</label>
    <label>Peso <input id="kg" type="number" inputmode="decimal" min="30" max="150" step="0.1" value="75"> kg</label>
+   <label title="Límite superior de cada zona de pulso. Si rellenas las cuatro, se usan en lugar del porcentaje de la FC máxima.">Zonas de pulso, hasta <input id="hz1" type="number" inputmode="numeric" min="40" max="230" placeholder="Z1" style="width:64px"> <input id="hz2" type="number" inputmode="numeric" min="40" max="230" placeholder="Z2" style="width:64px"> <input id="hz3" type="number" inputmode="numeric" min="40" max="230" placeholder="Z3" style="width:64px"> <input id="hz4" type="number" inputmode="numeric" min="40" max="230" placeholder="Z4" style="width:64px"> ppm</label>
    <label>FC mín <input id="hrmin" type="number" inputmode="numeric" min="25" max="100" value="50"> ppm</label>
    <label>VO2máx <input id="vo2" type="number" inputmode="decimal" min="20" max="100" step="0.1" value="50"> ml/kg/min</label>
    <label>Altura <input id="height" type="number" inputmode="numeric" min="120" max="230" value="175"> cm</label>
@@ -2023,12 +2024,14 @@ const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).tri
 const col=n=>{const el=document.createElement('i');el.style.color=`var(${n})`;document.body.appendChild(el);const c=getComputedStyle(el).color;el.remove();return c};
 
 const S={acts:[],cur:0,sel:null,view:null,sm:5,ax:'t'};
-const cfg={ftp:250,hrmax:185,kg:75,wheel:2105,hrmin:50,vo2:50,height:175};
-let HRZ=null;const NOGEAR=document.getElementById('nogear').textContent;
+const cfg={ftp:250,hrmax:185,kg:75,wheel:2105,hrmin:50,vo2:50,height:175,hz1:0,hz2:0,hz3:0,hz4:0};
+let HRZ=null;
+const hrZones=()=>{const z=[cfg.hz1,cfg.hz2,cfg.hz3,cfg.hz4];return z.every(x=>x>0)&&z[0]<z[1]&&z[1]<z[2]&&z[2]<z[3]?z:HRZ};const NOGEAR=document.getElementById('nogear').textContent;
 let CFGREF=null,CFGDB=false;
 const saveCfg=()=>{try{localStorage.setItem('entrenos-cfg',JSON.stringify(cfg))}catch(e){}if(CFGREF)CFGREF.set(Object.assign({},cfg)).catch(()=>{})};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('entrenos-cfg')||'{}'))}catch(e){}
-for(const k in cfg){const el=$('#'+k);el.value=cfg[k];el.addEventListener('change',()=>{const v=parseFloat(el.value);if(v>0){cfg[k]=v;saveCfg();window.EN&&EN.pTouch&&EN.pTouch();renderAll()}})}
+for(const k in cfg){const el=$('#'+k);el.value=cfg[k];el.addEventListener('change',()=>{const v=parseFloat(el.value),hz=/^hz\d$/.test(k);if(v>0||(hz&&!(v>0))){cfg[k]=v>0?v:0;if(hz&&!(v>0))el.value='';saveCfg();window.EN&&EN.pTouch&&EN.pTouch();renderAll()}})}
+for(const k of ['hz1','hz2','hz3','hz4'])if(!(cfg[k]>0))$('#'+k).value='';
 
 /* ---------- normalización: series a 1 Hz ---------- */
 function makeAct(N){const a={N,p:new Float32Array(N).fill(NaN),hr:new Float32Array(N).fill(NaN),cad:new Float32Array(N).fill(NaN),spd:new Float32Array(N).fill(NaN),alt:new Float32Array(N).fill(NaN),temp:new Float32Array(N).fill(NaN),paused:new Uint8Array(N),fT:new Uint8Array(N),rT:new Uint8Array(N),fN:new Uint8Array(N),rN:new Uint8Array(N),laps:[],has:{}};return a}
@@ -2147,7 +2150,7 @@ function makeSample(){
 function rollMean(arr,w){const out=new Float32Array(arr.length);let sum=0,q=[];for(let i=0;i<arr.length;i++){const v=isFinite(arr[i])?arr[i]:0;q.push(v);sum+=v;if(q.length>w)sum-=q.shift();out[i]=sum/q.length}return out}
 function stats(a,i0,i1){
   const ftp=cfg.ftp,o={el:i1-i0+1,mov:0,dist:0,gain:0,pS:0,pN:0,pMax:0,hS:0,hN:0,hMax:0,cS:0,cN:0,cMax:0,coast:0,vMax:0,zp:new Float64Array(7),zh:new Float64Array(5),cad:new Float64Array(9),gears:new Map(),fronts:new Map(),shifts:0};
-  const pw=[],ZP=[.55,.75,.9,1.05,1.2,1.5,Infinity],HB=HRZ?[...HRZ,Infinity]:[.6,.7,.8,.9,Infinity].map(z=>z*cfg.hrmax);
+  const pw=[],ZP=[.55,.75,.9,1.05,1.2,1.5,Infinity],HB=hrZones()?[...hrZones(),Infinity]:[.6,.7,.8,.9,Infinity].map(z=>z*cfg.hrmax);
   let anchor=NaN,prevKey='';
   for(let s=i0;s<=i1;s++){if(a.paused[s])continue;
     const v=a.spd[s],p=a.p[s],h=a.hr[s],c=a.cad[s],al=a.alt[s];
@@ -2196,8 +2199,8 @@ function zoneRows(arr,names,cols,ranges){const tot=arr.reduce((x,y)=>x+y,0);if(!
 function renderZones(o){const F=cfg.ftp,H=cfg.hrmax,pc=['#9aa3ad','#3e8ed0','#2fa37a','#e2b51b','#ef8a2b','#e04a3a','#9b3fc0'];
   const pb=[0,.55,.75,.9,1.05,1.2,1.5].map(z=>Math.round(z*F));
   $('#zp').innerHTML=zoneRows(o.zp,['Z1 Recup.','Z2 Fondo','Z3 Tempo','Z4 Umbral','Z5 VO2máx','Z6 Anaer.','Z7 Neurom.'],pc,pb.map((b,i)=>i<6?`${b}–${pb[i+1]}`:`>${b}`));
-  const hb=HRZ?[0,...HRZ.map(x=>x+1)]:[0,.6,.7,.8,.9].map(z=>Math.round(z*H)),hi=HRZ||hb.slice(1);
-  $('#zhsub').textContent=HRZ?'Tus zonas de Strava · tiempo en movimiento':'% de tu FC máxima';
+  const HZ=hrZones(),hb=HZ?[0,...HZ.map(x=>x+1)]:[0,.6,.7,.8,.9].map(z=>Math.round(z*H)),hi=HZ||hb.slice(1);
+  $('#zhsub').textContent=(cfg.hz1>0&&HZ&&HZ!==HRZ)?'Tus zonas de pulso (ajustes) · tiempo en movimiento':HZ?'Tus zonas de Strava · tiempo en movimiento':'% de tu FC máxima';
   $('#zh').innerHTML=zoneRows(o.zh,['Z1 Suave','Z2 Aeróbico','Z3 Tempo','Z4 Umbral','Z5 Máximo'],['#9aa3ad','#3e8ed0','#2fa37a','#ef8a2b','#e04a3a'],hb.map((b,i)=>i<4?`${b}–${hi[i]}`:`>${hi[3]}`))}
 function renderGears(o){const has=act().has.gear;$('#nogear').hidden=has;$('#nogear').textContent=act().src==='strava'?'Strava no comparte los datos del cambio electrónico. Para ver el tiempo en cada marcha de esta salida, descarga su .FIT original (strava.com › menú de los tres puntos › Exportar original) y cárgalo aquí.':NOGEAR;$('#gearbody').hidden=!has;if(!has){$('#gearsum').textContent='';return}
   const gs=[...o.gears.values()],tot=gs.reduce((x,g)=>x+g.t,0)||1,W=cfg.wheel/1000;
@@ -2964,7 +2967,7 @@ async function pullProf(){if(PSYNC)return;const ob=window.BIKEDATE_ONLINE;if(!ob
     if(R.t>PT&&(PT||pLocalDefault()||true)){
       if(!PT&&!pLocalDefault()){await pushProf();return}
       PSYNC=true;
-      for(const k of Object.keys(PD)){const v=+(R.cfg||{})[k];if(v>0){EN.cfg[k]=v;const el=document.getElementById(k);if(el)el.value=v}}
+      for(const k of [...Object.keys(PD),'hz1','hz2','hz3','hz4']){const v=+(R.cfg||{})[k];if(v>0){EN.cfg[k]=v;const el=document.getElementById(k);if(el)el.value=v}}
       EN.saveCfg&&EN.saveCfg();ST.names=R.names&&typeof R.names==='object'?R.names:{};ST.hide=new Set((R.hide||[]).map(String));ST.bt=R.bt&&typeof R.bt==='object'?R.bt:{};if(window.BDSPL&&R.spl&&typeof R.spl==='object')window.BDSPL.set(R.spl);if(window.BDBKN&&R.bkn&&typeof R.bkn==='object')window.BDBKN.set(R.bkn);
       PT=R.t;try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}
       try{const c=await dbInit();if(c){await c.doc('names').set({j:JSON.stringify(ST.names)});await c.doc('hidden').set({j:JSON.stringify([...ST.hide])});await c.doc('btype').set({j:JSON.stringify(ST.bt)})}}catch(e){}
@@ -3442,7 +3445,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.166').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.167').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3535,7 +3538,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.166"></script>
+<script src="forma.js?v=3.167"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
