@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.179" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.179">
+<link rel="icon" href="icon.svg?v=3.180" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.180">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.179";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.179"></script>
-<script src="bikedate-runtime.js?v=3.179"></script>
-<script src="basemap-online.js?v=3.179"></script>
+<script>/*BDV*/(function(){var V="3.180";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.180"></script>
+<script src="bikedate-runtime.js?v=3.180"></script>
+<script src="basemap-online.js?v=3.180"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.179</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.180</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -547,6 +547,7 @@ body.mapfslock{overflow:hidden}
   .gobar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.65}
   .gohist{display:flex;align-items:flex-end;gap:4px;height:160px;position:relative;margin:18px 0 4px}
   .gohist .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+  .gohist .c{position:relative}.gohist .c .gt{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--ink);opacity:.55;pointer-events:none}
   .gohist .c small{font-size:10px;color:var(--mut);white-space:nowrap}
   .gohist .c i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--ac);opacity:.85}.gohist .c i.ok{background:#2fa37a}.gohist .c.now i{opacity:.45}
   .gohist .gl{position:absolute;left:0;right:0;border-top:2px dashed var(--mut);pointer-events:none}
@@ -567,7 +568,7 @@ body.mapfslock{overflow:hidden}
   <details id="goedit"><summary>Editar objetivos</summary><div class="goin">
    <div><b>Semana</b><label>km <input type="number" inputmode="decimal" min="0" step="10" data-g="w.km"></label><label>horas <input type="number" inputmode="decimal" min="0" step="0.5" data-g="w.h"></label></div>
    <div><b>Mes</b><label>km <input type="number" inputmode="decimal" min="0" step="50" data-g="m.km"></label><label>horas <input type="number" inputmode="decimal" min="0" step="1" data-g="m.h"></label></div>
-   <div><b>Año</b><label>km <input type="number" inputmode="decimal" min="0" step="500" data-g="y.km"></label><label>horas <input type="number" inputmode="decimal" min="0" step="10" data-g="y.h"></label></div>
+   <div><b id="goylab">Año</b><label>km <input type="number" inputmode="decimal" min="0" step="500" data-g="y.km"></label><label>horas <input type="number" inputmode="decimal" min="0" step="10" data-g="y.h"></label></div>
   </div><p class="mut sm" style="margin:0">Se guardan en tu cuenta al cambiar cada valor. Deja 0 si no quieres objetivo.</p></details>
  </div>
  <div class="cgrid">
@@ -1941,6 +1942,10 @@ $('#svcard').addEventListener('click',e=>{if(e.target.closest('a.stl'))return;co
 $('#svcard').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.closest('a'))return;const g=e.target.closest('[data-sg]'),r=e.target.closest('.svr[data-sid]');if(g||r){e.preventDefault();(g||r).click()}});
 let GO={w:{km:0,h:0},m:{km:0,h:0},y:{km:0,h:0},virt:true},GA=null,goBusy=false,goSel='y',goMet='km',goOpened=false;
 try{const s=JSON.parse(localStorage.getItem('entrenos-goals')||'null');if(s&&s.w&&s.m&&s.y)GO=Object.assign(GO,s)}catch(e){}
+const goMig=()=>{if(!GO.yr||typeof GO.yr!=='object'){GO.yr={};if(+GO.y.km||+GO.y.h){const v={km:+GO.y.km||0,h:+GO.y.h||0};GO.yr.base=Object.assign({},v);GO.yr[String(new Date().getFullYear())]=Object.assign({},v)}}};
+const goY=yr=>{goMig();const ks=Object.keys(GO.yr).filter(x=>/^\d{4}$/.test(x)).map(Number).sort((a,b)=>a-b),k=GO.yr[String(yr)]?+yr:ks.filter(x=>x<yr).pop(),v=(k!=null?GO.yr[String(k)]:GO.yr.base)||{};return{km:+v.km||0,h:+v.h||0}};
+const goEditYear=()=>window.GOYEAR?+window.GOYEAR:new Date().getFullYear();
+goMig();
 const gom=t=>{$('#gomsg').textContent=t};
 const goSave=()=>{try{localStorage.setItem('entrenos-goals',JSON.stringify(GO))}catch(e){}if(COL)COL.doc('goals').set(GO).catch(()=>{})};
 const startOf=(p,d)=>{const x=new Date(d||Date.now());x.setHours(0,0,0,0);if(p==='w')x.setDate(x.getDate()-(x.getDay()+6)%7);else if(p==='m')x.setDate(1);else x.setMonth(0,1);return x};
@@ -1955,13 +1960,13 @@ window.GOLIST=()=>{try{return goList()}catch(e){return[]}};
 function goSum(L,f,t){let km=0,h=0,n=0;for(const a of L){const d=new Date(a.start_local);if(isNaN(d)||d<f||d>=t)continue;const s=a.summary||{};km+=(+s.distance||0)/1000;h+=(+s.moving_time||0)/3600;n++}return{km,h,n}}
 function renderGO(){const E=G();if(!E)return;const o=$('#goout'),p=window.GOYEAR?'y':goSel,PN={w:'esta semana',m:'este mes',y:'este año'};
  document.querySelectorAll('#gotab [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));document.querySelectorAll('#gomet [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===goMet));
- $('#govirt').checked=GO.virt!==false;for(const i of document.querySelectorAll('#goedit [data-g]')){if(document.activeElement===i)continue;const[a,k]=i.dataset.g.split('.');i.value=+GO[a][k]||''}
+ $('#govirt').checked=GO.virt!==false;for(const i of document.querySelectorAll('#goedit [data-g]')){if(document.activeElement===i)continue;const[a,k]=i.dataset.g.split('.');i.value=(a==='y'?+goY(goEditYear())[k]:+GO[a][k])||''}const ylb=document.getElementById('goylab');if(ylb)ylb.textContent='Año '+goEditYear();
  if(!goOpened){goOpened=true;if(!['w','m','y'].some(x=>GO[x].km||GO[x].h))$('#goedit').open=true}
  if(!GA&&!E.SP.list.length&&!(E.DRV&&E.DRV.on&&E.DRV.on()&&E.DRV.ready&&E.DRV.ready())){o.innerHTML='<p class="mut">'+(goBusy?'Leyendo tus salidas…':E.SP.mcp?'Cargando tus salidas…':'Los objetivos usan tus salidas de Strava: abre la app desde claude.ai con Strava conectado.')+'</p>';return}
  const L=goList(),now=new Date(),s=window.GOYEAR?new Date(+window.GOYEAR,0,1):startOf(p,now),e=addP(p,s,1),c=goSum(L,s,e),frac=Math.min(1,Math.max(0,(now-s)/(e-s))),left=Math.max(0,Math.ceil((e-now)/864e5));
  const fdS=d=>d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}),fk=v=>E.f0(v),fh=v=>{const t=Math.round(Math.max(0,v)*60);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')},fHM=v=>{const t=Math.round(Math.max(0,v)*60),hh=Math.floor(t/60),mm=t%60;return hh?hh+' h'+(mm?' '+String(mm).padStart(2,'0')+' min':''):mm+' min'};
  const title=p==='w'?'Esta semana ('+fdS(s)+' – '+fdS(new Date(e.getTime()-864e5))+')':p==='m'?s.toLocaleDateString('es-ES',{month:'long',year:'numeric'}):'Año '+s.getFullYear();
- const row=(key,lab,unit,fmt)=>{const g=+GO[p][key]||0,v=c[key],U=x=>fmt(x)+(unit?' '+unit:'');
+ const row=(key,lab,unit,fmt)=>{const g=(p==='y'?+goY(s.getFullYear())[key]:+GO[p][key])||0,v=c[key],U=x=>fmt(x)+(unit?' '+unit:'');
   if(!g)return'<div class="gorow"><div class="gh"><span>'+lab+'</span><span class="gv">'+U(v)+'</span></div><p class="mut sm" style="margin:2px 0 0">Sin objetivo para '+PN[p]+'. Ponlo en «Editar objetivos».</p></div>';
   const pct=v/g,diff=v-g*frac,rem=Math.max(0,g-v),ok=v>=g;
   const st=ok?'Objetivo cumplido':(diff>=0?'Vas '+U(diff)+' por delante del ritmo':'Vas '+U(-diff)+' por detrás del ritmo')+(left?' · faltan '+U(rem)+': '+U(rem/left)+' al día en '+left+' día'+(left===1?'':'s'):'');
@@ -1969,8 +1974,8 @@ function renderGO(){const E=G();if(!E)return;const o=$('#goout'),p=window.GOYEAR
  let h='<h4 style="margin:6px 0 0;font-size:18px">'+E.esc(title)+' <span class="mut sm" style="font-weight:400">· '+c.n+' salida'+(c.n===1?'':'s')+'</span></h4>'+row('km','Distancia','km',fk)+row('h','Tiempo','',fHM);
  const N=p==='y'?10:12,cols=[];for(let i=N-1;i>=0;i--){const a=addP(p,s,-i),b=addP(p,a,1);cols.push({a,v:goSum(L,a,b)[goMet],now:i===0})}
  const ts=L.map(a=>new Date(a.start_local).getTime()).filter(isFinite),earliest=ts.length?Math.min(...ts):Date.now(),C=cols.filter(x=>addP(p,x.a,1).getTime()>earliest);
- const g=+GO[p][goMet]||0,mx=(Math.max(g,...C.map(x=>x.v))*1.15)||1,lab=x=>p==='w'?x.a.toLocaleDateString('es-ES',{day:'numeric',month:'short'}):p==='m'?x.a.toLocaleDateString('es-ES',{month:'short'}):"'"+String(x.a.getFullYear()).slice(2),fv=v=>goMet==='km'?fk(v):fh(v);
- h+='<div class="gohist">'+(g?'<div class="gl" style="bottom:'+(g/mx*100).toFixed(1)+'%"></div>':'')+C.map(x=>'<div class="c'+(x.now?' now':'')+'" title="'+E.esc(lab(x))+': '+fv(x.v)+(goMet==='km'?' km':' h')+'"><small>'+fv(x.v)+'</small><i class="'+(g&&x.v>=g?'ok':'')+'" style="height:'+(x.v/mx*88).toFixed(1)+'%"></i></div>').join('')+'</div><div class="golab">'+C.map(x=>'<span>'+E.esc(lab(x))+'</span>').join('')+'</div>';
+ const gx=x=>p==='y'?(+goY(x.a.getFullYear())[goMet]||0):(+GO[p][goMet]||0),g=p==='y'?0:gx(C[0]||{a:s}),mx=(Math.max(g,...C.map(x=>Math.max(x.v,gx(x))))*1.15)||1,lab=x=>p==='w'?x.a.toLocaleDateString('es-ES',{day:'numeric',month:'short'}):p==='m'?x.a.toLocaleDateString('es-ES',{month:'short'}):"'"+String(x.a.getFullYear()).slice(2),fv=v=>goMet==='km'?fk(v):fh(v);
+ h+='<div class="gohist">'+(g&&p!=='y'?'<div class="gl" style="bottom:'+(g/mx*100).toFixed(1)+'%"></div>':'')+C.map(x=>'<div class="c'+(x.now?' now':'')+'" title="'+E.esc(lab(x))+': '+fv(x.v)+(goMet==='km'?' km':' h')+'"><small>'+fv(x.v)+'</small>'+(p==='y'&&gx(x)?'<u class="gt" style="bottom:'+(gx(x)/mx*100).toFixed(1)+'%"></u>':'')+'<i class="'+(gx(x)&&x.v>=gx(x)?'ok':'')+'" style="height:'+(x.v/mx*88).toFixed(1)+'%"></i></div>').join('')+'</div><div class="golab">'+C.map(x=>'<span>'+E.esc(lab(x))+'</span>').join('')+'</div>';
  {const TY=[['virtual','Zwift'],['road','Carretera'],['gravel','Gravel'],['mtb','MTB'],['bikepacking','Bikepacking'],['monster','Monster Gravel']],A={};for(const k of TY)A[k[0]]={km:0,h:0};
   for(const a of L){const d=new Date(a.start_local);if(isNaN(d)||d<s||d>=e)continue;let k='road';try{k=window.ENDISC?window.ENDISC(a):'road'}catch(x){}if(!A[k])k=/Virtual/.test(a.sport_type||'')?'virtual':'road';const sm=a.summary||{};A[k].km+=(+sm.distance||0)/1000;A[k].h+=(+sm.moving_time||0)/3600}
   const mxT=Math.max(...TY.map(k=>A[k[0]][goMet]))||1;
@@ -1981,7 +1986,7 @@ window.addEventListener('bd-tipos',()=>{try{renderGO()}catch(e){}});
 $('#gotab').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){goSel=b.dataset.p;renderGO()}});
 $('#gomet').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){goMet=b.dataset.m;renderGO()}});
 $('#govirt').addEventListener('change',e=>{GO.virt=e.target.checked;goSave();renderGO()});
-$('#goedit').addEventListener('change',e=>{const i=e.target.closest('[data-g]');if(!i)return;const[a,k]=i.dataset.g.split('.'),v=Math.max(0,parseFloat(String(i.value).replace(',','.'))||0);GO[a]=Object.assign({},GO[a],{[k]:v});goSave();renderGO()});
+$('#goedit').addEventListener('change',e=>{const i=e.target.closest('[data-g]');if(!i)return;const[a,k]=i.dataset.g.split('.'),v=Math.max(0,parseFloat(String(i.value).replace(',','.'))||0);if(a==='y'){goMig();const Y=goEditYear();GO.yr[String(Y)]=Object.assign({},goY(Y),{[k]:v});GO.y=Object.assign({},goY(new Date().getFullYear()))}else GO[a]=Object.assign({},GO[a],{[k]:v});goSave();renderGO()});
 document.addEventListener('en-render',renderGO);document.addEventListener('en-src',()=>{try{renderGO()}catch(e){}});
 document.addEventListener('en-form',()=>{const E=G();if(!GA&&!goBusy&&E&&E.SP.mcp&&E.SP.list.length)goLoad()});
 document.addEventListener('en-render',renderSV);
@@ -2014,7 +2019,7 @@ document.addEventListener('en-render',renderSegs);
  (async()=>{try{const d=await MC.doc('bikes').get(),v=d&&(typeof d.data==='function'?d.data():d);if(v&&v.m&&typeof v.m==='object'){Object.assign(BK,v.m);if(v.s)BKS={done:v.s.done||{},last:v.s.last||{}}}}catch(e){}
   try{const q=await PFC.get(),ds=(q&&q.docs)||[];for(const d of ds){const v=typeof d.data==='function'?d.data():d;if(v&&Array.isArray(v.l)&&!PF[d.id])PF[d.id]=v.l;if(v&&v.w!=null&&isFinite(+v.w))PFW[d.id]=+v.w}}catch(e){}
   try{const q=await COL.doc('bsplit').get(),qv=q&&(typeof q.data==='function'?q.data():q);if(qv&&typeof qv.j==='string'){const o=JSON.parse(qv.j);if(o&&typeof o==='object'){SPL=o;try{localStorage.setItem('entrenos-bsplit',qv.j)}catch(e){}}}}catch(e){}
-  try{const g=await COL.doc('goals').get(),gv=g&&(typeof g.data==='function'?g.data():g);if(gv&&gv.w&&gv.m&&gv.y){GO=Object.assign(GO,gv);try{localStorage.setItem('entrenos-goals',JSON.stringify(GO))}catch(e){}}}catch(e){}
+  try{const g=await COL.doc('goals').get(),gv=g&&(typeof g.data==='function'?g.data():g);if(gv&&gv.w&&gv.m&&gv.y){GO=Object.assign(GO,gv);goMig();try{localStorage.setItem('entrenos-goals',JSON.stringify(GO))}catch(e){}}}catch(e){}
   bkRes();renderSV();renderGO()})();
  COL.onSnapshot(s=>{const pd=s.docs.find(d=>d.id==='pins'),pdat=pd&&pd.data();PINS=(pdat&&pdat.m)||{};SEGS=s.docs.filter(d=>d.id.indexOf('seg-')===0).map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(a.c||0)-(b.c||0));if(SEL&&!SEGS.some(x=>x.id===SEL))SEL=null;if(!SEL&&SEGS.length)SEL=SEGS[0].id;renderSegs();renderSV()},()=>msg('No se pudieron leer tus tramos.'))})();
 })();
@@ -3460,7 +3465,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.179').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.180').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3553,7 +3558,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.179"></script>
+<script src="forma.js?v=3.180"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
