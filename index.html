@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.177" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.177">
+<link rel="icon" href="icon.svg?v=3.178" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.178">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.177";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.177"></script>
-<script src="bikedate-runtime.js?v=3.177"></script>
-<script src="basemap-online.js?v=3.177"></script>
+<script>/*BDV*/(function(){var V="3.178";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.178"></script>
+<script src="bikedate-runtime.js?v=3.178"></script>
+<script src="basemap-online.js?v=3.178"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.177</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.178</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -523,6 +523,15 @@ body.mapfslock{overflow:hidden}
   #wkcard .wkdays .c.now em{color:var(--ac);font-weight:700}
   #wkcard .wkhist .c{cursor:pointer}#wkcard .wkhist .c i{background:var(--alt);opacity:.7}#wkcard .wkhist .c.sel i{background:var(--ac);opacity:1}#wkcard .wkhist .c.sel em{color:var(--ink);font-weight:700}
   #wkcard .wkt2 td.nm{max-width:240px;overflow:hidden;text-overflow:ellipsis}#wkcard .wkt2 td.ac{color:var(--mut)}#wkcard .wkt2 tfoot td{border-bottom:0;border-top:2px solid var(--line)}
+  #wkcard .wkhead{margin-bottom:6px;gap:6px 8px}#wkcard .wkhead b{font-size:20px}#wkcard .wkm button{min-height:34px;padding:0 10px}
+  #wkcard .wkn{min-height:34px;min-width:38px;font-size:18px;padding:0 10px}
+  #wkcard .kpis{gap:6px;margin:6px 0 0}#wkcard .kpi{padding:6px 10px}#wkcard .kpi .num{font-size:22px;line-height:1.1}#wkcard .kpi span{font-size:12px}
+  #wkcard .wkp{margin:6px 0 0;font-size:13.5px;line-height:1.45}
+  #wkcard .wkh{margin:10px 0 2px;font-size:15px}
+  #wkcard .wkgr{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  #wkcard .wkdays,#wkcard .wkhist{height:90px;margin-top:4px;gap:4px}
+  #wkcard .wkt2 th,#wkcard .wkt2 td{padding-top:3px;padding-bottom:3px;font-size:13.5px}
+  @media(max-width:700px){#wkcard .wkgr{grid-template-columns:1fr}}
   @media(max-width:600px){#wkcard .wkm{margin-left:0}#wkcard .wkt2 tfoot td:empty{display:none}}
   </style>
   <div id="wkout"><p class="mut">Cargando…</p></div>
@@ -3114,10 +3123,10 @@ function render(){const o=$('#wkout');if(!o)return;const E=EN();if(!E)return;con
  if(m.a4>0)lines.push('<span class="wkd '+(t>=m.a4?'up':'dn')+'">Media de las 4 semanas anteriores: '+FMT[M](m.a4)+' ('+(t>=m.a4?'+':'−')+FMT[M](Math.abs(t-m.a4))+')</span>');
  if(lines.length)h+='<p class="wkp">'+lines.join('<br>')+'</p>';
  const mx=Math.max(...m.days,1e-9);
- h+='<h4 class="wkh">Por días · '+LAB[M]+'</h4><div class="wkdays">'+m.days.map((v,i)=>{const d=addD(m.start,i),isT=OFF===0&&d.toDateString()===now.toDateString();return'<div class="c'+(isT?' now':'')+'" title="'+esc(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))+': '+FMT[M](v)+'"><small>'+(v>0?(M==='km'?fk(v):M==='h'?fh(v).replace(' min','′').replace(' h ','h'):Math.round(v)):'')+'</small><i style="height:'+(v/mx*100).toFixed(1)+'%"></i><em>'+DN[i]+'</em></div>'}).join('')+'</div>';
+ h+='<div class="wkgr"><div><h4 class="wkh">Por días · '+LAB[M]+'</h4><div class="wkdays">'+m.days.map((v,i)=>{const d=addD(m.start,i),isT=OFF===0&&d.toDateString()===now.toDateString();return'<div class="c'+(isT?' now':'')+'" title="'+esc(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))+': '+FMT[M](v)+'"><small>'+(v>0?(M==='km'?fk(v):M==='h'?fh(v).replace(' min','′').replace(' h ','h'):Math.round(v)):'')+'</small><i style="height:'+(v/mx*100).toFixed(1)+'%"></i><em>'+DN[i]+'</em></div>'}).join('')+'</div>';
  const hm=Math.max(...m.hist.map(x=>x.v),1e-9);
- h+='<h4 class="wkh">Últimas 10 semanas · '+LAB[M]+' <span class="mut sm" style="font-weight:400">(toca una barra para verla)</span></h4><div class="wkhist">'+m.hist.map(x=>'<button class="c'+(x.off===OFF?' sel':'')+'" data-o="'+x.off+'" title="'+esc('Semana del '+fd(x.s)+': '+FMT[M](x.v))+'"><small>'+(x.v>0?(M==='km'?fk(x.v):M==='h'?(Math.round(x.v*10)/10).toLocaleString('es-ES')+' h':Math.round(x.v)):'')+'</small><i style="height:'+(x.v/hm*100).toFixed(1)+'%"></i><em>'+esc(fd(x.s))+'</em></button>').join('')+'</div>';
- h+='<h4 class="wkh">Salidas de la semana</h4>';
+ h+='</div><div><h4 class="wkh">Últimas 10 semanas · '+LAB[M]+' <span class="mut sm" style="font-weight:400">(toca una barra para verla)</span></h4><div class="wkhist">'+m.hist.map(x=>'<button class="c'+(x.off===OFF?' sel':'')+'" data-o="'+x.off+'" title="'+esc('Semana del '+fd(x.s)+': '+FMT[M](x.v))+'"><small>'+(x.v>0?(M==='km'?fk(x.v):M==='h'?(Math.round(x.v*10)/10).toLocaleString('es-ES')+' h':Math.round(x.v)):'')+'</small><i style="height:'+(x.v/hm*100).toFixed(1)+'%"></i><em>'+esc(fd(x.s))+'</em></button>').join('')+'</div>';
+ h+='</div></div><h4 class="wkh">Salidas de la semana</h4>';
  if(!m.acts.length)h+='<p class="mut">No hay salidas en esta semana.</p>';
  else{let ak=0,ah=0,ae=0;const rows=m.acts.map(a=>{const v=val(a),d=new Date(a.start_local);ak+=v.km;ah+=v.h;ae+=v.el;
   return'<tr><td>'+esc(d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric'}))+'</td><td class="nm" title="'+esc(a.name)+'">'+esc(a.name||'Sin nombre')+'</td><td>'+fk(v.km)+'</td><td>'+fh(v.h)+'</td><td>'+Math.round(v.el)+'</td><td>'+(v.h>0?fk(v.km/v.h):'')+'</td><td class="ac">'+fk(ak)+' km</td></tr>'}).join('');
@@ -3450,7 +3459,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.177').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.178').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3543,7 +3552,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.177"></script>
+<script src="forma.js?v=3.178"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
