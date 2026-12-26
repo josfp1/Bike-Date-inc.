@@ -162,41 +162,68 @@ async function planPull(){if(PSYNC)return;PSYNC=true;try{const f=window.EN&&wind
 const planQ=w=>PST.q[w[0]]!=null?PST.q[w[0]]:PLAN27.q[w[6]];
 function planHtml(){
   const d=D();if(!d||!d.ready())return'';
-  const isR=window.EN&&window.EN.isRide?window.EN.isRide:()=>true,wk=new Map(),mk=t=>{const x=new Date(t);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return dkey(x.getTime())};
+  const isR=window.EN&&window.EN.isRide?window.EN.isRide:()=>true,wk=new Map(),dayM=new Map(),mk=t=>{const x=new Date(t);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return dkey(x.getTime())};
   for(const m of d.metas()){if(!m.start_local||!isR(m.sport_type))continue;const t=new Date(m.start_local).getTime();if(!isFinite(t))continue;const s=m.summary||{},h=(+s.moving_time||0)/3600;if(!(h>0))continue;
-    const k=mk(t),o=wk.get(k)||{h:0,km:0,n:0,mx:0,q:false};o.h+=h;o.km+=(+s.distance||0)/1000;o.n++;if(h>o.mx)o.mx=h;const ld=loadOf(m);if(ld&&ld.lv>=1&&h>=.5)o.q=true;wk.set(k,o)}
+    const k=mk(t),o=wk.get(k)||{h:0,km:0,n:0,mx:0,q:false};o.h+=h;o.km+=(+s.distance||0)/1000;o.n++;if(h>o.mx)o.mx=h;{const dy=dkey(t),z=dayM.get(dy)||{h:0,km:0};z.h+=h;z.km+=(+s.distance||0)/1000;dayM.set(dy,z)}const ld=loadOf(m);if(ld&&ld.lv>=1&&h>=.5)o.q=true;wk.set(k,o)}
   const P=PLAN27.w,today=dkey(Date.now()),f1=x=>nf(x,1),H=x=>nf(x,1)+' h',day=k=>{const[y,m,dd]=k.split('-');return+dd+'/'+(+m)};
   const dd=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
   let ci=P.findIndex(w=>today>=w[1]&&today<=w[2]);const pre=ci<0&&today<P[0][1],post=ci<0&&today>P[51][2];if(ci<0)ci=pre?0:51;
   const cw=P[ci],got=wk.get(cw[1])||{h:0,km:0,n:0,mx:0,q:false},carga=cw[3]==='c',tg=cw[4],pct=got.h/tg,left=Math.max(0,tg-got.h),dleft=Math.max(1,dd(today,cw[2])+1);
   let msg,cls='ok';
-  if(pre){msg='El plan empieza el '+day(cw[1])+'/2027 (en '+dd(today,cw[1])+' días). Los días 1 a 3 de enero quedan fuera.';cls='mu'}
+  if(pre){msg=(today>='2027-01-01'?'Hoy es un día libre (1 a 3 de enero): no tiene objetivo, pero suma al año.':'El plan empieza el '+day(cw[1])+'/2027 (en '+dd(today,cw[1])+' días). Los días 1 a 3 de enero son libres: sin objetivo, pero suman al año.');cls='mu'}
   else if(post){msg='El plan ha terminado.';cls='mu'}
   else{const over=today>cw[2];
     if(pct>1.1)msg=carga?'Te has pasado. Mantén el objetivo de la semana siguiente, sin subirlo.':'Semana suave no respetada.',cls=carga?'wn':'bad';
     else if(pct>=.9)msg='En objetivo.';
     else if(over||today===cw[2]&&false)msg='Por debajo. No recuperes estas horas la semana que viene.',cls='wn';
     else msg='Llevas '+H(got.h)+' de '+H(tg)+'. Te faltan '+H(left)+' ('+f1(left/dleft)+' h al día hasta el domingo).',cls='mu'}
-  const todo=[];
-  if(!pre&&!post){if(carga&&got.q)todo.push('Calidad hecha ✔ (hay una salida con intensidad)');
-    const lg=carga?3:2;todo.push(got.mx>=lg?'Salida larga hecha ✔ ('+H(got.mx)+')':'Salida larga: '+(carga?'3-4 h':'2 h')+(got.mx?' (la más larga hasta ahora: '+H(got.mx)+')':''));
-    todo.push('El resto, suave.')}
-  else if(pre){todo.push('Salida larga: '+(carga?'3-4 h':'2 h'));todo.push('El resto, suave.')}
   /* año */
   let ph=0,pk=0,dh=0,dk=0;for(const w of P){const g=wk.get(w[1])||{h:0,km:0};dh+=g.h;dk+=g.km;if(w[2]<today){ph+=w[4];pk+=w[5]}else if(w[1]<=today){const fr=Math.min(1,(dd(w[1],today)+1)/7);ph+=w[4]*fr;pk+=w[5]*fr}}
+  let fh=0,fk=0;for(const k of ['2027-01-01','2027-01-02','2027-01-03']){const z=dayM.get(k);if(z){fh+=z.h;fk+=z.km}}dh+=fh;dk+=fk;
   const qd=[0,0,0,0];for(const w of P){const q=Math.floor((+w[1].slice(5,7)-1)/3);qd[q]+=(wk.get(w[1])||{h:0}).h}
   const yr='<div class="pl-g"><div class="fmc"><small>Horas del año</small><b>'+nf(dh,0)+'<i> / 600 h</i></b><i>previstas hasta hoy: '+nf(ph,0)+' h ('+(dh-ph>=0?'+':'−')+nf(Math.abs(dh-ph),0)+')</i></div><div class="fmc"><small>Km del año</small><b>'+nf(dk,0)+'<i> / 13.400</i></b><i>previstos hasta hoy: '+nf(pk,0)+' ('+(dk-pk>=0?'+':'−')+nf(Math.abs(dk-pk),0)+')</i></div></div>'
-   +'<p class="fmn" style="margin:6px 0 0">Trimestres: '+PLAN27.qt.map((t,i)=>'T'+(i+1)+' '+nf(qd[i],0)+'/'+t+' h').join(' · ')+'</p>';
+   +'<p class="fmn" style="margin:6px 0 0">Trimestres: '+PLAN27.qt.map((t,i)=>'T'+(i+1)+' '+nf(qd[i],0)+'/'+t+' h').join(' · ')+(fh>0?' · Incluye '+nf(fh,1)+' h del 1 al 3 de enero (días libres)':'')+'</p>';
   /* próximas */
   const nx=P.slice(ci+(pre?0:1),ci+(pre?5:5)).slice(0,4);
   const tb='<table class="fmt pl-t"><tr><th>Sem.</th><th>Fechas</th><th>Tipo</th><th>Horas</th><th>km</th></tr>'+nx.map(w=>'<tr><td>'+w[0]+'</td><td>'+day(w[1])+' – '+day(w[2])+'</td><td>'+(w[3]==='c'?'Carga':'<b>Descarga</b>')+'</td><td>'+f1(w[4])+'</td><td>'+w[5]+'</td></tr>').join('')+'</table>';
   const qrow=carga||pre&&carga?'<div class="pl-q">'+(PEDIT===cw[0]?'<input id="plqi" value="'+esc(planQ(cw))+'" aria-label="Calidad de la semana"><button type="button" data-pq="ok">Guardar</button><button type="button" data-pq="no">Cancelar</button>':'<span>Calidad: <b>'+esc(planQ(cw))+'</b></span> <button type="button" data-pq="ed" title="Editar la sesión de calidad de esta semana">Editar</button>'+(PST.q[cw[0]]!=null?' <button type="button" data-pq="rs">Restaurar</button>':''))+'</div>':'';
   const css='<style>.pl-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}.pl-st{font-weight:600;margin:6px 0}.pl-st.ok{color:#2ea043}.pl-st.wn{color:#d9a000}.pl-st.bad{color:#d1242f;font-size:1.05rem}.pl-st.mu{color:var(--mut);font-weight:500}.pl-t th,.pl-t td{text-align:left!important}.pl-q{margin:6px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pl-q input{flex:1 1 260px;min-height:36px}.pl-q button{min-height:32px;font-size:.8rem;padding:0 10px}.pl-bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.pl-bar i{display:block;height:100%;background:var(--ac)}.pl-ul{margin:4px 0 0;padding-left:18px;font-size:.92rem;line-height:1.5}</style>';
-  const bar=Math.min(100,pct*100);
-  return css+'<div class="fmp" id="plan27"><h3>Plan 2027 · semana '+cw[0]+' ('+day(cw[1])+' – '+day(cw[2])+') · '+(carga?'Carga':'Descarga')+'</h3>'
-   +'<div class="pl-g"><div class="fmc"><small>Horas</small><b>'+f1(got.h)+'<i> / '+f1(tg)+' h</i></b><i>faltan '+f1(left)+' h</i></div><div class="fmc"><small>Km</small><b>'+nf(got.km,0)+'<i> / '+cw[5]+'</i></b><i>referencia</i></div></div>'
-   +'<div class="pl-bar"><i style="width:'+bar.toFixed(0)+'%"></i></div><p class="pl-st '+cls+'">'+esc(msg)+'</p>'
-   +(todo.length?'<ul class="pl-ul">'+todo.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+qrow
+  const bar=Math.min(100,pct*100),lg=carga?3:2,act=!pre&&!post,free=today>='2027-01-01'&&today<'2027-01-04';
+  const chk=(ok,t)=>'<li class="'+(ok?'y':'')+'"><span>'+(ok?'✔':'○')+'</span><div>'+t+'</div></li>';
+  const items=[];
+  items.push(carga?chk(act&&got.q,'<b>1 sesión de calidad</b><br>'+esc(planQ(cw))):chk(false,'<b>Sin series</b><br>'+esc(planQ(cw))).replace('<span>○</span>','<span>•</span>'));
+  items.push(chk(act&&got.mx>=lg,'<b>1 salida larga de '+(carga?'3-4 h':'2 h')+'</b>'+(act&&got.mx?'<br>la más larga hasta ahora: '+H(got.mx):'')));
+  items.push(chk(act&&got.h>=tg*.9,'<b>El resto, suave</b><br>hasta completar '+H(tg)+' y unos '+cw[5]+' km'));
+  const ban='<div class="pl-ban '+(pre?'pl-pre':carga?'pl-ca':'pl-de')+'"><div class="pl-bh"><div><small>'+(free?'DÍAS LIBRES · 1 A 3 DE ENERO':pre?'EMPIEZA EN '+dd(today,cw[1])+' DÍAS':'SEMANA '+cw[0]+' DE 52')+'</small><b>'+(carga?'CARGA':'DESCARGA')+'</b><span>'+day(cw[1])+' – '+day(cw[2])+(pre?' · primera semana del plan':'')+'</span></div><div class="pl-bn"><b>'+f1(tg)+' h</b><span>'+cw[5]+' km</span></div></div>'
+   +'<div class="pl-bt">Qué hacer esta semana</div><ul class="pl-ck">'+items.join('')+'</ul></div>';
+  /* hoy */
+  const WD=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'],wi=(new Date().getDay()+6)%7,tz=dayM.get(today)||{h:0,km:0};
+  let rec=null;
+  if(act){const lgH=carga?3.5:2,qh=carga&&!got.q?2:0,lgPend=got.mx<lg,tpl=carga?['r','e','q','e','e','l','e']:['r','e','e','r','e','l','e'];
+    let t=tpl[wi];const R=Math.max(0,tg-got.h),dl=7-wi;
+    if(t==='q'&&(!carga||got.q))t='e';if(t==='l'&&!lgPend)t='e';
+    if(carga&&!got.q&&(wi===3||wi===4)&&t!=='l')t='q';
+    if(lgPend&&wi===6)t='l';
+    if(t==='r'&&R/dl>2.6)t='e';
+    if(got.h>=tg*.9&&!lgPend&&(!carga||got.q))t='r';
+    const pend=(lgPend?lgH:0)+(qh&&wi<5?qh:0),pool=Math.max(0,R-pend+(t==='l'?lgH:0)),ed=Math.max(1,dl-(lgPend?1:0)-(qh&&wi<5?1:0)-(tpl.slice(wi).filter(x=>x==='r').length)),eh=Math.max(1,Math.min(2.5,Math.round(pool/ed*2)/2));
+    if(tz.h>0)rec={k:'dn',t:'Hoy ya has salido',d:H(tz.h)+' · '+nf(tz.km,0)+' km. '+(R>0?'Te faltan '+H(R)+' esta semana.':'Semana completada.')};
+    else if(t==='r')rec={k:'r',t:'Descanso',d:got.h>=tg*.9?'Ya has cumplido las horas de la semana. Descansa.':'Día de descanso del ciclo. Recupera para la salida que viene.'};
+    else if(t==='q')rec={k:'q',t:'Series',d:planQ(cw)+' · en total unas 2 h con calentamiento y vuelta a la calma.'};
+    else if(t==='l')rec={k:'l',t:'Salida larga',d:(carga?'3-4 h':'2 h')+' en zonas Z1-Z2, sin forzar.'+(wi===6?' Es el último día de la semana.':'')};
+    else rec={k:'e',t:'Rodaje suave',d:'Unas '+f1(eh)+' h en Z1-Z2 (conversando).'+(carga&&!got.q&&wi<5?' Mañana o pasado, series.':'')}}
+  else if(pre)rec={k:'r',t:'Antes del plan',d:free?'Día libre (1 a 3 de enero): sin objetivo, lo que te apetezca.':'Aún no empieza el plan (4 de enero). Sin objetivo: rueda suave o descansa.'};
+  const tdy=rec?'<div class="pl-td '+rec.k+'"><small>HOY · '+WD[wi].toUpperCase()+' '+new Date().getDate()+'</small><b>'+esc(rec.t)+'</b><span>'+esc(rec.d)+'</span><em>Sugerencia según cómo va tu semana: el plan no fija qué día toca cada sesión.</em></div>':'';
+  const DL=['L','M','X','J','V','S','D'],dmx=Math.max(1,...DL.map((_,k)=>{const x=new Date(cw[1]+'T12:00:00');x.setDate(x.getDate()+k);return(dayM.get(dkey(x.getTime()))||{h:0}).h}));
+  const dstrip='<div class="pl-days">'+DL.map((l,k)=>{const x=new Date(cw[1]+'T12:00:00');x.setDate(x.getDate()+k);const kk=dkey(x.getTime()),z=dayM.get(kk)||{h:0},fut=kk>today;return'<div class="'+(kk===today?'now ':'')+(fut?'fut':'')+'" title="'+day(kk)+': '+H(z.h)+'"><small>'+(z.h>0?nf(z.h,1):'')+'</small><i style="height:'+Math.max(z.h>0?4:2,z.h/dmx*54).toFixed(0)+'px"></i><em>'+l+'</em></div>'}).join('')+'</div>';
+  const cell=w=>{const g=wk.get(w[1])||{h:0},p=g.h/w[4],done=w[2]<today;let c=w[3]==='c'?'c':'d';if(done)c+=p>1.1?' ov':p>=.9?' ok':' lo';else if(w[1]<=today)c+=' cur';return'<i class="'+c+(w===cw&&act?' me':'')+'" title="Sem. '+w[0]+' ('+day(w[1])+'): '+(w[3]==='c'?'carga':'descarga')+' · '+f1(w[4])+' h'+(done||w[1]<=today?' · hecho '+f1(g.h)+' h':'')+'"></i>'};
+  const strip='<div class="pl-yr"><i class="fr'+(free||today<'2027-01-01'&&false?' me':'')+'" title="1 a 3 de enero: días libres, suman al año"></i>'+P.map(cell).join('')+'</div><div class="fmlg"><span><i class="lg c"></i>Carga</span><span><i class="lg d"></i>Descarga</span><span><i class="lg ok"></i>Cumplida (90-110 %)</span><span><i class="lg lo"></i>Por debajo</span><span><i class="lg ov"></i>Pasada</span></div>';
+  const css2='<style>.pl-ban{border-radius:16px;padding:16px 18px;color:#fff;margin:6px 0 12px}.pl-ban.pl-ca{background:linear-gradient(135deg,#fc4c02,#c2410c)}.pl-ban.pl-de{background:linear-gradient(135deg,#2ea043,#17794a)}.pl-ban.pl-pre{background:linear-gradient(135deg,#2f6fde,#1d4ea8)}.pl-bh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.pl-bh small{display:block;font-size:.72rem;letter-spacing:.08em;opacity:.9}.pl-bh b{display:block;font-size:2rem;line-height:1.1}.pl-bh span{opacity:.92;font-size:.9rem}.pl-bn{text-align:right}.pl-bn b{font-size:1.9rem}.pl-bt{margin:12px 0 6px;font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;opacity:.95}.pl-ck{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pl-ck li{display:flex;gap:10px;background:rgba(255,255,255,.16);border-radius:10px;padding:9px 12px;line-height:1.35}.pl-ck li>span{font-weight:700;width:1.2em}.pl-ck li.y{background:rgba(255,255,255,.3)}.pl-days{display:flex;gap:6px;align-items:flex-end;height:96px;margin:8px 0}.pl-days>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;height:100%}.pl-days i{display:block;width:100%;background:var(--ac);border-radius:4px 4px 0 0}.pl-days .fut i{background:var(--line)}.pl-days em{font-style:normal;font-size:.75rem;color:var(--mut)}.pl-days .now em{color:var(--ac);font-weight:700}.pl-days small{font-size:.7rem;color:var(--mut);min-height:14px}.pl-yr{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}.pl-yr i{width:calc((100% - 52*3px)/53);min-width:9px;height:18px;border-radius:3px;background:var(--line)}.pl-yr i.c{background:#fdd3bf}.pl-yr i.d{background:#c3e8cf}.pl-yr i.ok{background:#2ea043}.pl-yr i.lo{background:#e3a008}.pl-yr i.ov{background:#d1242f}.pl-yr i.cur{outline:0}.pl-yr i.me{outline:2px solid var(--ink);outline-offset:1px}.pl-yr i.fr{background:repeating-linear-gradient(45deg,#b9c3d1,#b9c3d1 3px,#dfe5ec 3px,#dfe5ec 6px)}.fmlg i.lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:middle}.fmlg i.lg.c{background:#fdd3bf}.fmlg i.lg.d{background:#c3e8cf}.fmlg i.lg.ok{background:#2ea043}.fmlg i.lg.lo{background:#e3a008}.fmlg i.lg.ov{background:#d1242f}</style>';
+  const css3='<style>.pl-td{border-radius:14px;padding:12px 16px;margin:6px 0;border:2px solid var(--line);display:grid;gap:2px}.pl-td small{letter-spacing:.08em;font-size:.72rem;color:var(--mut)}.pl-td b{font-size:1.6rem;line-height:1.15}.pl-td span{font-size:.95rem}.pl-td em{font-style:normal;font-size:.75rem;color:var(--mut);margin-top:2px}.pl-td.r{border-color:#7c8aa0;background:rgba(124,138,160,.12)}.pl-td.r b{color:#7c8aa0}.pl-td.e{border-color:#2f6fde;background:rgba(47,111,222,.1)}.pl-td.e b{color:#2f6fde}.pl-td.q{border-color:#c026d3;background:rgba(192,38,211,.1)}.pl-td.q b{color:#c026d3}.pl-td.l{border-color:#2ea043;background:rgba(46,160,67,.1)}.pl-td.l b{color:#2ea043}.pl-td.dn{border-color:#2ea043}.pl-td.dn b{color:#2ea043}</style>';
+  return css+css2+css3+'<div class="fmp" id="plan27"><h3>Plan 2027</h3>'+tdy+ban
+   +'<div class="pl-g"><div class="fmc"><small>Horas de la semana</small><b>'+f1(got.h)+'<i> / '+f1(tg)+' h</i></b><i>faltan '+f1(left)+' h</i></div><div class="fmc"><small>Km de la semana</small><b>'+nf(got.km,0)+'<i> / '+cw[5]+'</i></b><i>referencia</i></div></div>'
+   +'<div class="pl-bar"><i style="width:'+bar.toFixed(0)+'%"></i></div><p class="pl-st '+cls+'">'+esc(msg)+'</p>'+dstrip+qrow
+   +'<h4 style="margin:14px 0 4px;font-size:.95rem">Las 52 semanas</h4>'+strip
    +'<h4 style="margin:14px 0 4px;font-size:.95rem">Año</h4>'+yr
    +'<h4 style="margin:14px 0 4px;font-size:.95rem">Próximas semanas</h4>'+tb
    +'<p class="fmn" style="margin-top:8px">Horas = tiempo en movimiento de todas tus salidas en bici (rodillo incluido; sin natación). Las horas que no hagas no se suman a las semanas siguientes. La «calidad hecha» es orientativa: se marca si alguna salida de la semana tuvo intensidad media alta.</p></div>'}
