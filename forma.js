@@ -154,10 +154,60 @@ function extraHtml(C,last){
   const rec='<div class="fmp"><h3>Hitos</h3><div class="fmg" style="margin:0"><div class="fmc"><small>Mejor fitness</small><b>'+nf(pk.ctl,0)+'</b><i>'+esc(pk.k.slice(8)+'/'+pk.k.slice(5,7)+'/'+pk.k.slice(0,4))+'</i></div><div class="fmc"><small>Semana de más carga</small><b>'+nf(bv)+'</b><i>'+(bw?esc(bw.slice(8)+'/'+bw.slice(5,7)+'/'+bw.slice(0,4)):'')+'</i></div><div class="fmc"><small>Semanas seguidas</small><b>'+streak+'</b><i>con alguna salida</i></div><div class="fmc"><small>Fitness ahora vs mejor</small><b>'+(pk.ctl>0?nf(100*last.ctl/pk.ctl,0):'—')+'%</b><i>de tu pico histórico</i></div></div></div>';
   return{hero,ratioH,sum,inten,wk,heat,mo,ef,rec}
 }
+const PLAN27={q:["3x8 min a 230-240 W, 4 min suaves entre series", "Sin series: todo suave", "4x8 min a 230-240 W, 4 min suaves entre series", "5x4 min a 265-280 W, 4 min suaves entre series", "Por definir en la revision anterior"],w:[[1,"2027-01-04","2027-01-10","c",12.5,275,0],[2,"2027-01-11","2027-01-17","c",12.0,265,0],[3,"2027-01-18","2027-01-24","c",12.0,265,0],[4,"2027-01-25","2027-01-31","d",6.5,145,1],[5,"2027-02-01","2027-02-07","c",12.0,265,2],[6,"2027-02-08","2027-02-14","c",12.0,265,2],[7,"2027-02-15","2027-02-21","c",12.0,265,2],[8,"2027-02-22","2027-02-28","d",6.5,145,1],[9,"2027-03-01","2027-03-07","c",12.0,270,3],[10,"2027-03-08","2027-03-14","c",12.0,270,3],[11,"2027-03-15","2027-03-21","c",12.0,270,3],[12,"2027-03-22","2027-03-28","d",6.5,145,1],[13,"2027-03-29","2027-04-04","c",12.0,270,3],[14,"2027-04-05","2027-04-11","c",14.5,325,4],[15,"2027-04-12","2027-04-18","c",14.5,325,4],[16,"2027-04-19","2027-04-25","d",7.5,170,1],[17,"2027-04-26","2027-05-02","c",14.5,325,4],[18,"2027-05-03","2027-05-09","c",14.5,325,4],[19,"2027-05-10","2027-05-16","c",14.5,325,4],[20,"2027-05-17","2027-05-23","d",7.5,170,1],[21,"2027-05-24","2027-05-30","c",14.0,315,4],[22,"2027-05-31","2027-06-06","c",14.0,315,4],[23,"2027-06-07","2027-06-13","c",14.0,315,4],[24,"2027-06-14","2027-06-20","d",7.5,170,1],[25,"2027-06-21","2027-06-27","c",14.0,315,4],[26,"2027-06-28","2027-07-04","c",14.0,315,4],[27,"2027-07-05","2027-07-11","c",13.0,290,4],[28,"2027-07-12","2027-07-18","d",7.0,155,1],[29,"2027-07-19","2027-07-25","c",13.0,290,4],[30,"2027-07-26","2027-08-01","c",13.5,300,4],[31,"2027-08-02","2027-08-08","c",13.5,300,4],[32,"2027-08-09","2027-08-15","d",7.0,155,1],[33,"2027-08-16","2027-08-22","c",13.5,300,4],[34,"2027-08-23","2027-08-29","c",13.5,300,4],[35,"2027-08-30","2027-09-05","c",13.5,300,4],[36,"2027-09-06","2027-09-12","d",7.0,155,1],[37,"2027-09-13","2027-09-19","c",13.5,300,4],[38,"2027-09-20","2027-09-26","c",13.5,300,4],[39,"2027-09-27","2027-10-03","c",13.5,300,4],[40,"2027-10-04","2027-10-10","d",7.0,155,1],[41,"2027-10-11","2027-10-17","c",12.0,270,4],[42,"2027-10-18","2027-10-24","c",12.5,280,4],[43,"2027-10-25","2027-10-31","c",12.5,280,4],[44,"2027-11-01","2027-11-07","d",7.0,155,1],[45,"2027-11-08","2027-11-14","c",12.5,280,4],[46,"2027-11-15","2027-11-21","c",12.5,280,4],[47,"2027-11-22","2027-11-28","c",12.5,280,4],[48,"2027-11-29","2027-12-05","d",7.0,155,1],[49,"2027-12-06","2027-12-12","c",12.5,280,4],[50,"2027-12-13","2027-12-19","c",12.5,280,4],[51,"2027-12-20","2027-12-26","c",12.5,280,4],[52,"2027-12-27","2028-01-02","d",7.0,155,1]],qt:[140,165,155,140]};
+const PLK='bd-plan27';let PST={q:{}};try{const s=JSON.parse(localStorage.getItem(PLK)||'null');if(s&&s.q)PST=s}catch(e){}
+let PEDIT=0,PSYNC=false;
+const planSave=()=>{PST.t=Date.now();try{localStorage.setItem(PLK,JSON.stringify(PST))}catch(e){}try{const f=window.EN&&window.EN.jsonFile;f&&f('bikedate-plan2027.json').write(PST)}catch(e){}};
+async function planPull(){if(PSYNC)return;PSYNC=true;try{const f=window.EN&&window.EN.jsonFile;if(!f)return;const r=await f('bikedate-plan2027.json').read();if(r&&r.q&&(+r.t||0)>(+PST.t||0)){PST=r;try{localStorage.setItem(PLK,JSON.stringify(PST))}catch(e){}if(TAB_ON())render()}else if(r===null&&PST.t){planSave()}}catch(e){}}
+const planQ=w=>PST.q[w[0]]!=null?PST.q[w[0]]:PLAN27.q[w[6]];
+function planHtml(){
+  const d=D();if(!d||!d.ready())return'';
+  const isR=window.EN&&window.EN.isRide?window.EN.isRide:()=>true,wk=new Map(),mk=t=>{const x=new Date(t);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return dkey(x.getTime())};
+  for(const m of d.metas()){if(!m.start_local||!isR(m.sport_type))continue;const t=new Date(m.start_local).getTime();if(!isFinite(t))continue;const s=m.summary||{},h=(+s.moving_time||0)/3600;if(!(h>0))continue;
+    const k=mk(t),o=wk.get(k)||{h:0,km:0,n:0,mx:0,q:false};o.h+=h;o.km+=(+s.distance||0)/1000;o.n++;if(h>o.mx)o.mx=h;const ld=loadOf(m);if(ld&&ld.lv>=1&&h>=.5)o.q=true;wk.set(k,o)}
+  const P=PLAN27.w,today=dkey(Date.now()),f1=x=>nf(x,1),H=x=>nf(x,1)+' h',day=k=>{const[y,m,dd]=k.split('-');return+dd+'/'+(+m)};
+  const dd=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+  let ci=P.findIndex(w=>today>=w[1]&&today<=w[2]);const pre=ci<0&&today<P[0][1],post=ci<0&&today>P[51][2];if(ci<0)ci=pre?0:51;
+  const cw=P[ci],got=wk.get(cw[1])||{h:0,km:0,n:0,mx:0,q:false},carga=cw[3]==='c',tg=cw[4],pct=got.h/tg,left=Math.max(0,tg-got.h),dleft=Math.max(1,dd(today,cw[2])+1);
+  let msg,cls='ok';
+  if(pre){msg='El plan empieza el '+day(cw[1])+'/2027 (en '+dd(today,cw[1])+' días). Los días 1 a 3 de enero quedan fuera.';cls='mu'}
+  else if(post){msg='El plan ha terminado.';cls='mu'}
+  else{const over=today>cw[2];
+    if(pct>1.1)msg=carga?'Te has pasado. Mantén el objetivo de la semana siguiente, sin subirlo.':'Semana suave no respetada.',cls=carga?'wn':'bad';
+    else if(pct>=.9)msg='En objetivo.';
+    else if(over||today===cw[2]&&false)msg='Por debajo. No recuperes estas horas la semana que viene.',cls='wn';
+    else msg='Llevas '+H(got.h)+' de '+H(tg)+'. Te faltan '+H(left)+' ('+f1(left/dleft)+' h al día hasta el domingo).',cls='mu'}
+  const todo=[];
+  if(!pre&&!post){if(carga&&got.q)todo.push('Calidad hecha ✔ (hay una salida con intensidad)');
+    const lg=carga?3:2;todo.push(got.mx>=lg?'Salida larga hecha ✔ ('+H(got.mx)+')':'Salida larga: '+(carga?'3-4 h':'2 h')+(got.mx?' (la más larga hasta ahora: '+H(got.mx)+')':''));
+    todo.push('El resto, suave.')}
+  else if(pre){todo.push('Salida larga: '+(carga?'3-4 h':'2 h'));todo.push('El resto, suave.')}
+  /* año */
+  let ph=0,pk=0,dh=0,dk=0;for(const w of P){const g=wk.get(w[1])||{h:0,km:0};dh+=g.h;dk+=g.km;if(w[2]<today){ph+=w[4];pk+=w[5]}else if(w[1]<=today){const fr=Math.min(1,(dd(w[1],today)+1)/7);ph+=w[4]*fr;pk+=w[5]*fr}}
+  const qd=[0,0,0,0];for(const w of P){const q=Math.floor((+w[1].slice(5,7)-1)/3);qd[q]+=(wk.get(w[1])||{h:0}).h}
+  const yr='<div class="pl-g"><div class="fmc"><small>Horas del año</small><b>'+nf(dh,0)+'<i> / 600 h</i></b><i>previstas hasta hoy: '+nf(ph,0)+' h ('+(dh-ph>=0?'+':'−')+nf(Math.abs(dh-ph),0)+')</i></div><div class="fmc"><small>Km del año</small><b>'+nf(dk,0)+'<i> / 13.400</i></b><i>previstos hasta hoy: '+nf(pk,0)+' ('+(dk-pk>=0?'+':'−')+nf(Math.abs(dk-pk),0)+')</i></div></div>'
+   +'<p class="fmn" style="margin:6px 0 0">Trimestres: '+PLAN27.qt.map((t,i)=>'T'+(i+1)+' '+nf(qd[i],0)+'/'+t+' h').join(' · ')+'</p>';
+  /* próximas */
+  const nx=P.slice(ci+(pre?0:1),ci+(pre?5:5)).slice(0,4);
+  const tb='<table class="fmt pl-t"><tr><th>Sem.</th><th>Fechas</th><th>Tipo</th><th>Horas</th><th>km</th></tr>'+nx.map(w=>'<tr><td>'+w[0]+'</td><td>'+day(w[1])+' – '+day(w[2])+'</td><td>'+(w[3]==='c'?'Carga':'<b>Descarga</b>')+'</td><td>'+f1(w[4])+'</td><td>'+w[5]+'</td></tr>').join('')+'</table>';
+  const qrow=carga||pre&&carga?'<div class="pl-q">'+(PEDIT===cw[0]?'<input id="plqi" value="'+esc(planQ(cw))+'" aria-label="Calidad de la semana"><button type="button" data-pq="ok">Guardar</button><button type="button" data-pq="no">Cancelar</button>':'<span>Calidad: <b>'+esc(planQ(cw))+'</b></span> <button type="button" data-pq="ed" title="Editar la sesión de calidad de esta semana">Editar</button>'+(PST.q[cw[0]]!=null?' <button type="button" data-pq="rs">Restaurar</button>':''))+'</div>':'';
+  const css='<style>.pl-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}.pl-st{font-weight:600;margin:6px 0}.pl-st.ok{color:#2ea043}.pl-st.wn{color:#d9a000}.pl-st.bad{color:#d1242f;font-size:1.05rem}.pl-st.mu{color:var(--mut);font-weight:500}.pl-t th,.pl-t td{text-align:left!important}.pl-q{margin:6px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pl-q input{flex:1 1 260px;min-height:36px}.pl-q button{min-height:32px;font-size:.8rem;padding:0 10px}.pl-bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.pl-bar i{display:block;height:100%;background:var(--ac)}.pl-ul{margin:4px 0 0;padding-left:18px;font-size:.92rem;line-height:1.5}</style>';
+  const bar=Math.min(100,pct*100);
+  return css+'<div class="fmp" id="plan27"><h3>Plan 2027 · semana '+cw[0]+' ('+day(cw[1])+' – '+day(cw[2])+') · '+(carga?'Carga':'Descarga')+'</h3>'
+   +'<div class="pl-g"><div class="fmc"><small>Horas</small><b>'+f1(got.h)+'<i> / '+f1(tg)+' h</i></b><i>faltan '+f1(left)+' h</i></div><div class="fmc"><small>Km</small><b>'+nf(got.km,0)+'<i> / '+cw[5]+'</i></b><i>referencia</i></div></div>'
+   +'<div class="pl-bar"><i style="width:'+bar.toFixed(0)+'%"></i></div><p class="pl-st '+cls+'">'+esc(msg)+'</p>'
+   +(todo.length?'<ul class="pl-ul">'+todo.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+qrow
+   +'<h4 style="margin:14px 0 4px;font-size:.95rem">Año</h4>'+yr
+   +'<h4 style="margin:14px 0 4px;font-size:.95rem">Próximas semanas</h4>'+tb
+   +'<p class="fmn" style="margin-top:8px">Horas = tiempo en movimiento de todas tus salidas en bici (rodillo incluido; sin natación). Las horas que no hagas no se suman a las semanas siguientes. La «calidad hecha» es orientativa: se marca si alguna salida de la semana tuvo intensidad media alta.</p></div>'}
+W.addEventListener('click',e=>{const b=e.target.closest('#plan27 [data-pq]');if(!b)return;const d=b.dataset.pq,P=PLAN27.w,today=dkey(Date.now());let ci=P.findIndex(w=>today>=w[1]&&today<=w[2]);if(ci<0)ci=today<P[0][1]?0:51;const wn=P[ci][0];
+  if(d==='ed')PEDIT=wn;else if(d==='no')PEDIT=0;else if(d==='rs'){delete PST.q[wn];planSave()}else if(d==='ok'){const v=(document.getElementById('plqi')||{}).value;if(v&&v.trim()){PST.q[wn]=v.trim();planSave()}PEDIT=0}
+  render()});
 function render(){
   syncCfg();const d=D();
   if(!d||!d.ready()){W.innerHTML='<div class="fm"><h2>Forma</h2><p class="sub">Conecta Google Drive y lee tus actividades para ver tu estado de forma.</p></div>';return}
   if(!RHPULL&&window.EN&&window.EN.rhr){RHPULL=true;try{window.EN.rhr.pull()}catch(e){}}
+  planPull();
   CACHE=compute();const C=CACHE;
   if(!C){W.innerHTML='<div class="fm"><h2>Forma</h2><p class="sub">Aún no hay actividades con datos.</p></div>';return}
   const last=C.S[C.S.length-1],prev7=C.S[Math.max(0,C.S.length-8)],ramp=last.ctl-prev7.ctl,stt=state(last.tsb);
@@ -169,7 +219,7 @@ function render(){
    '<div class="fmc"><small>Fatiga (ATL)</small><b style="color:#d1242f">'+nf(last.atl,0)+'</b><i>carga media 7 días</i></div>'+
    '<div class="fmc"><small>Forma (TSB)</small><b style="color:'+stt[1]+'">'+(last.tsb>0?'+':'')+nf(last.tsb,0)+'</b><i>'+esc(stt[0])+'</i></div>'+
    '<div class="fmc"><small>Rampa 7 días</small><b>'+(ramp>0?'+':'')+nf(ramp,1)+'</b><i>'+(ramp>8?'subida muy rápida':ramp>5?'subida fuerte':ramp<-5?'bajada de carga':'ritmo estable')+'</i></div></div>'+
-   '<div class="fmp"><h3>Evolución</h3><div class="fmb" id="fmr">'+[['3 meses',90],['6 meses',180],['1 año',365],['2 años',730],['3 años',1095],['Todo',99999]].map(r=>'<button type="button" data-r="'+r[1]+'" aria-pressed="'+(r[1]===RANGE)+'">'+r[0]+'</button>').join('')+'</div><canvas id="fmcv"></canvas>'+
+   planHtml()+'<div class="fmp"><h3>Evolución</h3><div class="fmb" id="fmr">'+[['3 meses',90],['6 meses',180],['1 año',365],['2 años',730],['3 años',1095],['Todo',99999]].map(r=>'<button type="button" data-r="'+r[1]+'" aria-pressed="'+(r[1]===RANGE)+'">'+r[0]+'</button>').join('')+'</div><canvas id="fmcv"></canvas>'+
    '<div class="fmlg"><span><i style="background:#2f6fde"></i>Fitness (CTL)</span><span><i style="background:#d1242f"></i>Fatiga (ATL)</span><span>Barras: forma (TSB)</span></div></div>'+
    X.ratioH+X.sum+X.wk+X.inten+X.mo+X.ef+rhHtml()+X.rec+'<div class="fmp"><h3>Últimas 12 semanas</h3><table class="fmt"><tr><th>Semana del</th><th>Carga</th><th></th><th>Horas</th><th>km</th><th>Desnivel</th></tr>'+wks.map(([k,v])=>'<tr><td>'+esc(k.slice(8)+'/'+k.slice(5,7))+'</td><td>'+nf(v.tss)+'</td><td style="text-align:left"><span class="fmbar" style="width:'+Math.round(80*v.tss/wmx)+'px"></span></td><td>'+nf(v.h,1)+'</td><td>'+nf(v.km)+'</td><td>'+nf(v.el)+' m</td></tr>').join('')+'</table></div>'+
    '<div class="fmp"><h3>Tus parámetros</h3><div class="fmg" style="margin:0"><div class="fmc"><small>FTP</small><b>'+CFG.ftp+'<i> W</i></b></div><div class="fmc"><small>FC mín / máx</small><b>'+CFG.frest+' / '+CFG.fmax+'<i> ppm</i></b></div><div class="fmc"><small>Peso</small><b>'+nf(CFG.kg,1)+'<i> kg</i></b></div>'+(CFG.vo2?'<div class="fmc"><small>VO2máx</small><b>'+nf(CFG.vo2,1)+'</b></div>':'')+'</div><p class="fmn" style="margin-top:10px">Se cambian en Mis datos y ajustes (icono de perfil de arriba).</p>'+
