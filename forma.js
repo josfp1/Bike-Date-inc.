@@ -25,7 +25,7 @@ function compute(){
   for(const m of L){const t=new Date(m.start_local).getTime();if(!isFinite(t)||t<new Date('1995-01-01').getTime()||t>Date.now()+864e5)continue;
     const ld=loadOf(m);if(!ld)continue;const k=dkey(t),s=m.summary||{};
     const o=day.get(k)||{tss:0,h:0};o.tss+=ld.tss;o.h+=(+s.moving_time||0)/3600;day.set(k,o);
-    rc.push({t,src:ld.src});acts.push({t,k,tss:ld.tss,lv:ld.lv,h:(+s.moving_time||0)/3600,km:(+s.distance||0)/1000,el:+s.elevation_gain||0,w:+m.w||0,hr:+m.h||0});
+    rc.push({t,src:ld.src,np:ld.src==='p'&&m.np>=m.w*.95&&m.np<=m.w*1.6});acts.push({t,k,tss:ld.tss,lv:ld.lv,h:(+s.moving_time||0)/3600,km:(+s.distance||0)/1000,el:+s.elevation_gain||0,w:+m.w||0,hr:+m.h||0});
     const y=k.slice(0,4),Y=yr.get(y)||{h:0,km:0,el:0,tss:0,n:0,ctl:0};Y.h+=(+s.moving_time||0)/3600;Y.km+=(+s.distance||0)/1000;Y.el+=+s.elevation_gain||0;Y.tss+=ld.tss;Y.n++;yr.set(y,Y);
     const dt=new Date(t),mo=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());mo.setDate(mo.getDate()-((mo.getDay()+6)%7));const wk0=dkey(mo.getTime());
     const Wk=wk.get(wk0)||{h:0,km:0,el:0,tss:0};Wk.h+=(+s.moving_time||0)/3600;Wk.km+=(+s.distance||0)/1000;Wk.el+=+s.elevation_gain||0;Wk.tss+=ld.tss;wk.set(wk0,Wk)}
@@ -36,7 +36,7 @@ function compute(){
     const k=dkey(t),o=day.get(k),tss=o?o.tss:0,pc=ctl,pa=atl;
     ctl+=(tss-ctl)*kc;atl+=(tss-atl)*ka;S.push({k,ctl,atl,tsb:pc-pa,tss});
     const Y=yr.get(k.slice(0,4));if(Y&&ctl>Y.ctl)Y.ctl=ctl}
-  const cut=Date.now()-90*864e5;let n=0;for(const r of rc)if(r.t>=cut){n++;cov[r.src]++}
+  const cut=Date.now()-90*864e5;let n=0,pwn=0,npn=0,pw90=0,np90=0;for(const r of rc){if(r.src==='p'){pwn++;if(r.np)npn++}if(r.t>=cut){n++;cov[r.src]++;if(r.src==='p'){pw90++;if(r.np)np90++}}}cov.pwn=pwn;cov.npn=npn;cov.pw90=pw90;cov.np90=np90;
   return{S,wk,yr,day,acts,cov,n,days:S.length,adays:keys.length,nact:rc.length,first:keys[0]};
 }
 const state=t=>t>25?['Transición / muy descansado','#7c8aa0']:t>5?['Fresco: listo para rendir','#2ea043']:t>-10?['Neutral','#b97d00']:t>-30?['Zona productiva (cargando)','#2f6fde']:['Sobrecarga: riesgo de fatiga','#d1242f'];
@@ -248,7 +248,7 @@ function render(){
    '<div class="fmlg"><span><i style="background:#2f6fde"></i>Fitness (CTL)</span><span><i style="background:#d1242f"></i>Fatiga (ATL)</span><span>Barras: forma (TSB)</span></div></div>'+
    X.sum+X.wk+X.mo+X.ef+rhHtml()+X.rec+'<div class="fmp"><h3>Últimas 12 semanas</h3><table class="fmt"><tr><th>Semana del</th><th>Carga</th><th></th><th>Horas</th><th>km</th><th>Desnivel</th></tr>'+wks.map(([k,v])=>'<tr><td>'+esc(k.slice(8)+'/'+k.slice(5,7))+'</td><td>'+nf(v.tss)+'</td><td style="text-align:left"><span class="fmbar" style="width:'+Math.round(80*v.tss/wmx)+'px"></span></td><td>'+nf(v.h,1)+'</td><td>'+nf(v.km)+'</td><td>'+nf(v.el)+' m</td></tr>').join('')+'</table></div>'+
    '<div class="fmp"><h3>Tus parámetros</h3><div class="fmg" style="margin:0"><div class="fmc"><small>FTP</small><b>'+CFG.ftp+'<i> W</i></b></div><div class="fmc"><small>FC mín / máx</small><b>'+CFG.frest+' / '+CFG.fmax+'<i> ppm</i></b></div><div class="fmc"><small>Peso</small><b>'+nf(CFG.kg,1)+'<i> kg</i></b></div>'+(CFG.vo2?'<div class="fmc"><small>VO2máx</small><b>'+nf(CFG.vo2,1)+'</b></div>':'')+'</div><p class="fmn" style="margin-top:10px">Se cambian en Mis datos y ajustes (icono de perfil de arriba).</p>'+
-   '<p class="fmn" style="margin-top:10px">Origen de la carga en los últimos 90 días: '+pcs+'% potencia · '+phs+'% pulso · '+pes+'% estimada por duración. Con potencia, la intensidad usa la potencia normalizada respecto a tu FTP (si falta, la media ×1,18 en la calle o ×1,04 en virtual); con pulso se usa TRIMP respecto a tu FC máx. y de reposo. Es una estimación de entrenamiento, no un diagnóstico médico.</p></div></div>';
+   '<p class="fmn" style="margin-top:10px">Origen de la carga en los últimos 90 días: '+pcs+'% potencia · '+phs+'% pulso · '+pes+'% estimada por duración. <b>Potencia normalizada real en '+C.cov.np90+' de '+C.cov.pw90+' salidas con potencia (últimos 90 días) y en '+C.cov.npn+' de '+C.cov.pwn+' en total</b>: si en el móvil y en el PC no coincide, la distribución y el ratio saldrán distintos. Con potencia, la intensidad usa la potencia normalizada respecto a tu FTP (si falta, la media ×1,18 en la calle o ×1,04 en virtual); con pulso se usa TRIMP respecto a tu FC máx. y de reposo. Es una estimación de entrenamiento, no un diagnóstico médico.</p></div></div>';
   paintAll();const cv=document.getElementById('fmcv');const draw=()=>chart(cv,RANGE>=99999?C.S:C.S.slice(-RANGE),RANGE>=99999?C.S.length:RANGE);draw();
   if(!W._ro&&window.ResizeObserver){W._ro=new ResizeObserver(()=>{if(CACHE&&TAB_ON()){const c=document.getElementById('fmcv');if(c)chart(c,RANGE>=99999?CACHE.S:CACHE.S.slice(-RANGE),RANGE>=99999?CACHE.S.length:RANGE);paintAll()}});W._ro.observe(W)}
 }
