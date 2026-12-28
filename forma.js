@@ -13,7 +13,7 @@ const trimp=(min,hr)=>{const x=Math.max(0,Math.min(1.1,(hr-CFG.frest)/(CFG.fmax-
 function loadOf(m){
   const s=m.summary||{},h=(+s.moving_time||0)/3600;if(!(h>0))return null;
   const virt=m.sport_type==='VirtualRide';
-  if(m.w>0){const IF=Math.min(1.3,(m.w*(virt?1:1.05))/CFG.ftp);return{tss:h*IF*IF*100,src:'p',lv:IF<.65?0:IF<.8?1:2}}
+  if(m.w>0){const np=m.np>=m.w*.95&&m.np<=m.w*1.6?m.np:m.w*(virt?1.04:1.18),IF=Math.min(1.3,np/CFG.ftp);return{tss:h*IF*IF*100,src:'p',lv:IF<.73?0:IF<.89?1:2}}
   if(m.h>0){const ref=trimp(60,CFG.frest+0.87*(CFG.fmax-CFG.frest));const hrr=(m.h-CFG.frest)/Math.max(1,CFG.fmax-CFG.frest);return{tss:trimp(h*60,m.h)/ref*100,src:'h',lv:hrr<.6?0:hrr<.75?1:2}}
   return{tss:h*36,src:'e',lv:0};
 }
@@ -247,7 +247,7 @@ function render(){
    '<div class="fmlg"><span><i style="background:#2f6fde"></i>Fitness (CTL)</span><span><i style="background:#d1242f"></i>Fatiga (ATL)</span><span>Barras: forma (TSB)</span></div></div>'+
    X.ratioH+X.sum+X.wk+X.inten+X.mo+X.ef+rhHtml()+X.rec+'<div class="fmp"><h3>Últimas 12 semanas</h3><table class="fmt"><tr><th>Semana del</th><th>Carga</th><th></th><th>Horas</th><th>km</th><th>Desnivel</th></tr>'+wks.map(([k,v])=>'<tr><td>'+esc(k.slice(8)+'/'+k.slice(5,7))+'</td><td>'+nf(v.tss)+'</td><td style="text-align:left"><span class="fmbar" style="width:'+Math.round(80*v.tss/wmx)+'px"></span></td><td>'+nf(v.h,1)+'</td><td>'+nf(v.km)+'</td><td>'+nf(v.el)+' m</td></tr>').join('')+'</table></div>'+
    '<div class="fmp"><h3>Tus parámetros</h3><div class="fmg" style="margin:0"><div class="fmc"><small>FTP</small><b>'+CFG.ftp+'<i> W</i></b></div><div class="fmc"><small>FC mín / máx</small><b>'+CFG.frest+' / '+CFG.fmax+'<i> ppm</i></b></div><div class="fmc"><small>Peso</small><b>'+nf(CFG.kg,1)+'<i> kg</i></b></div>'+(CFG.vo2?'<div class="fmc"><small>VO2máx</small><b>'+nf(CFG.vo2,1)+'</b></div>':'')+'</div><p class="fmn" style="margin-top:10px">Se cambian en Mis datos y ajustes (icono de perfil de arriba).</p>'+
-   '<p class="fmn" style="margin-top:10px">Origen de la carga en los últimos 90 días: '+pcs+'% potencia · '+phs+'% pulso · '+pes+'% estimada por duración. Con potencia, la intensidad usa la potencia media ×1,05 (aproxima la normalizada) respecto a tu FTP; con pulso se usa TRIMP respecto a tu FC máx. y de reposo. Es una estimación de entrenamiento, no un diagnóstico médico.</p></div></div>';
+   '<p class="fmn" style="margin-top:10px">Origen de la carga en los últimos 90 días: '+pcs+'% potencia · '+phs+'% pulso · '+pes+'% estimada por duración. Con potencia, la intensidad usa la potencia normalizada respecto a tu FTP (si falta, la media ×1,18 en la calle o ×1,04 en virtual); con pulso se usa TRIMP respecto a tu FC máx. y de reposo. Es una estimación de entrenamiento, no un diagnóstico médico.</p></div></div>';
   paintAll();const cv=document.getElementById('fmcv');const draw=()=>chart(cv,RANGE>=99999?C.S:C.S.slice(-RANGE),RANGE>=99999?C.S.length:RANGE);draw();
   if(!W._ro&&window.ResizeObserver){W._ro=new ResizeObserver(()=>{if(CACHE&&TAB_ON()){const c=document.getElementById('fmcv');if(c)chart(c,RANGE>=99999?CACHE.S:CACHE.S.slice(-RANGE),RANGE>=99999?CACHE.S.length:RANGE);paintAll()}});W._ro.observe(W)}
 }

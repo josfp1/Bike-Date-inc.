@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.184" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.184">
+<link rel="icon" href="icon.svg?v=3.185" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.185">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.184";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.184"></script>
-<script src="bikedate-runtime.js?v=3.184"></script>
-<script src="basemap-online.js?v=3.184"></script>
+<script>/*BDV*/(function(){var V="3.185";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.185"></script>
+<script src="bikedate-runtime.js?v=3.185"></script>
+<script src="basemap-online.js?v=3.185"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.184</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.185</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -587,7 +587,7 @@ const f2=v=>isFinite(v)?v.toLocaleString('es-ES',{minimumFractionDigits:2,maximu
 const DAY=864e5,dk=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/DAY;
 const FTPV=()=>{const E=G();return E&&E.cfg&&+E.cfg.ftp||0};
 const loadOf=m=>{const s=m.summary||{};if(isFinite(s.relative_effort))return s.relative_effort;const hh=(s.moving_time||0)/3600,f=FTPV();
- if(m.w>0&&f>0){const q=Math.min(1.3,m.w*1.08/f);return hh*q*q*100}
+ if(m.w>0&&f>0){const q=Math.min(1.3,(m.np>=m.w*.95&&m.np<=m.w*1.6?m.np:m.w*(m.sport_type==='VirtualRide'?1.04:1.18))/f);return hh*q*q*100}
  return hh*(/Ride/.test(m.sport_type)?35:30)};
 const drvOn=()=>{const E=G();return !!(window.BD_ONLINE&&E&&E.DRV&&E.DRV.on&&E.DRV.on()&&E.DRV.ready&&E.DRV.ready())};
 const FLIST=()=>{const E=G();return drvOn()?E.DRV.metas():(E?E.SP.list:[])};
@@ -761,11 +761,11 @@ function formCard(){const E=G(),F=CUR.F,k=$('#cform'),c=$('#fitc');$('#fmore').h
  x.fillStyle=col('--mut');x.font='12px system-ui, sans-serif';x.textAlign='right';x.fillText('0',30,Y(0)+4);x.fillText(E.f0(hi),30,Y(hi)+10);
  x.textAlign='left';x.fillText(new Date(P[0].d*DAY).toLocaleDateString('es-ES',{timeZone:'UTC',day:'numeric',month:'short'}),34,H-4);x.textAlign='right';x.fillText('hoy',W-10,H-4);
  [['c','--spd','Fitness'],['a','--hr','Fatiga'],['t','--cad','Forma']].forEach((q,j)=>{x.strokeStyle=col(q[1]);x.lineWidth=2;x.beginPath();P.forEach((p,i)=>i?x.lineTo(X(i),Y(p[q[0]])):x.moveTo(X(i),Y(p[q[0]])));x.stroke();x.fillStyle=col(q[1]);x.textAlign='left';x.fillText(q[2],40+j*70,12)});
- $('#fleg').textContent='Basado en '+F.n+' salidas desde el '+new Date(F.d0*DAY).toLocaleDateString('es-ES',{timeZone:'UTC'})+'. Carga = '+(window.BD_ONLINE?'estimada con tu potencia media y tu FTP (o con la duración si no hay potencia); es aproximada.':'esfuerzo relativo de Strava (aproximado).')+' Fitness = media de 42 días, fatiga = 7 días, forma = fitness − fatiga. Con más historial cargado, más fiable.'}
+ $('#fleg').textContent='Basado en '+F.n+' salidas desde el '+new Date(F.d0*DAY).toLocaleDateString('es-ES',{timeZone:'UTC'})+'. Carga = '+(window.BD_ONLINE?'calculada con tu potencia normalizada y tu FTP (o con la duración si no hay potencia); es aproximada.':'esfuerzo relativo de Strava (aproximado).')+' Fitness = media de 42 días, fatiga = 7 días, forma = fitness − fatiga. Con más historial cargado, más fiable.'}
 
 function all(){const E=G();if(!E)return;const a=E.act();if(!a)return;
  const o=a.summary,m=FLIST().find(x=>String(x.id)===(a.sid||a.fid)),hasT=o.pN>0&&isFinite(o.np)&&isFinite(o.tss),load=hasT?o.tss:m?loadOf(m):NaN;
- CUR={a,o,m,F:form(),load,lv:lvl(load),src:hasT?'TSS por potencia':(window.BD_ONLINE?'carga estimada (potencia media y FTP, o duración)':'esfuerzo relativo de Strava')};
+ CUR={a,o,m,F:form(),load,lv:lvl(load),src:hasT?'TSS por potencia':(window.BD_ONLINE?'carga estimada (potencia normalizada y FTP, o duración)':'esfuerzo relativo de Strava')};
  drawMap(a);analysis();nutrition();nextDays();formCard()}
 document.addEventListener('en-render',all);document.addEventListener('en-form',all);document.addEventListener('en-src',()=>{try{all()}catch(e){}});
 let rz;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(all)});
@@ -2710,12 +2710,13 @@ function pdate(s){const m=String(s).match(/(\d{1,2})\s+([A-Za-zÀ-ÿ]+)\.?\s+(\d
   const mo=MES[m[2].slice(0,3).toLowerCase()];if(mo==null)return 0;return Math.floor(Date.UTC(+m[3],mo,+m[1],+m[4],+m[5],+m[6])/1000)}
 const TYPE={'Bicicleta':'B','Bicicleta virtual':'V','Bicicleta eléctrica':'E','Natación':'N'};
 const num=v=>{v=parseFloat(v);return isFinite(v)?Math.round(v*10)/10:0};
-/* fila compacta: [id, fecha UTC (s), tipo, nombre, distancia m, tiempo en mov. s, desnivel m, vatios medios, pulso medio, bici, archivo] */
+/* fila compacta: [id, fecha UTC (s), tipo, nombre, distancia m, tiempo en mov. s, desnivel m, vatios medios, pulso medio, bici, archivo, marchas, deporte, potencia normalizada] */
+const npOf=sm=>isFinite(sm.np)&&sm.pN>0?Math.round(sm.np):0;
 function toRows(t){t=t.replace(/^﻿/,'');const R=parseCsv(t),h=R[0]||[];
-  const ix=n=>h.indexOf(n),iD=h.indexOf('Distancia',10),I={id:ix('ID de actividad'),d:ix('Fecha de la actividad'),n:ix('Nombre de la actividad'),t:ix('Tipo de actividad'),g:ix('Equipamiento de la actividad'),f:ix('Nombre del archivo'),m:ix('Tiempo en movimiento'),e:ix('Desnivel positivo'),w:ix('Vatios promedio'),pc:ix('Recuento de potencia'),h:ix('Frecuencia cardiaca promedio')};
+  const ix=n=>h.indexOf(n),iD=h.indexOf('Distancia',10),I={id:ix('ID de actividad'),d:ix('Fecha de la actividad'),n:ix('Nombre de la actividad'),t:ix('Tipo de actividad'),g:ix('Equipamiento de la actividad'),f:ix('Nombre del archivo'),m:ix('Tiempo en movimiento'),e:ix('Desnivel positivo'),w:ix('Vatios promedio'),pc:ix('Recuento de potencia'),np:ix('Potencia promedio ponderada'),h:ix('Frecuencia cardiaca promedio')};
   if(I.id<0||I.d<0||I.f<0)throw{code:'nobytes',message:'Este CSV no parece el activities.csv de Strava (faltan columnas).'};
   const out=[];for(let i=1;i<R.length;i++){const x=R[i];if(!x||!x[I.id])continue;const d=pdate(x[I.d]);if(!d)continue;
-    const ty=TYPE[x[I.t]]||'O';if(ty==='N')continue;out.push([String(x[I.id]),d,ty,x[I.n]||'',Math.round(num(x[iD])),Math.round(num(x[I.m])),Math.round(num(x[I.e])),(num(x[I.pc])>0?Math.round(num(x[I.w])):0),Math.round(num(x[I.h])),String(x[I.g]||'').trim(),x[I.f]||''])}
+    const ty=TYPE[x[I.t]]||'O';if(ty==='N')continue;out.push([String(x[I.id]),d,ty,x[I.n]||'',Math.round(num(x[iD])),Math.round(num(x[I.m])),Math.round(num(x[I.e])),(num(x[I.pc])>0?Math.round(num(x[I.w])):0),Math.round(num(x[I.h])),String(x[I.g]||'').trim(),x[I.f]||'',0,'',(num(x[I.pc])>0&&I.np>=0?Math.round(num(x[I.np])):0)])}
   out.sort((a,b)=>b[1]-a[1]);return out}
 
 /* ---------- guardado en db (datos privados de la persona) ---------- */
@@ -2751,7 +2752,7 @@ async function renameAct(id,name){id=String(id);name=String(name||'').trim().sli
 function dedupeExtra(){const sc=r=>(/^\d+$/.test(r[0])?2:0)+(/^\d{4}-\d{2}-\d{2}[-_ ]/.test(String(r[3]))?0:1);
   const ex=ST.extra.slice().sort((a,b)=>sc(b)-sc(a)),keep=[];
   for(const r of ex){const m=keep.find(k=>Math.abs(k[1]-r[1])<=120&&(!k[4]||!r[4]||Math.abs(k[4]-r[4])<=Math.max(300,k[4]*.03)));
-    if(m){if(r[10]&&r[11]&&!m[11]){m[10]=r[10];m[11]=1}if(!m[10]&&r[10])m[10]=r[10];if(!m[7]&&r[7])m[7]=r[7];if(!m[8]&&r[8])m[8]=r[8];if(!m[9]&&r[9])m[9]=r[9]}else keep.push(r)}
+    if(m){if(r[10]&&r[11]&&!m[11]){m[10]=r[10];m[11]=1}if(!m[10]&&r[10])m[10]=r[10];if(!m[7]&&r[7])m[7]=r[7];if(!m[8]&&r[8])m[8]=r[8];if(!m[9]&&r[9])m[9]=r[9];if(!m[13]&&r[13])m[13]=r[13]}else keep.push(r)}
   if(keep.length===ST.extra.length)return false;ST.extra=keep;return true}
 function mergeRows(){const dch=dedupeExtra();const ids=new Set(),mins=new Set();for(const r of ST.csv){ids.add(r[0]);mins.add(Math.floor(r[1]/60))}
   const keep=ST.extra.filter(r=>!ids.has(r[0])&&!(r[0][0]==='f'&&[-2,-1,0,1,2].some(k=>mins.has(Math.floor(r[1]/60)+k))));
@@ -2877,8 +2878,8 @@ async function uploadFit(file){if(NB.busy)return;NB.busy=true;$('#ffit').disable
     const ex=jsonOf(await dcall('search_files',{query:"title = '"+q1(name)+"' and parentId = '"+q1(nid)+"' and trashed = false",excludeContentSnippets:true,pageSize:2},false));
     if(!(ex.files||[]).length)await dcall('create_file',{title:name,parentId:nid,contentMimeType:gz?'application/gzip':'application/octet-stream',base64Content:b64enc(bytes),disableConversionToGoogleType:true},false);
     const pw=isFinite(sm.pAvg)&&sm.pN>0?Math.round(sm.pAvg):0,hr=isFinite(sm.hAvg)?Math.round(sm.hAvg):0;
-    if(row){if(!row[7])row[7]=pw;if(!row[8])row[8]=hr;row[10]='nuevas/'+name;if(a.has.gear)row[11]=1}
-    else ST.extra.push([id,t,/virtual|indoor/i.test(a.sport||'')?'V':'B',smartName(a,file.name,t),Math.round((+dk||0)*1000),Math.round(sm.mov||0),Math.round(sm.gain||0),pw,hr,'','nuevas/'+name,a.has.gear?1:0]);
+    if(row){if(!row[7])row[7]=pw;if(!row[8])row[8]=hr;if(!row[13])row[13]=npOf(sm);row[10]='nuevas/'+name;if(a.has.gear)row[11]=1}
+    else ST.extra.push([id,t,/virtual|indoor/i.test(a.sport||'')?'V':'B',smartName(a,file.name,t),Math.round((+dk||0)*1000),Math.round(sm.mov||0),Math.round(sm.gain||0),pw,hr,'','nuevas/'+name,a.has.gear?1:0,String(a.sport||''),npOf(sm)]);
     mergeRows();ST.shown=PAGE;fillYears();const saved=await saveExtra();render();changed();
     nst((row?'FIT guardado en Drive y enlazado con «'+row[3]+'»'+(repl&&a.has.gear?' (sustituye al anterior: este trae las marchas)':''):'FIT guardado en Drive y añadido como salida nueva')+(saved?'.':', pero no se pudo guardar en tu cuenta.'))
   }catch(e){nst(msgOf(e),true)}finally{NB.busy=false;$('#ffit').disabled=false}}
@@ -2937,11 +2938,11 @@ async function scanNuevas(){if(NB.busy)return;NB.busy=true;$('#fnew').disabled=t
         if(!a.date||isNaN(a.date)){bad++;continue}
         const t=Math.floor(+a.date/1000),sm=a.summary||{},dk=sm.dist;
         {const z=ST.extra.find(r=>!(r[4]>0)&&fnOf(r)===String(c.title).toLowerCase());
-         if(z&&dk>0){z[4]=Math.round(dk*1000);z[1]=t;z[5]=Math.round(sm.mov||0);z[6]=Math.round(sm.gain||0);z[2]=/virtual|indoor/i.test(a.sport||'')?'V':'B';z[3]=smartName(a,c.title,t);if(isFinite(sm.pAvg)&&sm.pN>0)z[7]=Math.round(sm.pAvg);if(isFinite(sm.hAvg))z[8]=Math.round(sm.hAvg);ST.hide.delete(String(z[0]));fixd=true;add++;continue}}
+         if(z&&dk>0){z[4]=Math.round(dk*1000);z[1]=t;z[5]=Math.round(sm.mov||0);z[6]=Math.round(sm.gain||0);z[2]=/virtual|indoor/i.test(a.sport||'')?'V':'B';z[3]=smartName(a,c.title,t);if(isFinite(sm.pAvg)&&sm.pN>0){z[7]=Math.round(sm.pAvg);z[13]=npOf(sm)}if(isFinite(sm.hAvg))z[8]=Math.round(sm.hAvg);ST.hide.delete(String(z[0]));fixd=true;add++;continue}}
         const d=ST.csv.concat(ST.extra).find(r=>Math.abs(r[1]-t)<=120&&(!isFinite(dk)||!r[4]||Math.abs(r[4]/1000-dk)<=Math.max(.5,dk*.06)));
         if(d){if(a.has.gear&&!d[11]&&ST.extra.includes(d)){d[10]='nuevas/'+c.title;d[11]=1;add++;swp++}else if(!d[10]){d[10]='nuevas/'+c.title;if(a.has.gear)d[11]=1;add++}else dup++;continue}
         const pw=isFinite(sm.pAvg)&&sm.pN>0?Math.round(sm.pAvg):0,hr=isFinite(sm.hAvg)?Math.round(sm.hAvg):0;
-        ST.extra.push(['f'+t,t,/virtual|indoor/i.test(a.sport||'')?'V':'B',smartName(a,c.title,t),Math.round((+dk||0)*1000),Math.round(sm.mov||0),Math.round(sm.gain||0),pw,hr,'','nuevas/'+c.title,a.has.gear?1:0,String(a.sport||'')]);add++
+        ST.extra.push(['f'+t,t,/virtual|indoor/i.test(a.sport||'')?'V':'B',smartName(a,c.title,t),Math.round((+dk||0)*1000),Math.round(sm.mov||0),Math.round(sm.gain||0),pw,hr,'','nuevas/'+c.title,a.has.gear?1:0,String(a.sport||''),npOf(sm)]);add++
       }}catch(e){bad++}}
     if(rhN){rhSave();rhPush()}
     saveSeen();if(fixd)saveHide();mergeRows();ST.shown=PAGE;fillYears();const saved=await saveExtra();render();changed();nSync().catch(()=>{});
@@ -3005,9 +3006,10 @@ async function nSync(){const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected()
     const rx=new Set(((R&&R.extra)||[]).map(q=>String(q[0]))),rs2=new Set(((R&&R.seen)||[]).map(String));let ch=false;
     const mine=new Set(ST.extra.map(q=>String(q[0])));
     if(R&&Array.isArray(R.extra))for(const q of R.extra){if(Array.isArray(q)&&!mine.has(String(q[0]))&&!ST.hide.has(String(q[0]))){ST.extra.push(q);mine.add(String(q[0]));ch=true}}
+    const rn=new Map(((R&&R.extra)||[]).map(q=>[String(q[0]),+q[13]||0]));for(const q of ST.extra){const v=rn.get(String(q[0]));if(v>0&&!q[13]){q[13]=v;ch=true}}
     for(const x of rs2)if(!ST.seen.has(x)){ST.seen.add(x);ch=true}
     if(ch){mergeRows();fillYears();saveExtra();saveSeen();render();changed()}
-    const up=!f||ST.extra.some(q=>!rx.has(String(q[0])))||[...ST.seen].some(x=>!rs2.has(x));
+    const up=!f||ST.extra.some(q=>!rx.has(String(q[0]))||q[13]>0&&!rn.get(String(q[0])))||[...ST.seen].some(x=>!rs2.has(x));
     if(up){const body=JSON.stringify({v:1,t:Date.now(),extra:ST.extra,seen:[...ST.seen].slice(-6000)}),b=b64enc(new TextEncoder().encode(body));
       if(f)await dcall('update_file',{fileId:f.id,contentMimeType:'application/json',base64Content:b},false);else await dcall('create_file',{title:NF,parentId:ST.fid,contentMimeType:'application/json',base64Content:b,disableConversionToGoogleType:true},false)}
     return ch}catch(e){window.__nfErr=e;return false}}
@@ -3049,11 +3051,26 @@ const autoBike=(r,d)=>{if(r[2]==='V'||r[2]==='E')return'';const k=p2k(d);if(k<'2
 const p2k=d=>{const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())};
 function metas(){if(MM&&MMr===ST.rows)return MM;MMr=ST.rows;const p=n=>String(n).padStart(2,'0');
   return MM=ST.rows.filter(r=>'BVE'.includes(r[2])).map(r=>{const d=new Date(r[1]*1000);
-    return{id:r[0],sport_type:r[2]==='V'?'VirtualRide':r[2]==='E'?'EBikeRide':'Ride',start_local:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()),name:r[3],summary:{distance:r[4],moving_time:r[5],elevation_gain:r[6]},bike:String(r[9]||'').trim()||BKO[p2k(d)]||autoBike(r,d),w:r[7]>0?r[7]:0,h:r[8]>0?r[8]:0}})}
+    return{id:r[0],sport_type:r[2]==='V'?'VirtualRide':r[2]==='E'?'EBikeRide':'Ride',start_local:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()),name:r[3],summary:{distance:r[4],moving_time:r[5],elevation_gain:r[6]},bike:String(r[9]||'').trim()||BKO[p2k(d)]||autoBike(r,d),w:r[7]>0?r[7]:0,np:r[13]>0?r[13]:0,h:r[8]>0?r[8]:0}})}
 async function ensure(force){while(ST.busy)await sleep(150);
   if(!force&&ST.rows.length){setTimeout(()=>pullProf(),500);return{ok:true}}
   if(!force&&!ST.loaded){ST.busy=true;try{if(await dbLoad()){ST.loaded=true;fillYears();render();changed();return{ok:true}}}catch(e){}finally{ST.busy=false}}
   return sync()}
+/* potencia normalizada de las salidas ya guardadas: relee activities.csv una vez y completa las nuevas desde su FIT */
+let NPB=false;
+async function npFill(){if(NPB)return;NPB=true;
+  try{const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return;
+    for(let i=0;i<60&&(ST.busy||NB.busy||!ST.loaded);i++)await sleep(1000);if(ST.busy||NB.busy||!ST.loaded)return;
+    let done=false;try{done=localStorage.getItem('bd-np-v1')==='1'}catch(e){}
+    if(!done&&ST.csv.some(r=>r[7]>0)&&!ST.csv.some(r=>r[13]>0)){const q=await sync();if(!q||!q.ok)return;try{localStorage.setItem('bd-np-v1','1')}catch(e){}}
+    await nSync();let n=0;
+    for(const r of ST.extra.slice()){if(n>=40)break;if(!(r[7]>0)||r[13]>0||r[13]===-1||!/\.fit(\.gz)?$/i.test(String(r[10]||'')))continue;
+      const base=String(r[10]).split('/').pop();
+      try{await ensureIds();const s=jsonOf(await dcall('search_files',{query:"title = '"+q1(base)+"' and '"+q1(ST.fid)+"' in ancestors and trashed = false",excludeContentSnippets:true,pageSize:2},false)),f=(s.files||[])[0];if(!f)continue;
+        const a=await EN.readFile(new File([getBytes(await dcall('download_file_content',{fileId:f.id},false),'fit')],base)),v=npOf(a.summary||{}),t=ST.extra.find(x=>x[0]===r[0]);if(t)t[13]=v||-1;n++}catch(e){if(!ob.isConnected())break}}
+    if(n){mergeRows();await saveExtra();render();changed();nSync().catch(()=>{})}
+  }catch(e){window.__npErr=e}finally{NPB=false}}
+document.addEventListener('bd-connected',()=>setTimeout(npFill,6000));
 async function routeOf(id){const r=ST.rows.find(x=>x[0]===id);if(!r)return null;const base=String(r[10]||'').split('/').pop();if(!/\.(fit|gpx|tcx)(\.gz)?$/i.test(base))return null;
   await ensureIds();const where=ST.aid&&!/^nuevas\//.test(r[10])?"parentId = '"+q1(ST.aid)+"'":"'"+q1(ST.fid)+"' in ancestors";
   const s=jsonOf(await dcall('search_files',{query:"title = '"+q1(base)+"' and "+where+" and trashed = false",excludeContentSnippets:true,pageSize:5},{staleTime:3600000,gcTime:86400000})),f=(s.files||[])[0];if(!f)return null;
@@ -3468,7 +3485,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.184').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.185').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3561,7 +3578,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.184"></script>
+<script src="forma.js?v=3.185"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
