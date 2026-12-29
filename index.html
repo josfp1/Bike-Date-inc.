@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.225" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.225">
+<link rel="icon" href="icon.svg?v=3.226" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.226">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.225";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.225"></script>
-<script src="bikedate-runtime.js?v=3.225"></script>
-<script src="basemap-online.js?v=3.225"></script>
+<script>/*BDV*/(function(){var V="3.226";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.226"></script>
+<script src="bikedate-runtime.js?v=3.226"></script>
+<script src="basemap-online.js?v=3.226"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.225</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.226</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -2718,6 +2718,8 @@ const EN=window.EN;if(!EN||!window.claude||!window.claude.use)return;
 const $=s=>document.querySelector(s),esc=EN.esc,f1=EN.f1,fmtT=EN.fmtT,sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const DS='Google Drive',FOLDER='Bike Date FIT',PAGE=50;
 const card=$('#strava .card');if(!card)return;
+/* 34 actividades a pie de ago-dic 2007 (GPX sin bici) eliminadas por el usuario: fuera de la app en todos los dispositivos */
+const OUT07=[1186764757,1186855256,1187022982,1187169288,1187430094,1187541703,1187799694,1187885989,1188030965,1188238866,1188406318,1188923249,1189269023,1189616458,1189845697,1190045882,1190133419,1190449749,1190737864,1191234714,1191240255,1191659802,1191865498,1191950633,1192353918,1192464923,1192551643,1192951162,1193071214,1195225763,1195380862,1195896605,1195985092,1196506401];
 const ST={seen:new Set(),names:{},hide:new Set(),purge:(()=>{try{return new Set((JSON.parse(localStorage.getItem('bd-purge')||'[]')||[]).map(String))}catch(e){return new Set()}})(),bt:{},csv:[],extra:[],rows:[],loaded:false,busy:false,opening:null,shown:PAGE,fid:null,aid:null,at:0};
 let MODE='fit';
 if(!['strava','fit','both'].includes(MODE))MODE='strava';
@@ -2806,7 +2808,7 @@ async function dbLoad(){const c=await dbInit();if(!c)return false;
     if(d.id==='extra'){try{ST.extra=JSON.parse(v.j)||[]}catch(e){}continue}
     if(d.id==='names'){try{ST.names=JSON.parse(v.j)||{}}catch(e){}continue}
     if(d.id==='seen'){try{ST.seen=new Set((JSON.parse(v.j)||[]).map(String))}catch(e){}continue}
-    if(d.id==='hidden'){try{ST.hide=new Set((JSON.parse(v.j)||[]).map(String))}catch(e){}for(const x of ST.purge)ST.hide.add(x);continue}
+    if(d.id==='hidden'){try{ST.hide=new Set((JSON.parse(v.j)||[]).map(String))}catch(e){}for(const x of ST.purge)ST.hide.add(x);for(const k in HP){if(HP[k])ST.hide.add(k);else if(!ST.purge.has(k))ST.hide.delete(k)}HLAST=new Set(ST.hide);continue}
     if(d.id==='meta'){meta=v;continue}if(typeof v.j==='string'){try{rows.push(...JSON.parse(v.j).filter(r=>r[2]!=='N'))}catch(e){}}}
   if(!meta||meta.v!==2||(!rows.length&&!ST.extra.length&&meta.n))return false;ST.csv=rows;mergeRows();if(meta){ST.at=+meta.at||0;ST.fid=meta.fid||null;ST.aid=meta.aid||null}return true}
 async function dbSave(rows){const c=await dbInit();if(!c)return false;const by={};for(const r of rows){(by[new Date(r[1]*1000).getUTCFullYear()]||(by[new Date(r[1]*1000).getUTCFullYear()]=[])).push(r)}
@@ -2831,11 +2833,18 @@ function dedupeExtra(){const sc=r=>(/^\d+$/.test(r[0])?2:0)+(/^\d{4}-\d{2}-\d{2}
   for(const r of ex){const m=keep.find(k=>Math.abs(k[1]-r[1])<=120&&(!k[4]||!r[4]||Math.abs(k[4]-r[4])<=Math.max(300,k[4]*.03)));
     if(m){if(r[10]&&r[11]&&!m[11]){m[10]=r[10];m[11]=1}if(!m[10]&&r[10])m[10]=r[10];if(!m[7]&&r[7])m[7]=r[7];if(!m[8]&&r[8])m[8]=r[8];if(!m[9]&&r[9])m[9]=r[9];if(!m[13]&&r[13])m[13]=r[13]}else keep.push(r)}
   if(keep.length===ST.extra.length)return false;ST.extra=keep;return true}
-function mergeRows(){const dch=dedupeExtra();const ids=new Set(),mins=new Set();for(const r of ST.csv){ids.add(r[0]);mins.add(Math.floor(r[1]/60))}
+/* salidas quitadas: solo se suben los cambios hechos aquí (HP), así un dispositivo con la lista antigua no resucita lo que quitaste en otro */
+let HP={},HLAST=new Set();try{HP=JSON.parse(localStorage.getItem('bd-hide-pend')||'{}')||{}}catch(e){HP={}}
+const hpSave=()=>{try{localStorage.setItem('bd-hide-pend',JSON.stringify(HP))}catch(e){}};
+function hideDiff(){for(const x of ST.hide)if(!HLAST.has(x))HP[x]=1;for(const x of HLAST)if(!ST.hide.has(x))HP[x]=0;HLAST=new Set(ST.hide);hpSave()}
+function mergeHide(R){const n0=ST.purge.size;for(const x of (R&&R.purge)||[])ST.purge.add(String(x));if(ST.purge.size!==n0){try{localStorage.setItem('bd-purge',JSON.stringify([...ST.purge]))}catch(e){}}
+  const S=new Set(((R&&R.hide)||[]).map(String));for(const k in HP){if(HP[k])S.add(k);else S.delete(k)}for(const x of ST.purge)S.add(x);
+  const ch=S.size!==ST.hide.size||[...S].some(x=>!ST.hide.has(x));ST.hide=S;HLAST=new Set(S);return ch}
+function mergeRows(){for(const t of OUT07)ST.purge.add('f'+t);for(const x of ST.purge)if(!ST.hide.has(x)){ST.hide.add(x);HLAST.add(x)}const dch=dedupeExtra();const ids=new Set(),mins=new Set();for(const r of ST.csv){ids.add(r[0]);mins.add(Math.floor(r[1]/60))}
   const keep=ST.extra.filter(r=>!ids.has(r[0])&&!(r[0][0]==='f'&&[-2,-1,0,1,2].some(k=>mins.has(Math.floor(r[1]/60)+k))));
   const ch=keep.length!==ST.extra.length||dch;ST.extra=keep;ST.rows=ST.csv.concat(keep).filter(r=>!ST.hide.has(String(r[0]))).map(r=>{let n=ST.names[r[0]];if(!n&&odd(r))n=rowName(r);if(!n&&/\S\+\S/.test(r[3]||'')&&!/\s/.test(r[3]))n=cleanT(r[3]);if(!n)return r;const c=r.slice();c[3]=n;return c}).sort((a,b)=>b[1]-a[1]);if(dch)saveExtra();return ch}
 async function saveSeen(){try{const c=await dbInit();if(c)await c.doc('seen').set({j:JSON.stringify([...ST.seen].slice(-20000))});return !!c}catch(e){return false}}
-async function saveHide(){pTouch();try{const c=await dbInit();if(c)await c.doc('hidden').set({j:JSON.stringify([...ST.hide])});return !!c}catch(e){return false}}
+async function saveHide(){hideDiff();pTouch();try{const c=await dbInit();if(c)await c.doc('hidden').set({j:JSON.stringify([...ST.hide])});return !!c}catch(e){return false}}
 function updRest(){let p=document.getElementById('frest');if(!p){const f=$('#fmore');if(!f||!f.parentNode)return;p=document.createElement('p');p.id='frest';p.className='mut sm';p.style.margin='8px 0 0';f.parentNode.after(p)}const hn=[...ST.hide].filter(x=>!ST.purge.has(x)).length;p.hidden=!hn;p.innerHTML=hn?'Quitadas de la lista: '+hn+' · <button id="frestb" type="button">Restaurar</button> · <button id="frestd" type="button" title="Las saca para siempre de la app (el archivo de Drive no se borra)">Eliminar definitivamente</button>':''}
 async function saveExtra(){try{const c=await dbInit();if(c)await c.doc('extra').set({j:JSON.stringify(ST.extra)});return !!c}catch(e){return false}}
 
@@ -3051,12 +3060,12 @@ async function pRemote(f){if(!f)return null;try{const rs=await dcall('download_f
 function pTouch(){if(PSYNC)return;PT=Date.now();try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}clearTimeout(pTm);pTm=setTimeout(()=>{pushProf().catch(()=>{})},2500)}
 async function pFind(){await ensureIds();if(!ST.fid)return null;const r=jsonOf(await dcall('search_files',{query:"title = '"+PF+"' and parentId = '"+q1(ST.fid)+"' and trashed = false",excludeContentSnippets:true,pageSize:2},false));return(r.files||[])[0]||null}
 async function pushProf(){const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return;const f=await pFind(),t=PT||Date.now();
-  {const R0=await pRemote(f);if(R0)mergeMaps(R0)}
-  const snap=JSON.stringify(DIRTY);
+  {const R0=await pRemote(f);if(R0){mergeMaps(R0);if(mergeHide(R0)){mergeRows();fillYears();render();changed()}}}
+  const snap=JSON.stringify(DIRTY),hsnap=JSON.stringify(HP);
   const body=JSON.stringify({v:1,t,cfg:EN.cfg,names:ST.names,hide:[...ST.hide],purge:[...ST.purge],bt:ST.bt,spl:window.BDSPL?window.BDSPL.get():{},dov:window.BDOVR?window.BDOVR.get():{},bkn:window.BDBKN?window.BDBKN.get():{},bko:window.BDBIKE?window.BDBIKE.get():{}}),b64=b64enc(new TextEncoder().encode(body));
   if(f)await dcall('update_file',{fileId:f.id,contentMimeType:'application/json',base64Content:b64},false);else await dcall('create_file',{title:PF,parentId:ST.fid,contentMimeType:'application/json',base64Content:b64,disableConversionToGoogleType:true},false);
   PT=t;try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}
-  if(JSON.stringify(DIRTY)===snap){DIRTY={dov:{},bko:{}};dSave()}}
+  if(JSON.stringify(DIRTY)===snap){DIRTY={dov:{},bko:{}};dSave()}if(JSON.stringify(HP)===hsnap){HP={};hpSave()}}
 async function pullProf(){if(PSYNC)return;const ob=window.BIKEDATE_ONLINE;if(!ob||!ob.isConnected())return;PSYNC=true;
   try{const f=await pFind();let R=await pRemote(f);
     if(R)mergeMaps(R);
@@ -3066,12 +3075,12 @@ async function pullProf(){if(PSYNC)return;const ob=window.BIKEDATE_ONLINE;if(!ob
       if(!PT&&!pLocalDefault()){await pushProf();return}
       PSYNC=true;
       for(const k of [...Object.keys(PD),'hz1','hz2','hz3','hz4']){const v=+(R.cfg||{})[k];if(v>0){EN.cfg[k]=v;const el=document.getElementById(k);if(el)el.value=v}}
-      EN.saveCfg&&EN.saveCfg();ST.names=R.names&&typeof R.names==='object'?R.names:{};ST.hide=new Set((R.hide||[]).map(String));if(Array.isArray(R.purge)){for(const x of R.purge)ST.purge.add(String(x));try{localStorage.setItem('bd-purge',JSON.stringify([...ST.purge]))}catch(e){}}for(const x of ST.purge)ST.hide.add(x);ST.bt=R.bt&&typeof R.bt==='object'?R.bt:{};if(window.BDSPL&&R.spl&&typeof R.spl==='object')window.BDSPL.set(R.spl);if(window.BDBKN&&R.bkn&&typeof R.bkn==='object')window.BDBKN.set(R.bkn);
+      EN.saveCfg&&EN.saveCfg();ST.names=R.names&&typeof R.names==='object'?R.names:{};mergeHide(R);ST.bt=R.bt&&typeof R.bt==='object'?R.bt:{};if(window.BDSPL&&R.spl&&typeof R.spl==='object')window.BDSPL.set(R.spl);if(window.BDBKN&&R.bkn&&typeof R.bkn==='object')window.BDBKN.set(R.bkn);
       PT=R.t;try{localStorage.setItem('bd-prof-t',String(PT))}catch(e){}
       try{const c=await dbInit();if(c){await c.doc('names').set({j:JSON.stringify(ST.names)});await c.doc('hidden').set({j:JSON.stringify([...ST.hide])});await c.doc('btype').set({j:JSON.stringify(ST.bt)})}}catch(e){}
       PSYNC=false;mergeRows();fillYears();render();changed();try{EN.renderAll()}catch(e){}
     }else if(PT>R.t)await pushProf();
-    if(dCount()>0)await pushProf();
+    if(dCount()>0||Object.keys(HP).length)await pushProf();
     try{window.dispatchEvent(new Event('bd-tipos'));EN.renderAll&&EN.renderAll()}catch(e){}
   }catch(e){window.__pfErr=e}finally{PSYNC=false}}
 /* ---------- FIT nuevos ya leídos, compartidos entre dispositivos (archivo en tu carpeta de Drive) ---------- */
@@ -3623,7 +3632,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.225').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.226').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3717,7 +3726,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.225"></script>
+<script src="forma.js?v=3.226"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
