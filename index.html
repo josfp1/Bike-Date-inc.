@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.214" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.214">
+<link rel="icon" href="icon.svg?v=3.215" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.215">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.214";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.214"></script>
-<script src="bikedate-runtime.js?v=3.214"></script>
-<script src="basemap-online.js?v=3.214"></script>
+<script>/*BDV*/(function(){var V="3.215";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.215"></script>
+<script src="bikedate-runtime.js?v=3.215"></script>
+<script src="basemap-online.js?v=3.215"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.214</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.215</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -1823,17 +1823,19 @@ function bikeStats(){const E=G(),g=new Map();for(const m of SRC()){if(!bsOk(m))c
   o.n++;const dc=disc(m);o.ds[dc]=(o.ds[dc]||0)+1;o.km+=d;o.t+=t;o.el+=+s.elevation_gain||0;o.max=Math.max(o.max,d);if(String(m.start_local)>o.last)o.last=String(m.start_local);
   const w=DRV()?m.w:PFW[id];if(isFinite(w)&&w>0&&t>0){o.ws+=w*t;o.wt+=t;o.wn++}}
  return[...g.values()].map(o=>Object.assign(o,{d:Object.keys(o.ds).sort((x,y)=>o.ds[y]-o.ds[x])[0]||'road',v:o.t?o.km/(o.t/3600):NaN,w:o.wt?o.ws/o.wt:NaN,elkm:o.km?o.el/o.km:NaN}))}
-function bTL(){const E=G(),o=$('#bstlo');if(!E||!o)return;const M=new Map();for(const m of SRC()){if(!E.isRide(m.sport_type)||m.sport_type==='VirtualRide')continue;let b=String(bkOf(m)||'').trim();if(!b||/^bici de test/i.test(b)||/^sin bici asignada/i.test(b))continue;b=b.replace(/\s*\(retirada\)$/,'');const d=String(m.start_local||'').slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(d))continue;const x=M.get(b)||{b,f:d,l:d,n:0,km:0};if(d<x.f)x.f=d;if(d>x.l)x.l=d;x.n++;x.km+=(m.summary&&m.summary.distance||0)/1000;M.set(b,x)}
+function bTL(){const E=G(),o=$('#bstlo');if(!E||!o)return;const M=new Map();for(const m of SRC()){if(!E.isRide(m.sport_type)||m.sport_type==='VirtualRide')continue;let b=String(bkOf(m)||'').trim();if(!b||/^bici de test/i.test(b)||/^sin bici asignada/i.test(b))continue;b=b.replace(/\s*\(retirada\)$/,'');const d=String(m.start_local||'').slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(d))continue;const x=M.get(b)||{b,f:d,l:d,n:0,km:0,dc:{}};const dd=disc(m);x.dc[dd]=(x.dc[dd]||0)+1;if(d<x.f)x.f=d;if(d>x.l)x.l=d;x.n++;x.km+=(m.summary&&m.summary.distance||0)/1000;M.set(b,x)}
  const L=[...M.values()].filter(x=>x.n>=1).sort((a,c)=>a.f<c.f?-1:a.f>c.f?1:a.l<c.l?-1:1);if(!L.length){o.innerHTML='<p class="mut sm">Aún no hay salidas con bici asignada.</p>';return}
+ const GO=['road','gravel','mtb','bikepacking','monster'],GC={road:'#e8590c',gravel:'#f59f00',mtb:'#2f9e44',bikepacking:'#1c7ed6',monster:'#ae3ec9'};for(const x of L){x.g=Object.keys(x.dc).sort((a,c)=>x.dc[c]-x.dc[a])[0]||'road';if(!GO.includes(x.g))x.g='road'}L.sort((a,c)=>GO.indexOf(a.g)-GO.indexOf(c.g)||(a.f<c.f?-1:a.f>c.f?1:0));
  const T=d=>Date.parse(d+'T12:00:00Z')/864e5,y0=+L[0].f.slice(0,4),y1=Math.max(new Date().getFullYear(),+L.reduce((a,x)=>x.l>a?x.l:a,'0').slice(0,4)),t0=T(y0+'-01-01'),t1=T((y1+1)+'-01-01'),W=1000,LW=190,RW=20,RH=34,TP=26,H=TP+L.length*RH+10,X=d=>LW+(T(d)-t0)/(t1-t0)*(W-LW-RW),col=['#e8590c','#1c7ed6','#2f9e44','#ae3ec9','#f08c00','#0c8599','#c2255c','#5c940d','#495057','#d6336c'];
- const RH2=40,H2=TP+L.length*RH2+8;let g='<defs><pattern id="tlh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="#fff" opacity=".55"/></pattern>'+L.map((a,i)=>{const c=col[i%col.length];return'<linearGradient id="tlg'+i+'" x1="0" x2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".95"/><stop offset="1" stop-color="'+c+'" stop-opacity=".7"/></linearGradient>'}).join('')+'</defs>',stp=Math.max(1,Math.ceil((y1-y0+1)/14));
+ const RH2=40,GH=30;let yc=TP;const P=[];let lg=null;for(const a of L){if(a.g!==lg){lg=a.g;yc+=(P.length?8:0);P.push({h:a.g,y:yc});yc+=GH}a.y=yc;yc+=RH2}const H2=yc+8;
+ const ov=[];L.forEach((a,i)=>L.forEach((c,j)=>{if(j<=i||a.g!==c.g)return;const f=a.f>c.f?a.f:c.f,l=a.l<c.l?a.l:c.l;if(f<=l)ov.push([i,j,f,l])}));
+ let g='<defs><pattern id="tlh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="#fff" opacity=".6"/></pattern></defs>',stp=Math.max(1,Math.ceil((y1-y0+1)/14));
  for(let y=y0;y<=y1+1;y+=stp)g+='<text class="mt" x="'+X(y+'-01-01')+'" y="14" text-anchor="middle">'+y+'</text>';
- const ov=[];L.forEach((a,i)=>L.forEach((c,j)=>{if(j<=i)return;const f=a.f>c.f?a.f:c.f,l=a.l<c.l?a.l:c.l;if(f<=l)ov.push([i,j,f,l])}));
- L.forEach((a,i)=>{const yy=TP+i*RH2;if(i%2==0)g+='<rect x="0" y="'+(yy-2)+'" width="'+W+'" height="'+(RH2-2)+'" rx="10" fill="currentColor" opacity=".04"/>'});
- for(let i=0;i<L.length-1;i++){const a=L[i],c=L[i+1],xe=X(a.l),xs=X(c.f);if(c.f<=a.l)continue;const ya=TP+i*RH2+15,yb=TP+(i+1)*RH2+15,xm=(xe+xs)/2;g+='<path d="M'+xe+' '+ya+' C'+xm+' '+ya+' '+xm+' '+yb+' '+xs+' '+yb+'" fill="none" stroke="'+col[i%col.length]+'" stroke-width="2" stroke-linecap="round" opacity=".45"/>'}
- L.forEach((a,i)=>{const yy=TP+i*RH2,c=col[i%col.length],xa=X(a.f),xb=Math.max(X(a.l),xa+6);g+='<text x="'+(LW-12)+'" y="'+(yy+14)+'" text-anchor="end" style="font-weight:600">'+E.esc(a.b.length>26?a.b.slice(0,25)+'…':a.b)+'</text><text class="mt" x="'+(LW-12)+'" y="'+(yy+28)+'" text-anchor="end" style="font-size:10.5px">'+a.f.slice(0,4)+' – '+a.l.slice(0,4)+' · '+Math.round(a.km).toLocaleString('es-ES')+' km</text><rect x="'+xa+'" y="'+(yy+4)+'" width="'+(xb-xa)+'" height="22" rx="11" fill="url(#tlg'+i+')"><title>'+E.esc(a.b)+': '+a.f+' → '+a.l+' · '+a.n+' salidas · '+Math.round(a.km)+' km</title></rect>'});
- for(const[i,j,f,l]of ov){const x1=X(f),x2=Math.max(X(l),x1+3);for(const q of [i,j])g+='<rect x="'+x1+'" y="'+(TP+q*RH2+4)+'" width="'+(x2-x1)+'" height="22" rx="'+Math.min(11,(x2-x1)/2)+'" fill="url(#tlh)" pointer-events="none"><title>Conviven '+E.esc(L[i].b)+' y '+E.esc(L[j].b)+': '+f+' → '+l+'</title></rect>'}
- o.innerHTML='<svg viewBox="0 0 '+W+' '+H2+'" role="img" aria-label="Línea temporal de bicicletas">'+g+'</svg><div class="tlk"><span><i style="background:linear-gradient(90deg,#e8590c,#1c7ed6)"></i>Vida de la bici</span><span><i style="background:repeating-linear-gradient(135deg,#888 0 3px,#ddd 3px 6px)"></i>Conviven con otra</span><span><i style="height:2px;background:#888;opacity:.6"></i>Paso a la siguiente</span></div>'}
+ for(const q of P)g+='<rect x="0" y="'+(q.y+2)+'" width="9" height="20" rx="3" fill="'+GC[q.h]+'"/><text x="18" y="'+(q.y+17)+'" style="font-weight:700;font-size:14px">'+E.esc(DN[q.h]||q.h)+'</text><line x1="'+(18+(DN[q.h]||q.h).length*9)+'" x2="'+(W-RW)+'" y1="'+(q.y+13)+'" y2="'+(q.y+13)+'" stroke="currentColor" opacity=".12"/>';
+ for(let i=0;i<L.length-1;i++){const a=L[i],c=L[i+1];if(a.g!==c.g||c.f<=a.l)continue;const xe=X(a.l),xs=X(c.f),ya=a.y+15,yb=c.y+15,xm=(xe+xs)/2;g+='<path d="M'+xe+' '+ya+' C'+xm+' '+ya+' '+xm+' '+yb+' '+xs+' '+yb+'" fill="none" stroke="'+GC[a.g]+'" stroke-width="2" stroke-linecap="round" opacity=".5"/>'}
+ L.forEach((a,i)=>{const yy=a.y,c=GC[a.g],xa=X(a.f),xb=Math.max(X(a.l),xa+6);g+='<text x="'+(LW-12)+'" y="'+(yy+14)+'" text-anchor="end" style="font-weight:600">'+E.esc(a.b.length>26?a.b.slice(0,25)+'…':a.b)+'</text><text class="mt" x="'+(LW-12)+'" y="'+(yy+28)+'" text-anchor="end" style="font-size:10.5px">'+a.f.slice(0,4)+' – '+a.l.slice(0,4)+' · '+Math.round(a.km).toLocaleString('es-ES')+' km</text><rect x="'+xa+'" y="'+(yy+4)+'" width="'+(xb-xa)+'" height="22" rx="11" fill="'+c+'"><title>'+E.esc(a.b)+': '+a.f+' → '+a.l+' · '+a.n+' salidas · '+Math.round(a.km)+' km</title></rect>'});
+ for(const[i,j,f,l]of ov){const x1=X(f),x2=Math.max(X(l),x1+3);for(const q of [i,j])g+='<rect x="'+x1+'" y="'+(L[q].y+4)+'" width="'+(x2-x1)+'" height="22" rx="'+Math.min(11,(x2-x1)/2)+'" fill="url(#tlh)" pointer-events="none"><title>Conviven '+E.esc(L[i].b)+' y '+E.esc(L[j].b)+': '+f+' → '+l+'</title></rect>'}
+ o.innerHTML='<svg viewBox="0 0 '+W+' '+H2+'" role="img" aria-label="Línea temporal de bicicletas por disciplina">'+g+'</svg><div class="tlk"><span><i style="background:#888"></i>Vida de la bici</span><span><i style="background:repeating-linear-gradient(135deg,#888 0 3px,#ddd 3px 6px)"></i>Conviven en su disciplina</span><span><i style="height:2px;background:#888;opacity:.6"></i>Paso a la siguiente</span></div>'}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tab-bk'))setTimeout(()=>{try{bTL()}catch(x){}},300)});
 function renderBS(){const E=G();if(!E)return;try{bTL()}catch(e){}try{if(true){const sp=$('#bsper'),cur=sp.value,y0=new Date().getFullYear();let mn=y0;for(const m of SRC()){const y=+String(m.start_local||'').slice(0,4);if(y>1990&&y<mn)mn=y}
   const want=[];for(let y=y0-1;y>=Math.min(mn,2012);y--)want.push('a'+y);const have=[...sp.options].map(o=>o.value).filter(v=>/^a\d{4}$/.test(v));
@@ -3609,7 +3611,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.214').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.215').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3703,7 +3705,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.214"></script>
+<script src="forma.js?v=3.215"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
