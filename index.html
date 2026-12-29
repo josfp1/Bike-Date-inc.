@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.218" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.218">
+<link rel="icon" href="icon.svg?v=3.219" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.219">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.218";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.218"></script>
-<script src="bikedate-runtime.js?v=3.218"></script>
-<script src="basemap-online.js?v=3.218"></script>
+<script>/*BDV*/(function(){var V="3.219";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.219"></script>
+<script src="bikedate-runtime.js?v=3.219"></script>
+<script src="basemap-online.js?v=3.219"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.218</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.219</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -1823,7 +1823,7 @@ function bikeStats(){const E=G(),g=new Map();for(const m of SRC()){if(!bsOk(m))c
   o.n++;const dc=disc(m);o.ds[dc]=(o.ds[dc]||0)+1;o.km+=d;o.t+=t;o.el+=+s.elevation_gain||0;o.max=Math.max(o.max,d);if(String(m.start_local)>o.last)o.last=String(m.start_local);
   const w=DRV()?m.w:PFW[id];if(isFinite(w)&&w>0&&t>0){o.ws+=w*t;o.wt+=t;o.wn++}}
  return[...g.values()].map(o=>Object.assign(o,{d:Object.keys(o.ds).sort((x,y)=>o.ds[y]-o.ds[x])[0]||'road',v:o.t?o.km/(o.t/3600):NaN,w:o.wt?o.ws/o.wt:NaN,elkm:o.km?o.el/o.km:NaN}))}
-function bTL(){const E=G(),o=$('#bstlo');if(!E||!o)return;const M=new Map();for(const m of SRC()){if(!E.isRide(m.sport_type)||m.sport_type==='VirtualRide'||disc(m)==='bikepacking')continue;let b=String(bkOf(m)||'').trim();if(!b||/^bici de test/i.test(b)||/^sin bici asignada/i.test(b))continue;b=b.replace(/\s*\(retirada\)$/,'');const d=String(m.start_local||'').slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(d))continue;const dd=disc(m),kk=b+'|'+dd,x=M.get(kk)||{b,f:d,l:d,n:0,km:0,g:dd};if(d<x.f)x.f=d;if(d>x.l)x.l=d;x.n++;x.km+=(m.summary&&m.summary.distance||0)/1000;M.set(kk,x)}
+function bTL(){const E=G(),o=$('#bstlo');if(!E||!o)return;const M=new Map();for(const m of SRC()){if(!E.isRide(m.sport_type)||m.sport_type==='VirtualRide')continue;let b=String(bkOf(m)||'').trim();if(!b||/^bici de test/i.test(b)||/^sin bici asignada/i.test(b))continue;b=b.replace(/\s*\(retirada\)$/,'');const d=String(m.start_local||'').slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(d))continue;let dd=disc(m);if(dd==='bikepacking')dd=/factor/i.test(b)?'road':'gravel';const kk=b+'|'+dd,x=M.get(kk)||{b,f:d,l:d,n:0,km:0,g:dd};if(d<x.f)x.f=d;if(d>x.l)x.l=d;x.n++;x.km+=(m.summary&&m.summary.distance||0)/1000;M.set(kk,x)}
  const L=[...M.values()].filter(x=>x.n>=3).sort((a,c)=>a.f<c.f?-1:a.f>c.f?1:a.l<c.l?-1:1);if(!L.length){o.innerHTML='<p class="mut sm">Aún no hay salidas con bici asignada.</p>';return}
  const GO=['road','gravel','mtb','bikepacking','monster'],GC={road:'#1c7ed6',gravel:'#f59f00',mtb:'#2f9e44',bikepacking:'#e8590c',monster:'#ae3ec9'};for(const x of L)if(!GO.includes(x.g))x.g='road';L.sort((a,c)=>GO.indexOf(a.g)-GO.indexOf(c.g)||(a.f<c.f?-1:a.f>c.f?1:0));
  const T=d=>Date.parse(d+'T12:00:00Z')/864e5,y0=+L[0].f.slice(0,4),y1=Math.max(new Date().getFullYear(),+L.reduce((a,x)=>x.l>a?x.l:a,'0').slice(0,4)),t0=T(y0+'-01-01'),t1=T((y1+1)+'-01-01'),W=1000,LW=190,RW=20,RH=34,TP=26,H=TP+L.length*RH+10,X=d=>LW+(T(d)-t0)/(t1-t0)*(W-LW-RW),col=['#e8590c','#1c7ed6','#2f9e44','#ae3ec9','#f08c00','#0c8599','#c2255c','#5c940d','#495057','#d6336c'];
@@ -3611,7 +3611,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.218').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.219').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3705,7 +3705,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.218"></script>
+<script src="forma.js?v=3.219"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
