@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.230" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.230">
+<link rel="icon" href="icon.svg?v=3.231" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.231">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.230";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.230"></script>
-<script src="bikedate-runtime.js?v=3.230"></script>
-<script src="basemap-online.js?v=3.230"></script>
+<script>/*BDV*/(function(){var V="3.231";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.231"></script>
+<script src="bikedate-runtime.js?v=3.231"></script>
+<script src="basemap-online.js?v=3.231"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.230</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.231</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -3322,10 +3322,11 @@ function render(){const o=$('#calout');if(!o)return;const E=EN();if(!E)return;co
   else h+='<div class="scroll"><table class="stack"><thead><tr><th>Hora</th><th>Salida</th><th>Tipo</th><th>km</th><th>Tiempo</th><th>Desn. m</th><th>km/h</th><th>Bici</th></tr></thead><tbody>'+A.map(a=>{const v=val(a),t=String(a.start_local).slice(11,16);return'<tr><td>'+esc(t)+'</td><td class="nm" title="'+esc(a.name)+'">'+esc(a.name||'Sin nombre')+'</td><td><span class="ch d-'+dsc(a)+'"></span> '+esc(DN[dsc(a)]||'')+'</td><td>'+fk(v.km)+'</td><td>'+fh(v.h)+'</td><td>'+Math.round(v.el)+'</td><td>'+(v.h>0?fk(v.km/v.h):'')+'</td><td>'+esc(a.bike||'')+'</td></tr>'}).join('')+'</tbody></table></div>'}
  else h+='<p class="mut sm" style="margin:10px 0 0">Toca un día para ver sus salidas. El fondo naranja es más intenso cuantos más km hiciste ese día.</p>';
  o.innerHTML=h;yearsCard(L)}
+const vm=t=>t.h>0?'<span class="cyv">'+fk(t.km/t.h)+' <small>km/h</small></span>':'';
 function sumA(A){const t={n:0,km:0,h:0,el:0};for(const a of A){const v=val(a);t.n++;t.km+=v.km;t.h+=v.h;t.el+=v.el}return t}
 function weeksHtml(B,today){const W=B.weeks.map(w=>{const A=[];for(const c of w.days)for(const a of c.acts)A.push(a);return{k:ds(w.days[0].d),days:w.days,st:w.days[0].d,en:w.days[6].d,t:sumA(A)}}),mk=Math.max(0,...W.map(w=>w.t.km));
  let h='<div class="cym cyw">'+W.map(w=>{const a=mk>0&&w.t.n?Math.min(.3,.07+w.t.km/mk*.23):0,cur=today>=w.k&&today<=ds(w.en),op=SELW===w.k;
-  return'<button type="button" class="cymb'+(cur?' now':'')+(op?' sel':'')+'" data-wk="'+w.k+'" aria-pressed="'+op+'" style="'+(a?'background:rgba(255,80,0,'+a.toFixed(3)+')':'')+'"><b>Semana '+isoW(w.st)+'</b><small>'+esc(fd(w.st))+' – '+esc(fd(w.en))+(cur?' · actual':'')+'</small>'+(w.t.n?'<span class="cyk">'+fk(w.t.km)+' <small>km</small></span><span>'+fh(w.t.h)+'</span><span>'+w.t.n+' salida'+(w.t.n===1?'':'s')+'</span>':'<span class="mut">—</span>')+'</button>'}).join('')+'</div>';
+  return'<button type="button" class="cymb'+(cur?' now':'')+(op?' sel':'')+'" data-wk="'+w.k+'" aria-pressed="'+op+'" style="'+(a?'background:rgba(255,80,0,'+a.toFixed(3)+')':'')+'"><b>Semana '+isoW(w.st)+'</b><small>'+esc(fd(w.st))+' – '+esc(fd(w.en))+(cur?' · actual':'')+'</small>'+(w.t.n?'<span class="cyk">'+fk(w.t.km)+' <small>km</small></span><span>'+fh(w.t.h)+'</span><span>'+w.t.n+' salida'+(w.t.n===1?'':'s')+'</span>'+vm(w.t):'<span class="mut">—</span>')+'</button>'}).join('')+'</div>';
  const S=W.find(w=>w.k===SELW);
  if(S){const dm=Math.max(0,...S.days.map(c=>c.km));h+='<h4 class="calh">Semana '+isoW(S.st)+' · '+esc(fd(S.st))+' – '+esc(fd(S.en))+'</h4><div class="cym cyd">'+S.days.map(c=>{const n=c.acts.length,a=dm>0&&n?Math.min(.3,.07+c.km/dm*.23):0,hh=c.acts.reduce((s,x)=>s+val(x).h,0);
    return'<button type="button" class="cymb'+(c.k===today?' now':'')+'"'+(n?' data-fd="'+c.k+'"':' disabled')+' style="'+(a?'background:rgba(255,80,0,'+a.toFixed(3)+')':'')+'"><b>'+esc(c.d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric'}))+(c.out?' <small>'+esc(MES[c.d.getMonth()].slice(0,3))+'</small>':'')+'</b>'+(n?'<span class="cyk">'+fk(c.km)+' <small>km</small></span><span>'+fh(hh)+'</span><span>'+c.acts.map(x=>'<i class="ch d-'+esc(dsc(x))+'"></i>').join('')+(n>1?' '+n+' salidas':'')+'</span>':'<span class="mut">Descanso</span>')+'</button>'}).join('')+'</div>'}
@@ -3335,12 +3336,12 @@ function yearsHtml(L){const Y=new Map();for(const a of L){const y=String(a.start
  if(!ys.length)return'<p class="mut">Sin salidas.</p>';
  let h='<div class="calhead"><b class="caltt">Todos los años</b><span class="mut sm" style="margin-left:10px">'+ys[ys.length-1]+' – '+ys[0]+'</span></div>';
  h+='<div class="kpis"><div class="kpi"><div class="num">'+all.n.toLocaleString('es-ES')+'</div><span>Salidas</span></div><div class="kpi"><div class="num">'+fk(all.km)+'<small>km</small></div><span>Distancia</span></div><div class="kpi"><div class="num">'+Math.round(all.h).toLocaleString('es-ES')+'<small>h</small></div><span>Tiempo en movimiento</span></div><div class="kpi"><div class="num">'+Math.round(all.el).toLocaleString('es-ES')+'<small>m</small></div><span>Desnivel positivo</span></div><div class="kpi"><div class="num">'+(all.h>0?fk(all.km/all.h):'—')+'<small>km/h</small></div><span>Velocidad media</span></div></div>';
- return h+'<div class="cym">'+ys.map(y=>{const t=T.get(y),a=mk>0&&t.n?Math.min(.3,.07+t.km/mk*.23):0;return'<button type="button" class="cymb'+(y===cur?' now':'')+'" data-ya="'+y+'" style="'+(a?'background:rgba(255,80,0,'+a.toFixed(3)+')':'')+'" aria-label="Año '+y+'"><b>'+y+(y===cur?' <small>en curso</small>':'')+'</b><span class="cyk">'+fk(t.km)+' <small>km</small></span><span>'+fh(t.h)+'</span><span>'+t.n.toLocaleString('es-ES')+' salida'+(t.n===1?'':'s')+'</span></button>'}).join('')+'</div><p class="mut sm" style="margin:10px 0 0">Toca un año para ver sus meses. El fondo naranja es más intenso cuantos más km hiciste ese año.</p>'}
+ return h+'<div class="cym">'+ys.map(y=>{const t=T.get(y),a=mk>0&&t.n?Math.min(.3,.07+t.km/mk*.23):0;return'<button type="button" class="cymb'+(y===cur?' now':'')+'" data-ya="'+y+'" style="'+(a?'background:rgba(255,80,0,'+a.toFixed(3)+')':'')+'" aria-label="Año '+y+'"><b>'+y+(y===cur?' <small>en curso</small>':'')+'</b><span class="cyk">'+fk(t.km)+' <small>km</small></span><span>'+fh(t.h)+'</span><span>'+t.n.toLocaleString('es-ES')+' salida'+(t.n===1?'':'s')+'</span>'+vm(t)+'</button>'}).join('')+'</div><p class="mut sm" style="margin:10px 0 0">Toca un año para ver sus meses. El fondo naranja es más intenso cuantos más km hiciste ese año.</p>'}
 function yearHtml(L){const M=Array.from({length:12},()=>[]);for(const a of L){const d=String(a.start_local||'');if(d.slice(0,4)===String(CY)){const m=+d.slice(5,7)-1;if(m>=0&&m<12)M[m].push(a)}}
  const T=M.map(sumA),Y=sumA(M.flat()),mk=Math.max(0,...T.map(t=>t.km)),nowY=new Date(),dl=(c,p)=>'';
  let h='<div class="calhead"><button class="caln" data-y="-1" aria-label="Año anterior">‹</button><b class="caltt">'+CY+'</b><button class="caln" data-y="1" aria-label="Año siguiente">›</button><button class="caln calhoy" data-y="0">Hoy</button></div>';
  h+='<div class="kpis"><div class="kpi"><div class="num">'+Y.n+'</div><span>Salidas</span></div><div class="kpi"><div class="num">'+fk(Y.km)+'<small>km</small></div><span>Distancia</span></div><div class="kpi"><div class="num">'+fh(Y.h)+'</div><span>Tiempo en movimiento</span></div><div class="kpi"><div class="num">'+Math.round(Y.el).toLocaleString('es-ES')+'<small>m</small></div><span>Desnivel positivo</span></div><div class="kpi"><div class="num">'+(Y.h>0?fk(Y.km/Y.h):'—')+'<small>km/h</small></div><span>Velocidad media</span></div></div>';
- h+='<div class="cym">'+T.map((t,m)=>{const a=mk>0&&t.n?Math.min(.3,.07+t.km/mk*.23):0,cur=nowY.getFullYear()===CY&&nowY.getMonth()===m;return'<button type="button" class="cymb'+(cur?' now':'')+'" data-mo="'+m+'" style="'+(a?'background:rgba(255,80,0,'+a.toFixed(3)+')':'')+'" aria-label="'+esc(MES[m]+' '+CY)+'"><b>'+esc(MES[m])+'</b>'+(t.n?'<span class="cyk">'+fk(t.km)+' <small>km</small></span><span>'+fh(t.h)+'</span><span>'+t.n+' salida'+(t.n===1?'':'s')+'</span>':'<span class="mut">—</span>')+'</button>'}).join('')+'</div><p class="mut sm" style="margin:10px 0 0">Toca un mes para ver sus días. El fondo naranja es más intenso cuantos más km hiciste ese mes.</p>';
+ h+='<div class="cym">'+T.map((t,m)=>{const a=mk>0&&t.n?Math.min(.3,.07+t.km/mk*.23):0,cur=nowY.getFullYear()===CY&&nowY.getMonth()===m;return'<button type="button" class="cymb'+(cur?' now':'')+'" data-mo="'+m+'" style="'+(a?'background:rgba(255,80,0,'+a.toFixed(3)+')':'')+'" aria-label="'+esc(MES[m]+' '+CY)+'"><b>'+esc(MES[m])+'</b>'+(t.n?'<span class="cyk">'+fk(t.km)+' <small>km</small></span><span>'+fh(t.h)+'</span><span>'+t.n+' salida'+(t.n===1?'':'s')+'</span>'+vm(t):'<span class="mut">—</span>')+'</button>'}).join('')+'</div><p class="mut sm" style="margin:10px 0 0">Toca un mes para ver sus días. El fondo naranja es más intenso cuantos más km hiciste ese mes.</p>';
  return h}
 let YSO={k:'y',d:-1};const YOP=new Set(),YDO=new Set();
 function yearsCard(L){const o=$('#calyr');if(!o)return;const Y=new Map();for(const a of L){const y=String(a.start_local||'').slice(0,4);if(!/^\d{4}$/.test(y))continue;const v=val(a),q=Y.get(y)||{n:0,km:0,h:0,D:{}};q.n++;q.km+=v.km;q.h+=v.h;const d=dsc(a),z=q.D[d]||(q.D[d]={n:0,km:0,h:0,L:[]});z.n++;z.km+=v.km;z.h+=v.h;z.L.push(a);Y.set(y,q)}
@@ -3636,7 +3637,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.230').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.231').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3730,7 +3731,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.230"></script>
+<script src="forma.js?v=3.231"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
