@@ -18,18 +18,31 @@
   const latOf = (y, z) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / (1 << z)))) / RAD;
 
   /* ----- capas de mapa ----- */
+  /* Mapbox: el token público (pk.…) lo escribe la persona en la propia app y solo se guarda en este dispositivo */
+  const MBT = () => { try { return localStorage.getItem('bd-mbtoken') || ''; } catch (e) { return ''; } };
+  const MBU = (st, z, x, y) => 'https://api.mapbox.com/styles/v1/mapbox/' + st + '/tiles/256/' + z + '/' + x + '/' + y + '?access_token=' + encodeURIComponent(MBT());
+  function askMB(force) {
+    const cur = MBT(); if (cur && !force) return true;
+    let v; try { v = window.prompt('Token público de Mapbox (empieza por pk.). Se guarda solo en este dispositivo y únicamente se envía a Mapbox. Déjalo vacío para borrarlo.', cur); } catch (e) { return false; }
+    if (v === null) return !!cur; v = String(v).trim();
+    try { if (!v) { localStorage.removeItem('bd-mbtoken'); return false; } if (!/^pk\.[A-Za-z0-9._-]{20,}$/.test(v)) { window.alert('Ese token no parece un token público de Mapbox (debe empezar por pk.).'); return !!cur; } localStorage.setItem('bd-mbtoken', v); TC.clear(); TERR = 0; } catch (e) { return false; }
+    return true;
+  }
   const LAYERS = {
     osm:   { n: 'Calle',       u: (z, x, y) => 'https://tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png', z: 18, at: '© OpenStreetMap contributors' },
     min:   { n: 'Mínimo',      u: (z, x, y, dk) => 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + (dk ? 'World_Dark_Gray_Base' : 'World_Light_Gray_Base') + '/MapServer/tile/' + z + '/' + y + '/' + x, z: 16, at: 'Esri, HERE, Garmin, © OpenStreetMap contributors' },
     rutas: { bike: 1, n: 'Rutas ciclistas', u: (z, x, y, dk) => 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + (dk ? 'World_Dark_Gray_Base' : 'World_Light_Gray_Base') + '/MapServer/tile/' + z + '/' + y + '/' + x, o: (z, x, y) => 'https://tile.waymarkedtrails.org/cycling/' + z + '/' + x + '/' + y + '.png', z: 16, at: 'Esri · © OpenStreetMap contributors · Waymarked Trails (CC-BY-SA)' },
     sat:   { n: 'Satélite',    u: (z, x, y) => 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + z + '/' + y + '/' + x, z: 18, at: 'Imágenes © Esri, Maxar, Earthstar Geographics' },
     topo:  { n: 'Topográfico', u: (z, x, y) => 'https://' + 'abc'[(x + y) % 3] + '.tile.opentopomap.org/' + z + '/' + x + '/' + y + '.png', z: 17, at: '© OpenStreetMap, SRTM · © OpenTopoMap (CC-BY-SA)' },
+    mbs:   { mb: 1, n: 'Mapbox Calles',    u: (z, x, y) => MBU('streets-v12', z, x, y),           z: 19, at: '© Mapbox · © OpenStreetMap contributors' },
+    mbo:   { mb: 1, n: 'Mapbox Exterior',  u: (z, x, y) => MBU('outdoors-v12', z, x, y),          z: 19, at: '© Mapbox · © OpenStreetMap contributors' },
+    mbh:   { mb: 1, n: 'Mapbox Satélite',  u: (z, x, y) => MBU('satellite-streets-v12', z, x, y), z: 19, at: '© Mapbox · © Maxar · © OpenStreetMap contributors' },
     cyclo: { n: 'Ciclista',    u: (z, x, y) => 'https://' + 'abc'[(x + y) % 3] + '.tile-cyclosm.openstreetmap.fr/cyclosm/' + z + '/' + x + '/' + y + '.png', z: 18, at: '© OpenStreetMap contributors · CyclOSM' }
   };
   let LAY = 'osm';
-  try { const v = localStorage.getItem('bd-maplayer'); if (LAYERS[v]) LAY = v; } catch (e) {}
+  try { const v = localStorage.getItem('bd-maplayer'); if (LAYERS[v] && (!LAYERS[v].mb || MBT())) LAY = v; } catch (e) {}
   const BTNS = new Set(), updBtns = () => { for (const b of BTNS) { if (!b.isConnected) { BTNS.delete(b); continue; } if (b._cp) b.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="1.7" y="1.7" width="8" height="8" rx="1.5"/><rect x="6.3" y="6.3" width="8" height="8" rx="1.5" fill="rgba(255,255,255,.6)"/></svg>'; else b.textContent = '🗺 ' + LAYERS[LAY].n; if (b._cp) b.title = 'Capa del mapa: ' + LAYERS[LAY].n; } };
-  function setLayer(k) { if (!LAYERS[k]) return; LAY = k; updBtns(); try { localStorage.setItem('bd-maplayer', k); } catch (e) {} notify(); document.dispatchEvent(new Event('map-upd')); }
+  function setLayer(k) { if (!LAYERS[k]) return; if (LAYERS[k].mb && !askMB(false)) return; LAY = k; updBtns(); try { localStorage.setItem('bd-maplayer', k); } catch (e) {} notify(); document.dispatchEvent(new Event('map-upd')); }
   /* botón «Capas» dentro de cada mapa grande (no en las tarjetas pequeñas del feed) */
   function layerBtn(cv) {
     const cp = !!(cv && cv.closest && cv.closest('.fdmap'));
@@ -40,9 +53,9 @@
     b.style.cssText = cp ? 'position:absolute;top:8px;right:8px;z-index:5;width:28px;height:28px;min-height:0;min-width:0;padding:0;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;border-radius:7px;border:1px solid rgba(0,0,0,.2);background:rgba(255,255,255,.8);color:#222;cursor:pointer;opacity:.85' : 'position:absolute;top:8px;right:8px;z-index:5;min-height:30px;padding:0 10px;font-size:12px;font-weight:600;border-radius:8px;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.92);color:#222;cursor:pointer';
     const m = document.createElement('div'); m.className = 'bmmenu'; m.hidden = true;
     m.style.cssText = 'position:absolute;top:' + (cp ? 40 : 42) + 'px;right:8px;z-index:6;' + (cp ? 'max-height:calc(100% - 48px);overflow-y:auto;' : '') + 'background:#fff;color:#222;border:1px solid rgba(0,0,0,.25);border-radius:10px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.3);min-width:150px';
-    const fill = () => { m.innerHTML = Object.keys(LAYERS).map(k => '<button type="button" data-k="' + k + '" style="display:block;width:100%;text-align:left;min-height:34px;padding:0 10px;border:0;border-radius:6px;background:' + (k === LAY ? 'rgba(252,76,2,.15)' : 'none') + ';color:inherit;font:inherit;font-size:13px;font-weight:' + (k === LAY ? 700 : 500) + ';cursor:pointer">' + (k === LAY ? '✓ ' : '') + LAYERS[k].n + '</button>').join(''); };
+    const fill = () => { m.innerHTML = Object.keys(LAYERS).map(k => '<button type="button" data-k="' + k + '" style="display:block;width:100%;text-align:left;min-height:34px;padding:0 10px;border:0;border-radius:6px;background:' + (k === LAY ? 'rgba(252,76,2,.15)' : 'none') + ';color:inherit;font:inherit;font-size:13px;font-weight:' + (k === LAY ? 700 : 500) + ';cursor:pointer">' + (k === LAY ? '✓ ' : '') + LAYERS[k].n + '</button>').join('') + '<button type="button" data-k="_mbt" style="display:block;width:100%;text-align:left;min-height:34px;padding:0 10px;border:0;border-top:1px solid rgba(0,0,0,.12);border-radius:0;background:none;color:inherit;font:inherit;font-size:12px;cursor:pointer;opacity:.75">🔑 Token de Mapbox…</button>'; };
     b.addEventListener('click', e => { e.stopPropagation(); fill(); m.hidden = !m.hidden; });
-    m.addEventListener('click', e => { e.stopPropagation(); const t = e.target.closest('[data-k]'); if (t) { setLayer(t.dataset.k); m.hidden = true; } });
+    m.addEventListener('click', e => { e.stopPropagation(); const t = e.target.closest('[data-k]'); if (t) { if (t.dataset.k === '_mbt') { askMB(true); if (LAYERS[LAY].mb && !MBT()) setLayer('osm'); else { notify(); document.dispatchEvent(new Event('map-upd')); } } else setLayer(t.dataset.k); m.hidden = true; } });
     document.addEventListener('click', () => { m.hidden = true; });
     p.appendChild(b); p.appendChild(m);
   }
@@ -51,12 +64,13 @@
   function tile(z, x, y, dk, ov) {
     const n = 1 << z; x = ((x % n) + n) % n;
     if (y < 0 || y >= n) return null;
+    if (LAYERS[LAY].mb && !MBT()) return null;
     const url = ov ? LAYERS[LAY].o(z, x, y, dk) : LAYERS[LAY].u(z, x, y, dk);
     let e = TC.get(url);
     if (!e) {
       e = { ok: false, im: new Image() };
       e.im.onload = () => { e.ok = true; TOK++; notify(); };
-      e.im.onerror = () => { e.err = true; TERR++; if (!TOK && TERR >= 4) { for (const el of document.querySelectorAll('.mapst')) { el.textContent = 'No se están descargando las teselas del mapa (OpenStreetMap). Revisa la conexión, un bloqueador de anuncios o un cortafuegos que bloquee tile.openstreetmap.org.'; el.hidden = false; } } };
+      e.im.onerror = () => { e.err = true; TERR++; if (LAYERS[LAY].mb && !TOK && TERR >= 3) { for (const el of document.querySelectorAll('.mapst')) { el.textContent = 'Mapbox no devuelve teselas: revisa que el token sea correcto (menú Capas › Token de Mapbox) y tu conexión.'; el.hidden = false; } } else if (!TOK && TERR >= 4) { for (const el of document.querySelectorAll('.mapst')) { el.textContent = 'No se están descargando las teselas del mapa (OpenStreetMap). Revisa la conexión, un bloqueador de anuncios o un cortafuegos que bloquee tile.openstreetmap.org.'; el.hidden = false; } } };
       e.im.src = url; TC.set(url, e);
       if (TC.size > 500) TC.delete(TC.keys().next().value);
     }
