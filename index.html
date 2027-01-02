@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.254" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.254">
+<link rel="icon" href="icon.svg?v=3.255" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.255">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.254";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.254"></script>
-<script src="bikedate-runtime.js?v=3.254"></script>
-<script src="basemap-online.js?v=3.254"></script>
+<script>/*BDV*/(function(){var V="3.255";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.255"></script>
+<script src="bikedate-runtime.js?v=3.255"></script>
+<script src="basemap-online.js?v=3.255"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.254</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.255</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -384,6 +384,16 @@ body.mapfslock{overflow:hidden}
   <p id="spsum"></p>
   <div id="spwrap"></div>
  </div>
+<style>
+#mtcard .mtsum{margin:2px 0 6px;font-size:14px}.mtsp{width:100%;height:64px;margin:0 0 6px;display:block}
+.mtt{font-size:13px;table-layout:auto}.mtt th,.mtt td{padding:6px 7px;white-space:nowrap;text-align:right}.mtt th:nth-child(1),.mtt td:nth-child(1),.mtt th:nth-child(2),.mtt td:nth-child(2){text-align:left}
+.mtt td.nm{white-space:normal;min-width:9em}.mtt td.nm small{display:block;color:var(--mut);font-size:11px}
+.mtt tr.mtcur td{background:light-dark(#ffe9dc,#3d2315);font-weight:600}.mtt tr.mtbest td{background:light-dark(#fff3c4,#3d3410)}.mtt td.mtb{font-weight:700}
+.mtag{display:inline-block;padding:0 6px;border-radius:9px;background:var(--ac);color:#fff;font-size:11px;font-weight:600;vertical-align:middle}
+.mtf{color:#2f9e44;font-weight:600}.mts{color:#d9480f;font-weight:600}.mtop{min-height:30px;padding:2px 10px}
+@media(max-width:520px){.mtt th:nth-child(6),.mtt td:nth-child(6),.mtt th:nth-child(7),.mtt td:nth-child(7),.mtt th:nth-child(8),.mtt td:nth-child(8){display:none}}
+</style>
+<div class="card" id="mtcard" hidden><h3>Salidas coincidentes</h3><div id="mtout" role="status"></div></div>
  <div class="card" id="segcard"><h3>Tramos</h3>
   <div id="segprog" hidden role="status"><b></b><div class="pbar"><i></i></div></div><p class="mut" id="segmsg" role="status">Marca un tramo en el mapa para ver tu tiempo cada vez que lo haces.</p>
   <div class="sctl"><button id="segnew">Crear tramo en este recorrido</button></div>
@@ -3679,7 +3689,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.254').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.255').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3773,7 +3783,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.254"></script>
+<script src="forma.js?v=3.255"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3897,5 +3907,51 @@ const cur=()=>R.getAttribute('data-theme')||(sys()?'dark':'light');
 const ui=()=>{const d=cur()==='dark';B.textContent=d?'☀️':'🌙';B.title=d?'Cambiar a modo claro':'Cambiar a modo oscuro'};
 B.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('bd-theme',n)}catch(e){}ui()});
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',ui)}catch(e){}ui()})()</script>
+<script>
+/* Salidas coincidentes: salidas que recorren al menos el 90 % de la misma ruta (en los dos sentidos de comparación) */
+(()=>{'use strict';
+const $=s=>document.querySelector(s),LAT=111320,TOL=60,STEP=25,MINC=.9;
+const E=()=>window.EN,esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOKEN=0,LASTK='';
+const flat=P=>{if(!P||!P.length)return[];if(typeof P[0]==='number')return P;const o=[];for(const p of P){o.push(p[0],p[1])}return o};
+function proj(F,la0,lo0,kx){const n=F.length>>1,X=new Float64Array(n),Y=new Float64Array(n);for(let i=0;i<n;i++){X[i]=(F[i*2+1]-lo0)*kx;Y[i]=(F[i*2]-la0)*LAT}return[X,Y]}
+function dens(X,Y,step){const ox=[],oy=[];let len=0;for(let i=0;i<X.length;i++){if(i===0){ox.push(X[0]);oy.push(Y[0]);continue}const dx=X[i]-X[i-1],dy=Y[i]-Y[i-1],d=Math.hypot(dx,dy);len+=d;const n=Math.floor(d/step);for(let k=1;k<=n;k++){const f=k*step/d;ox.push(X[i-1]+dx*f);oy.push(Y[i-1]+dy*f)}ox.push(X[i]);oy.push(Y[i])}return{x:Float64Array.from(ox),y:Float64Array.from(oy),len}}
+function grid(S){const g=new Map();for(let i=0;i<S.x.length;i++){const k=Math.floor(S.x[i]/TOL)*100003+Math.floor(S.y[i]/TOL);let a=g.get(k);if(!a)g.set(k,a=[]);a.push(i)}return g}
+function cover(S,g,T){let c=0;const n=S.x.length;for(let i=0;i<n;i++){const cx=Math.floor(S.x[i]/TOL),cy=Math.floor(S.y[i]/TOL);let ok=false;for(let a=-1;a<=1&&!ok;a++)for(let b=-1;b<=1&&!ok;b++){const l=g.get((cx+a)*100003+cy+b);if(l)for(const j of l){const dx=T.x[j]-S.x[i],dy=T.y[j]-S.y[i];if(dx*dx+dy*dy<=TOL*TOL){ok=true;break}}}if(ok)c++}return n?c/n:0}
+const fd=s=>{const d=new Date(s);return isNaN(d)?String(s||'').slice(0,10):String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+const fT=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):m+':'+String(x).padStart(2,'0')};
+const fDl=s=>{const a=Math.abs(Math.round(s));return(s<0?'−':'+')+fT(a)};
+function rowOf(m,cur){const s=(m&&m.summary)||{},km=(+s.distance||0)/1000,t=+s.moving_time||0;return{id:String(m.id),date:m.start_local,name:m.name||'',km,t,v:t>0?km/(t/3600):0,h:+m.h||0,w:+m.w||0,el:+s.elevation_gain||0,bike:m.bike||'',cur}}
+function spark(R,curId){const P=R.filter(r=>r.v>0&&!isNaN(new Date(r.date))).sort((a,b)=>new Date(a.date)-new Date(b.date));if(P.length<3)return'';const W=300,H=64,p=6,t0=+new Date(P[0].date),t1=+new Date(P[P.length-1].date)||t0+1,v0=Math.min(...P.map(r=>r.v)),v1=Math.max(...P.map(r=>r.v))||v0+1,X=r=>p+(t1>t0?(new Date(r.date)-t0)/(t1-t0):.5)*(W-2*p),Y=r=>H-p-(v1>v0?(r.v-v0)/(v1-v0):.5)*(H-2*p);
+ return'<svg class="mtsp" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Velocidad media de cada salida por fecha"><polyline fill="none" stroke="var(--line)" stroke-width="1.5" points="'+P.map(r=>X(r).toFixed(1)+','+Y(r).toFixed(1)).join(' ')+'"/>'+P.map(r=>'<circle cx="'+X(r).toFixed(1)+'" cy="'+Y(r).toFixed(1)+'" r="'+(r.id===curId?5:3)+'" fill="'+(r.id===curId?'var(--ac)':'var(--mut)')+'"/>').join('')+'</svg>'}
+function paint(R,cur,note){const box=$('#mtout');if(!box)return;if(note){box.innerHTML='<p class="mut">'+note+'</p>';return}
+ const all=[cur,...R].sort((a,b)=>new Date(b.date)-new Date(a.date)),bestT=Math.min(...all.filter(r=>r.t>0).map(r=>r.t)),bestV=Math.max(...all.map(r=>r.v)),rank=[...all].filter(r=>r.t>0).sort((a,b)=>a.t-b.t).findIndex(r=>r.cur)+1;
+ let h='<p class="mtsum"><b>'+R.length+'</b> salida'+(R.length===1?'':'s')+' coinciden con esta en un '+Math.round(MINC*100)+' % o más del recorrido'+(cur.t>0&&R.length?'. Esta es la <b>'+rank+'.ª más rápida</b> de '+(R.length+1)+' (mejor tiempo: <b>'+fT(bestT)+'</b>).':'.')+'</p>'+spark(all,cur.id);
+ h+='<div class="scroll"><table class="mtt"><thead><tr><th>Fecha</th><th>Salida</th><th>km</th><th>Tiempo</th><th>km/h</th><th>FC</th><th>W</th><th>Desn.</th><th>Dif. tiempo</th><th></th></tr></thead><tbody>'+all.map(r=>{const best=r.t>0&&r.t===bestT;return'<tr'+(r.cur?' class="mtcur"':best?' class="mtbest"':'')+'><td>'+esc(fd(r.date))+'</td><td class="nm">'+esc(r.name)+(r.cur?' <span class="mtag">Esta</span>':'')+(r.bike?'<small>'+esc(r.bike)+'</small>':'')+'</td><td>'+(r.km?r.km.toFixed(1):'—')+'</td><td>'+(r.t?fT(r.t):'—')+'</td><td'+(r.v&&r.v===bestV?' class="mtb"':'')+'>'+(r.v?r.v.toFixed(1):'—')+'</td><td>'+(r.h?Math.round(r.h):'—')+'</td><td>'+(r.w?Math.round(r.w):'—')+'</td><td>'+(r.el?Math.round(r.el):'—')+'</td><td>'+(r.cur||!(r.t>0&&cur.t>0)?'—':'<span class="'+(r.t<cur.t?'mtf':'mts')+'">'+fDl(r.t-cur.t)+'</span>')+'</td><td>'+(r.cur?'':'<button type="button" class="mtop" data-id="'+esc(r.id)+'">Abrir</button>')+'</td></tr>'}).join('')+'</tbody></table></div><p class="mut sm">Tiempo en movimiento. «Dif. tiempo» es respecto a esta salida: en verde, más rápida. Se comparan los recorridos con 60 m de tolerancia; las salidas con una distancia muy distinta (vueltas repetidas) no cuentan.</p>';
+ box.innerHTML=h}
+async function run(){const card=$('#mtcard');if(!card)return;const En=E(),a=En&&En.act&&En.act();const my=++TOKEN;
+ if(!a||!a.route||a.route.length<10){card.hidden=true;return}card.hidden=false;
+ const id=String(a.sid||a.fid||''),HA=window.HEATAPI,D=En.DRV;
+ const key=id+'|'+a.route.length+'|'+(HA?HA.all().length:0);if(key===LASTK&&$('#mtout')&&$('#mtout').dataset.k===key)return;
+ if(!HA||!HA.all().length){paint(null,null,'La capa de caminos frecuentes aún no está construida en este dispositivo: en Rutas pulsa «Actualizar capa» y vuelve aquí.');return}
+ $('#mtout').dataset.k='';paint(null,null,'Buscando salidas coincidentes…');
+ const F=flat(a.route.map(p=>[p[0],p[1]])),la0=F[0],lo0=F[1];let sla=0;for(let i=0;i<F.length;i+=2)sla+=F[i];const kx=Math.cos(sla/(F.length/2)*Math.PI/180)*LAT;
+ const[CX,CY]=proj(F,la0,lo0,kx),C=dens(CX,CY,STEP),GC=grid(C);let c0=90,c1=-90,d0=180,d1=-180;for(let i=0;i<F.length;i+=2){c0=Math.min(c0,F[i]);c1=Math.max(c1,F[i]);d0=Math.min(d0,F[i+1]);d1=Math.max(d1,F[i+1])}
+ const meta=new Map();try{if(D&&D.ready&&D.ready())for(const m of D.metas())meta.set(String(m.id),m)}catch(e){}
+ const cands=HA.all().filter(t=>t.id!==id&&meta.has(t.id)&&t.b[0]<=c1+.01&&t.b[1]>=c0-.01&&t.b[2]<=d1+.01&&t.b[3]>=d0-.01);
+ const out=[];
+ for(let i=0;i<cands.length;i++){if(my!==TOKEN)return;const t=cands[i];
+  const[BX,BY]=proj(t.p,la0,lo0,kx),B=dens(BX,BY,STEP);if(C.len>0&&(B.len/C.len<.8||B.len/C.len>1.25))continue;
+  if(cover(B,GC,C)<MINC)continue;if(cover(C,grid(B),B)<MINC)continue;out.push(rowOf(meta.get(t.id),false));
+  if(i%40===39)await new Promise(r=>setTimeout(r,0))}
+ if(my!==TOKEN)return;LASTK=key;const self=meta.get(id)||null;
+ const cur=self?rowOf(self,true):{id,date:a.date&&a.date.toISOString?a.date.toISOString():'',name:a.name||'Esta salida',km:C.len/1000,t:0,v:0,h:0,w:0,el:0,bike:'',cur:true};cur.cur=true;
+ if(!out.length){paint(null,null,'Ninguna otra salida coincide en un '+Math.round(MINC*100)+' % o más con esta ('+cands.length+' revisadas en la misma zona).');$('#mtout').dataset.k=key;return}
+ paint(out,cur);$('#mtout').dataset.k=key}
+let TM=0;const go=()=>{clearTimeout(TM);TM=setTimeout(run,250)};
+document.addEventListener('en-render',go);document.addEventListener('heat-upd',go);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mtop');if(!b)return;const En=E();try{En.DRV.open(b.dataset.id)}catch(x){}});
+})();
+</script>
 </body>
 </html>
