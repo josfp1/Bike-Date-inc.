@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.246" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.246">
+<link rel="icon" href="icon.svg?v=3.247" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.247">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.246";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.246"></script>
-<script src="bikedate-runtime.js?v=3.246"></script>
-<script src="basemap-online.js?v=3.246"></script>
+<script>/*BDV*/(function(){var V="3.247";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.247"></script>
+<script src="bikedate-runtime.js?v=3.247"></script>
+<script src="basemap-online.js?v=3.247"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.246</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.247</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -636,24 +636,12 @@ function heatDraw(x,X,Y,W,H,lw,fc){if(!HON||!HEAT.length)return;if(HCM)return he
  const cv=x.canvas,p0=[41.5,2],p1=[41.6,2.1],ox=X(p0),oy=Y(p0),sx=Math.round((X(p1)-ox)*4),sy=Math.round((Y(p1)-oy)*4),ver=HY+'|'+HD2+'|'+HEAT.length+'|'+HV+'|'+Math.round(W)+'x'+Math.round(H)+'|'+sx+','+sy+'|'+HL.length+'|'+lw;
  let c=HBM.get(cv);
  if(c&&c.ver===ver&&!HFORCE&&!fc){const dx=ox-c.ox,dy=oy-c.oy;if(Math.abs(dx)>.5||Math.abs(dy)>.5){clearTimeout(HTMR);HTMR=setTimeout(()=>{HFORCE=true;try{heatRedraw()}finally{HFORCE=false}},140)}x.drawImage(c.bm,dx,dy,W,H);return}
- const ppm=Math.abs(Y(p1)-Y(p0))/11119,Rpx=26*ppm,S=Rpx>6?1:Math.min(1,Math.max(.6,4/Math.max(Rpx,.1))),w=Math.max(1,Math.ceil(W*S)),h=Math.max(1,Math.ceil(H*S)),oc=document.createElement('canvas');oc.width=w;oc.height=h;const o=oc.getContext('2d',{willReadFrequently:true});o.scale(S,S);o.lineCap='round';o.lineJoin='round';o.strokeStyle='#000';o.lineWidth=3/S;o.globalAlpha=.12;const q=[0,0];
+ const S=.6,w=Math.max(1,Math.ceil(W*S)),h=Math.max(1,Math.ceil(H*S)),oc=document.createElement('canvas');oc.width=w;oc.height=h;const o=oc.getContext('2d',{willReadFrequently:true});o.scale(S,S);o.lineCap='round';o.lineJoin='round';o.strokeStyle='#000';o.lineWidth=Math.max(3.4,lw*1.3);o.globalAlpha=HL.length>900?.04:HL.length>300?.06:.08;const q=[0,0];
  for(const t of HL){const b=t.b;q[0]=b[1];q[1]=b[2];const xa=X(q),ya=Y(q);q[0]=b[0];q[1]=b[3];const xb=X(q),yb=Y(q);if(xb<-8||xa>W+8||yb<-8||ya>H+8)continue;if(xb-xa<1.5&&yb-ya<1.5)continue;
   const p=t.p;o.beginPath();q[0]=p[0];q[1]=p[1];let px=X(q),py=Y(q);o.moveTo(px,py);let cx=px,cy=py,n=0;for(let i=2;i<p.length;i+=2){q[0]=p[i];q[1]=p[i+1];const nx=X(q),ny=Y(q);if(Math.abs(nx-cx)+Math.abs(ny-cy)<2.2&&i<p.length-2)continue;o.quadraticCurveTo(cx,cy,(cx+nx)/2,(cy+ny)/2);cx=nx;cy=ny;n++}o.lineTo(cx,cy);o.stroke()}
- const im=o.getImageData(0,0,w,h),d=im.data,c0=hexRGB(HD2&&HDCOL[HD2]?HDCOL[HD2]:HCOL),c1=[c0[0]*.6|0,c0[1]*.48|0,c0[2]*.58|0];
- /* 1) densidad con tope de 10 pasadas (antes de suavizar) */
- const CAPP=255*(1-Math.pow(.88,10));let A=new Float32Array(w*h),B=new Float32Array(w*h);for(let i=0,j=3;i<A.length;i++,j+=4)A[i]=Math.min(CAPP,d[j]);
- const R=Rpx>6?2:Math.max(2,Math.min(4,Math.round(Rpx*S)));for(let k=0;k<2;k++){
-  for(let yy=0;yy<h;yy++){const r0=yy*w;let sum=0;for(let xx=-R;xx<=R;xx++)sum+=A[r0+Math.min(w-1,Math.max(0,xx))];for(let xx=0;xx<w;xx++){B[r0+xx]=sum/(2*R+1);sum+=A[r0+Math.min(w-1,xx+R+1)]-A[r0+Math.max(0,xx-R)]}}
-  for(let xx=0;xx<w;xx++){let sum=0;for(let yy=-R;yy<=R;yy++)sum+=B[Math.min(h-1,Math.max(0,yy))*w+xx];for(let yy=0;yy<h;yy++){A[yy*w+xx]=sum/(2*R+1);sum+=B[Math.min(h-1,yy+R+1)*w+xx]-B[Math.max(0,yy-R)*w+xx]}}}
- /* 2) máximo local en un entorno: solo se pinta la franja central de cada camino, con el mismo ancho tenga 1 o 10 pasadas */
- const M=R+1;
- for(let yy=0;yy<h;yy++){const r0=yy*w;for(let xx=0;xx<w;xx++){let m=0;const x0=Math.max(0,xx-M),x1=Math.min(w-1,xx+M);for(let k=x0;k<=x1;k++){const v=A[r0+k];if(v>m)m=v}B[r0+xx]=m}}
- const LM=new Float32Array(w*h);
- for(let xx=0;xx<w;xx++){for(let yy=0;yy<h;yy++){let m=0;const y0=Math.max(0,yy-M),y1=Math.min(h-1,yy+M);for(let k=y0;k<=y1;k++){const v=B[k*w+xx];if(v>m)m=v}LM[yy*w+xx]=m}}
- const PK=CAPP*Math.min(1,3/(2*R+1))*.9;
- for(let i=0,j=0;i<A.length;i++,j+=4){const m=LM[i];if(m<PK*.05){d[j+3]=0;continue}const nn=A[i]/m;if(nn<.62){d[j+3]=0;continue}
-  const u=Math.min(1,m/PK),e=Math.min(1,(nn-.62)/.25),sm=e*e*(3-2*e);
-  d[j]=c0[0]+(c1[0]-c0[0])*u;d[j+1]=c0[1]+(c1[1]-c0[1])*u;d[j+2]=c0[2]+(c1[2]-c0[2])*u;d[j+3]=Math.round(255*sm*(.42+.55*u))}
+ const im=o.getImageData(0,0,w,h),d=im.data,c0=hexRGB(HD2&&HDCOL[HD2]?HDCOL[HD2]:HCOL),c1=[c0[0]*.72|0,c0[1]*.62|0,c0[2]*.7|0];
+ const hist=new Uint32Array(256);let tot=0;for(let i=3;i<d.length;i+=4){const a=d[i];if(a>=4){hist[a]++;tot++}}let pm=255,acc=0;for(let a=255;a>=4;a--){acc+=hist[a];if(acc>tot*.1){pm=a;break}}pm=Math.max(pm,40);
+ for(let i=3;i<d.length;i+=4){const a=d[i];if(a<4){d[i]=0;continue}const t=Math.min(1,a/pm),u=t;d[i-3]=c0[0]+(c1[0]-c0[0])*u;d[i-2]=c0[1]+(c1[1]-c0[1])*u;d[i-1]=c0[2]+(c1[2]-c0[2])*u;d[i]=Math.round(255*Math.min(.95,.18+.77*u))}
  o.setTransform(1,0,0,1,0,0);o.globalAlpha=1;o.clearRect(0,0,w,h);o.putImageData(im,0,0);
  x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(oc,0,0,W,H);x.restore();
  HBM.set(cv,{ver,ox,oy,bm:oc})}
@@ -3686,7 +3674,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.246').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.247').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3780,7 +3768,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.246"></script>
+<script src="forma.js?v=3.247"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
