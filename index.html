@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.245" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.245">
+<link rel="icon" href="icon.svg?v=3.246" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.246">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.245";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.245"></script>
-<script src="bikedate-runtime.js?v=3.245"></script>
-<script src="basemap-online.js?v=3.245"></script>
+<script>/*BDV*/(function(){var V="3.246";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.246"></script>
+<script src="bikedate-runtime.js?v=3.246"></script>
+<script src="basemap-online.js?v=3.246"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.245</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.246</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -611,17 +611,18 @@ try{HON=localStorage.getItem('entrenos-heat')!=='0'}catch(e){}
 function hdec(s){const o=[];let i=0,la=0,lo=0;s=String(s||'');while(i<s.length){let b,sh=0,r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32&&i<=s.length);la+=r&1?~(r>>1):r>>1;sh=0;r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32&&i<=s.length);lo+=r&1?~(r>>1):r>>1;o.push(la/1e5,lo/1e5)}return o}
 function hadd(id,poly,y){if(HIDS.has(id))return false;const f=hdec(poly);if(f.length<4)return false;let a0=90,a1=-90,b0=180,b1=-180;for(let i=0;i<f.length;i+=2){a0=Math.min(a0,f[i]);a1=Math.max(a1,f[i]);b0=Math.min(b0,f[i+1]);b1=Math.max(b1,f[i+1])}
  if(!(a1-a0<5&&b1-b0<5))return false;HIDS.add(id);HEAT.push({id:String(id),b:[a0,a1,b0,b1],p:new Float32Array(f),y:+y||0});return true}
-let HY=0,HFC=null;try{HY=+localStorage.getItem('entrenos-heaty')||0}catch(e){}
+let HY=0,HFC=null;try{const sv=localStorage.getItem('entrenos-heaty');HY=sv===null?-5:(+sv||0)}catch(e){}
 let HD2='road',HV=0;try{const hv=localStorage.getItem('entrenos-heatd');if(hv!==null)HD2=hv}catch(e){}
 function heatDiscMap(){const m=new Map(),E=window.EN;try{const ms=E&&E.DRV&&E.DRV.ready&&E.DRV.ready()?E.DRV.metas():[];for(const x of ms){const d=window.ENDISC?window.ENDISC(x):'road';m.set(String(x.id),d==='road'?'road':d==='mtb'?'mtb':d==='virtual'?'virtual':'gravel')}}catch(e){}return m}
 const HDCOL={road:'#2f6fde',gravel:'#fc4c02',mtb:'#8a5a2b',virtual:'#7c3aed'},HDNAME={road:'Carretera',gravel:'Gravel',mtb:'Montaña',virtual:'Zwift'};
 let HDMc=null;function heatDMap(){const E=window.EN;let n=0;try{n=E&&E.DRV&&E.DRV.ready&&E.DRV.ready()?E.DRV.metas().length:0}catch(e){}const k=HV+'|'+HEAT.length+'|'+n;if(!HDMc||HDMc.k!==k)HDMc={k,m:heatDiscMap()};return HDMc.m}
 const dOf=id=>heatDMap().get(String(id))||'gravel',dCol=d=>HD2?(HDCOL[d]||HCOL):HCOL;
-function heatList(){if(!HY&&!HD2)return HEAT;const k=HY+'|'+HD2+'|'+HEAT.length+'|'+HV;if(!HFC||HFC.k!==k){const dm=HD2?heatDiscMap():null;HFC={k,l:HEAT.filter(t=>(!HY||t.y===HY)&&(!dm||dm.get(String(t.id))===HD2))}}return HFC.l}
+const hyOk=y=>!HY||(HY>0?y===HY:y>=new Date().getFullYear()+HY+1);
+function heatList(){if(!HY&&!HD2)return HEAT;const k=HY+'|'+HD2+'|'+HEAT.length+'|'+HV;if(!HFC||HFC.k!==k){const dm=HD2?heatDiscMap():null;HFC={k,l:HEAT.filter(t=>hyOk(t.y)&&(!dm||dm.get(String(t.id))===HD2))}}return HFC.l}
 let HCM=false;
 let HYR=null;const heatYears=()=>{if(!HYR||HYR.n!==HEAT.length){const ys=[...new Set(HEAT.map(t=>t.y).filter(Boolean))].sort((a,b)=>a-b);HYR={n:HEAT.length,ys}}return HYR.ys};
 function yColor(y){const ys=heatYears();if(!ys.length)return HCOL;const a=ys[0],b=ys[ys.length-1],f=b>a?(y-a)/(b-a):1;return 'hsl('+Math.round(255-f*245)+',78%,48%)'}
-function heatLeg(){const ys=heatYears().filter(y=>!HY||y===HY).reverse();const h=HCM&&ys.length?ys.map(y=>'<span><i style="background:'+yColor(y)+'"></i>'+y+'</span>').join(''):(HEAT.length?['road','gravel','mtb','virtual'].filter(d=>HD2&&d===HD2&&(d!=='virtual'||[...heatDMap().values()].includes('virtual'))).map(d=>'<span><i style="background:'+HDCOL[d]+'"></i>'+HDNAME[d]+'</span>').join(''):'');
+function heatLeg(){const ys=heatYears().filter(y=>hyOk(y)).reverse();const h=HCM&&ys.length?ys.map(y=>'<span><i style="background:'+yColor(y)+'"></i>'+y+'</span>').join(''):(HEAT.length?['road','gravel','mtb','virtual'].filter(d=>HD2&&d===HD2&&(d!=='virtual'||[...heatDMap().values()].includes('virtual'))).map(d=>'<span><i style="background:'+HDCOL[d]+'"></i>'+HDNAME[d]+'</span>').join(''):'');
  for(const id of ['heatleg','rtheatleg']){const e=document.getElementById(id);if(e){e.innerHTML=h;e.hidden=!h}}
  for(const id of ['heatcol','rtheatcol']){const c=document.getElementById(id);if(c)c.checked=HCM}}
 function heatDrawOld(x,X,Y,W,H,lw){if(!HON||!HEAT.length)return;const HL=heatList();x.save();x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.strokeStyle=HCOL;x.globalAlpha=HCM?(HL.length>400?.4:.6):(HL.length>400?.45:.75);const q=[0,0];
@@ -635,43 +636,34 @@ function heatDraw(x,X,Y,W,H,lw,fc){if(!HON||!HEAT.length)return;if(HCM)return he
  const cv=x.canvas,p0=[41.5,2],p1=[41.6,2.1],ox=X(p0),oy=Y(p0),sx=Math.round((X(p1)-ox)*4),sy=Math.round((Y(p1)-oy)*4),ver=HY+'|'+HD2+'|'+HEAT.length+'|'+HV+'|'+Math.round(W)+'x'+Math.round(H)+'|'+sx+','+sy+'|'+HL.length+'|'+lw;
  let c=HBM.get(cv);
  if(c&&c.ver===ver&&!HFORCE&&!fc){const dx=ox-c.ox,dy=oy-c.oy;if(Math.abs(dx)>.5||Math.abs(dy)>.5){clearTimeout(HTMR);HTMR=setTimeout(()=>{HFORCE=true;try{heatRedraw()}finally{HFORCE=false}},140)}x.drawImage(c.bm,dx,dy,W,H);return}
- const ppm=Math.abs(Y(p1)-Y(p0))/11119,Rpx=26*ppm,S=Math.min(1,Math.max(.02,4/Math.max(Rpx,.1))),w=Math.max(1,Math.ceil(W*S)),h=Math.max(1,Math.ceil(H*S)),oc=document.createElement('canvas');oc.width=w;oc.height=h;const o=oc.getContext('2d',{willReadFrequently:true});o.scale(S,S);o.lineCap='round';o.lineJoin='round';o.strokeStyle='#000';o.lineWidth=3/S;o.globalAlpha=.12;const q=[0,0];
+ const ppm=Math.abs(Y(p1)-Y(p0))/11119,Rpx=26*ppm,S=Rpx>6?1:Math.min(1,Math.max(.6,4/Math.max(Rpx,.1))),w=Math.max(1,Math.ceil(W*S)),h=Math.max(1,Math.ceil(H*S)),oc=document.createElement('canvas');oc.width=w;oc.height=h;const o=oc.getContext('2d',{willReadFrequently:true});o.scale(S,S);o.lineCap='round';o.lineJoin='round';o.strokeStyle='#000';o.lineWidth=3/S;o.globalAlpha=.12;const q=[0,0];
  for(const t of HL){const b=t.b;q[0]=b[1];q[1]=b[2];const xa=X(q),ya=Y(q);q[0]=b[0];q[1]=b[3];const xb=X(q),yb=Y(q);if(xb<-8||xa>W+8||yb<-8||ya>H+8)continue;if(xb-xa<1.5&&yb-ya<1.5)continue;
   const p=t.p;o.beginPath();q[0]=p[0];q[1]=p[1];let px=X(q),py=Y(q);o.moveTo(px,py);let cx=px,cy=py,n=0;for(let i=2;i<p.length;i+=2){q[0]=p[i];q[1]=p[i+1];const nx=X(q),ny=Y(q);if(Math.abs(nx-cx)+Math.abs(ny-cy)<2.2&&i<p.length-2)continue;o.quadraticCurveTo(cx,cy,(cx+nx)/2,(cy+ny)/2);cx=nx;cy=ny;n++}o.lineTo(cx,cy);o.stroke()}
- const im0=o.getImageData(0,0,w,h),c0=hexRGB(HD2&&HDCOL[HD2]?HDCOL[HD2]:HCOL),c1=[c0[0]*.6|0,c0[1]*.48|0,c0[2]*.58|0];
- /* 1) densidad suavizada de todas las salidas */
- let A=new Float32Array(w*h),B=new Float32Array(w*h);for(let i=0,j=3;i<A.length;i++,j+=4)A[i]=im0.data[j];
- const R=Math.max(2,Math.min(5,Math.round(Rpx*S)));for(let k=0;k<2;k++){
+ const im=o.getImageData(0,0,w,h),d=im.data,c0=hexRGB(HD2&&HDCOL[HD2]?HDCOL[HD2]:HCOL),c1=[c0[0]*.6|0,c0[1]*.48|0,c0[2]*.58|0];
+ /* 1) densidad con tope de 10 pasadas (antes de suavizar) */
+ const CAPP=255*(1-Math.pow(.88,10));let A=new Float32Array(w*h),B=new Float32Array(w*h);for(let i=0,j=3;i<A.length;i++,j+=4)A[i]=Math.min(CAPP,d[j]);
+ const R=Rpx>6?2:Math.max(2,Math.min(4,Math.round(Rpx*S)));for(let k=0;k<2;k++){
   for(let yy=0;yy<h;yy++){const r0=yy*w;let sum=0;for(let xx=-R;xx<=R;xx++)sum+=A[r0+Math.min(w-1,Math.max(0,xx))];for(let xx=0;xx<w;xx++){B[r0+xx]=sum/(2*R+1);sum+=A[r0+Math.min(w-1,xx+R+1)]-A[r0+Math.max(0,xx-R)]}}
   for(let xx=0;xx<w;xx++){let sum=0;for(let yy=-R;yy<=R;yy++)sum+=B[Math.min(h-1,Math.max(0,yy))*w+xx];for(let yy=0;yy<h;yy++){A[yy*w+xx]=sum/(2*R+1);sum+=B[Math.min(h-1,yy+R+1)*w+xx]-B[Math.max(0,yy-R)*w+xx]}}}
- const at=(x,y)=>{const xi=Math.round(x*S),yi=Math.round(y*S);return xi<0||yi<0||xi>=w||yi>=h?0:A[yi*w+xi]};
- const fc2=document.createElement('canvas');fc2.width=Math.max(1,Math.ceil(W));fc2.height=Math.max(1,Math.ceil(H));const f=fc2.getContext('2d',{willReadFrequently:true});f.lineCap='round';f.lineJoin='round';
- /* 2) cada salida se desplaza hacia la cresta de densidad más cercana (perpendicular a su trazo): las pasadas paralelas acaban sobre la misma línea, continua y sin picos */
- f.lineWidth=3;f.globalAlpha=.27;f.strokeStyle='#000';const SR=11,vmin=255*.12*.35,STP=Math.max(3,1.2/S);
- for(const t of HL){const b=t.b;q[0]=b[1];q[1]=b[2];const xa=X(q),ya=Y(q);q[0]=b[0];q[1]=b[3];const xb=X(q),yb=Y(q);if(xb<-12||xa>W+12||yb<-12||ya>H+12)continue;if(xb-xa<1.5&&yb-ya<1.5)continue;
-  const p=t.p,P=[];let lx=-99,ly=-99;for(let i=0;i<p.length;i+=2){q[0]=p[i];q[1]=p[i+1];const px=X(q),py=Y(q);if(Math.abs(px-lx)+Math.abs(py-ly)<STP&&i<p.length-2)continue;if(lx>-98){const dl=Math.hypot(px-lx,py-ly),ns=Math.min(300,Math.floor(dl/STP));for(let m=1;m<=ns;m++){const fr=m/(ns+1);P.push(lx+(px-lx)*fr,ly+(py-ly)*fr)}}P.push(px,py);lx=px;ly=py}
-  const n=P.length>>1;if(n<2)continue;const dd=new Float32Array(n),nx=new Float32Array(n),ny=new Float32Array(n),ds=new Float32Array(n);
-  for(let it=0;it<3;it++){/* 3 pasos: cada punto sube por la pendiente de densidad hasta la cresta */
-   for(let i=0;i<n;i++){const i0=Math.max(0,i-2),i1=Math.min(n-1,i+2);let tx=P[i1*2]-P[i0*2],ty=P[i1*2+1]-P[i0*2+1];const L=Math.hypot(tx,ty)||1;tx/=L;ty/=L;nx[i]=-ty;ny[i]=tx;
-    const x0=P[i*2],y0=P[i*2+1];let sw=0,sk=0,mx=0;for(let k=-SR;k<=SR;k++){const v=at(x0+nx[i]*k/S,y0+ny[i]*k/S);if(v>mx)mx=v}
-    if(mx>=vmin){for(let k=-SR;k<=SR;k++){const v=at(x0+nx[i]*k/S,y0+ny[i]*k/S)-mx*.55;if(v>0){sw+=v*v;sk+=k*v*v}}}dd[i]=sw>0?sk/sw/S:0}
-   for(let i=0;i<n;i++){let s2=0,c=0;for(let k=-4;k<=4;k++){const j=i+k;if(j>=0&&j<n){s2+=dd[j];c++}}ds[i]=s2/c}
-   for(let i=0;i<n;i++){P[i*2]+=nx[i]*ds[i];P[i*2+1]+=ny[i]*ds[i]}}
-  f.beginPath();let cx=P[0],cy=P[1];f.moveTo(cx,cy);
-  for(let i=1;i<n;i++){const x1=P[i*2],y1=P[i*2+1];f.quadraticCurveTo(cx,cy,(cx+x1)/2,(cy+y1)/2);cx=x1;cy=y1}f.lineTo(cx,cy);f.stroke()}
- /* 3) intensidad por número de pasadas (1 a 10): color más oscuro y más opaco */
- const im=f.getImageData(0,0,fc2.width,fc2.height),d=im.data;
- for(let j=3;j<d.length;j+=4){const a=d[j];if(a<3)continue;const t=Math.min(1,a/(255*.95)),u=t;d[j-3]=c0[0]+(c1[0]-c0[0])*u;d[j-2]=c0[1]+(c1[1]-c0[1])*u;d[j-1]=c0[2]+(c1[2]-c0[2])*u;d[j]=Math.min(255,Math.round(a*1.9))}
- f.putImageData(im,0,0);
- x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(fc2,0,0,W,H);x.restore();
- HBM.set(cv,{ver,ox,oy,bm:fc2})}
+ /* 2) máximo local en un entorno: solo se pinta la franja central de cada camino, con el mismo ancho tenga 1 o 10 pasadas */
+ const M=R+1;
+ for(let yy=0;yy<h;yy++){const r0=yy*w;for(let xx=0;xx<w;xx++){let m=0;const x0=Math.max(0,xx-M),x1=Math.min(w-1,xx+M);for(let k=x0;k<=x1;k++){const v=A[r0+k];if(v>m)m=v}B[r0+xx]=m}}
+ const LM=new Float32Array(w*h);
+ for(let xx=0;xx<w;xx++){for(let yy=0;yy<h;yy++){let m=0;const y0=Math.max(0,yy-M),y1=Math.min(h-1,yy+M);for(let k=y0;k<=y1;k++){const v=B[k*w+xx];if(v>m)m=v}LM[yy*w+xx]=m}}
+ const PK=CAPP*Math.min(1,3/(2*R+1))*.9;
+ for(let i=0,j=0;i<A.length;i++,j+=4){const m=LM[i];if(m<PK*.05){d[j+3]=0;continue}const nn=A[i]/m;if(nn<.62){d[j+3]=0;continue}
+  const u=Math.min(1,m/PK),e=Math.min(1,(nn-.62)/.25),sm=e*e*(3-2*e);
+  d[j]=c0[0]+(c1[0]-c0[0])*u;d[j+1]=c0[1]+(c1[1]-c0[1])*u;d[j+2]=c0[2]+(c1[2]-c0[2])*u;d[j+3]=Math.round(255*sm*(.42+.55*u))}
+ o.setTransform(1,0,0,1,0,0);o.globalAlpha=1;o.clearRect(0,0,w,h);o.putImageData(im,0,0);
+ x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(oc,0,0,W,H);x.restore();
+ HBM.set(cv,{ver,ox,oy,bm:oc})}
 window.BASEMAP&&window.BASEMAP.listen(()=>{try{CUR&&drawMap(CUR.a)}catch(e){}for(const [c,v] of MINI)if(!c.hidden)drawMini(c,v[0],v[1],v[2])});
 window.addEventListener('bd-tipos',()=>{HV++;try{heatRedraw()}catch(e){}});
 window.HEATAPI={draw:(x,X,Y,W,H,lw,fc)=>heatDraw(x,X,Y,W,H,lw,fc),dOf:id=>dOf(id),dCol:d=>dCol(d),yColor:y=>yColor(y),tracks:()=>heatList(),all:()=>HEAT,has:id=>HIDS.has(String(id)),colors:()=>HCM,setColors:v=>{HCM=false;try{localStorage.setItem('entrenos-heatcol',HCM?'1':'0')}catch(x){}heatLeg();heatRedraw()},disc:()=>HD2,setDisc:v=>{HD2=String(v||'');try{localStorage.setItem('entrenos-heatd',HD2)}catch(x){}HV++;heatYui();heatRedraw()},year:()=>HY,setYear:y=>{HY=+y||0;try{localStorage.setItem('entrenos-heaty',String(HY))}catch(x){}heatYui();heatRedraw()},build:()=>heatBuild(),on:()=>HON,set:v=>{HON=!!v;try{localStorage.setItem('entrenos-heat',HON?'1':'0')}catch(x){}const c=document.getElementById('heaton');if(c)c.checked=HON;heatRedraw()}};
 function heatRedraw(){try{heatYui()}catch(e){}document.dispatchEvent(new Event('heat-upd'));try{CUR&&drawMap(CUR.a)}catch(e){}for(const [c,v] of MINI)if(!c.hidden)drawMini(c,v[0],v[1],v[2])}
 function hmsg(t,f){{const r=document.getElementById('rtheatmsg');if(r&&HBUSY)r.innerHTML=t||''}const m=document.getElementById('heatmsg'),b=document.getElementById('heatbar');if(!m)return;m.firstElementChild.innerHTML=t||'';b.hidden=f===undefined;if(f!==undefined){b.classList.toggle('ind',f==null);b.firstElementChild.style.width=f==null?'':Math.round(Math.max(.03,Math.min(1,f))*100)+'%'}}
-function heatYui(){heatLeg();for(const id of ['heatdisc','rtheatdisc']){const sl=document.getElementById(id);if(!sl)continue;const h='<option value="">Todas las disciplinas</option><option value="road">Carretera</option><option value="gravel">Gravel</option><option value="mtb">Montaña (MTB)</option><option value="virtual">Zwift (rodillo)</option>';if(sl.dataset.h!==h){sl.innerHTML=h;sl.dataset.h=h}sl.value=HD2;sl.hidden=!HEAT.length}const yrs=[...new Set(HEAT.map(t=>t.y).filter(Boolean))].sort((a,b)=>b-a);if(HY&&!yrs.includes(HY)&&HEAT.length&&HMETA.done)HY=0;
- for(const id of ['heatyr','rtheatyr']){const sl=document.getElementById(id);if(!sl)continue;const cur=String(HY||'');const h='<option value="">Todos los años</option>'+yrs.map(y=>'<option value="'+y+'">'+y+'</option>').join('');if(sl.dataset.h!==h){sl.innerHTML=h;sl.dataset.h=h}sl.value=cur;sl.hidden=!yrs.length}}
+function heatYui(){heatLeg();for(const id of ['heatdisc','rtheatdisc']){const sl=document.getElementById(id);if(!sl)continue;const h='<option value="">Todas las disciplinas</option><option value="road">Carretera</option><option value="gravel">Gravel</option><option value="mtb">Montaña (MTB)</option><option value="virtual">Zwift (rodillo)</option>';if(sl.dataset.h!==h){sl.innerHTML=h;sl.dataset.h=h}sl.value=HD2;sl.hidden=!HEAT.length}const yrs=[...new Set(HEAT.map(t=>t.y).filter(Boolean))].sort((a,b)=>b-a);if(HY>0&&!yrs.includes(HY)&&HEAT.length&&HMETA.done)HY=0;
+ for(const id of ['heatyr','rtheatyr']){const sl=document.getElementById(id);if(!sl)continue;const cur=String(HY||'');const h='<option value="">Todos los años</option><option value="-5">Últimos 5 años</option><option value="-10">Últimos 10 años</option>'+yrs.map(y=>'<option value="'+y+'">'+y+'</option>').join('');if(sl.dataset.h!==h){sl.innerHTML=h;sl.dataset.h=h}sl.value=cur;sl.hidden=!yrs.length}}
 document.addEventListener('change',e=>{if(e.target.id==='heatdisc'||e.target.id==='rtheatdisc'){window.HEATAPI.setDisc(e.target.value)}if(e.target.id==='heatyr'||e.target.id==='rtheatyr'){window.HEATAPI.setYear(e.target.value)}if(e.target.id==='heatcol'||e.target.id==='rtheatcol'){window.HEATAPI.setColors(e.target.checked)}});
 function hui(){heatYui();const b=document.getElementById('heatbtn'),c=document.getElementById('heaton');if(!b)return;c.checked=HON;b.disabled=HBUSY;b.textContent=HEAT.length?'Actualizar':'Crear capa';
  if(!HBUSY)hmsg(HEAT.length?HEAT.length.toLocaleString('es-ES')+' salidas en la capa'+(HMETA.done?'':' · falta leer parte del historial: pulsa Actualizar'):'Pinta de fondo todas tus salidas para ver por dónde pasas más. '+(window.BD_ONLINE?'Lee tus FIT de Drive una vez (tarda un rato) y lo guarda.':'Lee tu historial de Strava una vez y lo guarda.')+'')}
@@ -3694,7 +3686,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.245').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.246').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3788,7 +3780,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.245"></script>
+<script src="forma.js?v=3.246"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
