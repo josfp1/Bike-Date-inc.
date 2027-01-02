@@ -9,13 +9,13 @@
 <title>Bike Date inc.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var __t=localStorage.getItem('bd-theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
-<link rel="icon" href="icon.svg?v=3.257" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.257">
+<link rel="icon" href="icon.svg?v=3.258" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.258">
 <meta name="theme-color" content="#21252a">
-<script>/*BDV*/(function(){var V="3.257";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
-<script src="config.js?v=3.257"></script>
-<script src="bikedate-runtime.js?v=3.257"></script>
-<script src="basemap-online.js?v=3.257"></script>
+<script>/*BDV*/(function(){var V="3.258";try{fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*BDV\*\/\(function\(\)\{var V="([^"]+)"/);if(m&&m[1]!==V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}}).catch(function(){})}catch(e){}})()</script>
+<script src="config.js?v=3.258"></script>
+<script src="bikedate-runtime.js?v=3.258"></script>
+<script src="basemap-online.js?v=3.258"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ header.over{outline:3px dashed #f4b400;outline-offset:-10px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.257</div>
+    <h1>Bike Date inc.</h1><div style="font-size:13px;color:#f4b400;margin-top:4px">Versión online 3.258</div>
    </div>
    <div class="load">
     <button id="thbtn" class="avbtn" type="button" aria-label="Cambiar modo claro / oscuro" title="Modo oscuro / claro" style="font-size:20px;line-height:1">🌙</button>
@@ -967,7 +967,7 @@ $('#aibtn').addEventListener('click',async()=>{const out=$('#aiout'),b=$('#aibtn
 .axs{max-width:760px;margin-top:4px}
 .axs h3{font:600 24px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:18px 0 0 56px}
 .axh{text-align:right;font-size:14px;color:var(--mut);margin:0 0 4px}
-#gmw{margin:14px 0 6px}#gmw .gmh h3{margin:0 0 2px}#gmap{display:block;width:100%;height:300px;border-radius:12px;border:1px solid light-dark(#0000001f,#ffffff24);background:light-dark(#eef1f4,#1b1f24)}@media(max-width:700px){#gmap{height:240px}}
+#gmw{margin:14px 0 6px}#gmw .gmh h3{margin:0 0 2px}.gmc{position:relative}.gmz{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:4px}.gmz button{width:34px;height:34px;min-height:34px;padding:0;border-radius:8px;font-size:18px;line-height:1;background:light-dark(#fff,#262b31);color:inherit;border:1px solid light-dark(#0000002e,#ffffff30);cursor:pointer}#gmap{touch-action:none;cursor:grab;display:block;width:100%;height:300px;border-radius:12px;border:1px solid light-dark(#0000001f,#ffffff24);background:light-dark(#eef1f4,#1b1f24)}@media(max-width:700px){#gmap{height:240px}}
 #gearbody{--ax1:light-dark(#e31837,#ff3b55);--ax2:light-dark(#3a3f46,#c5cad0)}
 .axr{display:grid;grid-template-columns:46px minmax(0,1fr) 86px;gap:10px;align-items:start;margin-bottom:6px}
 .axr b,.axr .v{padding-top:6px}
@@ -989,7 +989,7 @@ $('#aibtn').addEventListener('click',async()=>{const out=$('#aiout'),b=$('#aibtn
   <div id="nogear" class="mut" hidden>Esta actividad no trae datos de cambio. El tiempo por marcha solo existe en archivos .FIT grabados con cambio electrónico (Shimano Di2, SRAM AXS, Campagnolo EPS) conectado al ciclocomputador. El .GPX o .TCX que genera Strava no lo incluye.</div>
   <div id="gearbody">
    <div class="axs"><div class="leg" id="axleg"></div><h3>Platos</h3><p class="mut axhint" id="axhint"></p><div class="axh axu"></div><div id="axF"></div><h3 id="axRh">Piñones</h3><div class="axh axu"></div><div id="axR"></div></div>
-   <div id="gmw"><div class="gmh"><h3>Dónde usaste cada marcha</h3><p class="mut sm" id="gminfo"></p></div><canvas id="gmap" aria-label="Mapa del recorrido con la marcha seleccionada"></canvas></div>
+   <div id="gmw"><div class="gmh"><h3>Dónde usaste cada marcha</h3><p class="mut sm" id="gminfo"></p></div><div class="gmc"><canvas id="gmap" aria-label="Mapa del recorrido con la marcha seleccionada"></canvas><div class="gmz"><button type="button" data-gz="in" aria-label="Acercar">+</button><button type="button" data-gz="out" aria-label="Alejar">−</button><button type="button" data-gz="0" aria-label="Ver todo el recorrido" title="Ver todo">⤢</button></div></div></div>
    <details><summary>Detalle por combinación plato × piñón</summary>
     <div class="scroll"><table id="gt"><thead><tr><th>Marcha</th><th>Tiempo</th><th>%</th><th>Desarr.</th><th>Pot.</th><th>Cad.</th><th>Vel.</th></tr></thead><tbody></tbody></table></div>
    </details>
@@ -2703,13 +2703,13 @@ $('#axF').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;
 const pickRr=n=>{S.rsel=S.rsel===n?null:n;renderPart()};
 $('#axR').addEventListener('click',e=>{const r=e.target.closest('[data-rr]');if(r)pickRr(+r.dataset.rr)});
 $('#axR').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const r=e.target.closest('[data-rr]');if(r){e.preventDefault();pickRr(+r.dataset.rr)}});
-let GMA=null;function drawGMap(gs,fT,rT){GMA=[gs,fT,rT];const a=act(),c=$('#gmap'),inf=$('#gminfo'),R=a&&a.route;
+let GMA=null,GZ={k:1,x:0,y:0},GZA=null;function drawGMap(gs,fT,rT){GMA=[gs,fT,rT];const a=act(),c=$('#gmap'),inf=$('#gminfo'),R=a&&a.route;if(GZA!==a){GZA=a;GZ={k:1,x:0,y:0}}
   if(!R||R.length<2){c.hidden=true;inf.textContent='Esta salida no tiene GPS, no se puede dibujar el mapa.';return}
   c.hidden=false;const r0=c.getBoundingClientRect(),k=devicePixelRatio||1,W=r0.width,H=r0.height;if(!W||!H)return;
   c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);
   let la0=90,la1=-90,lo0=180,lo1=-180;for(const p of R){la0=Math.min(la0,p[0]);la1=Math.max(la1,p[0]);lo0=Math.min(lo0,p[1]);lo1=Math.max(lo1,p[1])}
   const kk=Math.cos((la0+la1)/2*Math.PI/180),w=Math.max((lo1-lo0)*kk,1e-6),h=Math.max(la1-la0,1e-6),pad=16,sc=Math.min((W-2*pad)/w,(H-2*pad)/h),ox=(W-w*sc)/2,oy=(H-h*sc)/2;
-  const X=p=>ox+(p[1]-lo0)*kk*sc,Y=p=>H-oy-(p[0]-la0)*sc;
+  const X0=p=>ox+(p[1]-lo0)*kk*sc,Y0=p=>H-oy-(p[0]-la0)*sc,X=p=>(X0(p)-W/2)*GZ.k+W/2+GZ.x,Y=p=>(Y0(p)-H/2)*GZ.k+H/2+GZ.y;
   x.clearRect(0,0,W,H);try{window.BASEMAP&&window.BASEMAP.draw(x,X,Y,W,H)}catch(e){}
   const FS=S.fsel||0,RS=S.rsel||0,any=!!(FS||RS);
   const hit=t=>{const s=Math.round(t);if(!(s>=0&&s<a.N)||!a.rN[s])return false;return(!FS||a.fN[s]===FS)&&(!RS||a.rN[s]===RS)};
@@ -2726,6 +2726,14 @@ let GMA=null;function drawGMap(gs,fT,rT){GMA=[gs,fT,rT];const a=act(),c=$('#gmap
   const lab=FS&&RS?`${fT(FS).replace(/d$/,'')}×${rT(RS)}`:FS?`plato ${fT(FS)}`:RS?`piñón ${rT(RS)}`:'';
   inf.textContent=any?(dHit>0?`${lab}: ${f1(dHit)} km en rojo (${f0(dAll?dHit/dAll*100:0)}% del recorrido) · ${fmtT(tHit)}`:`${lab}: no se usó en ningún punto con GPS de este recorrido.`):'Pulsa un plato o un piñón en las barras de arriba (o los dos para una combinación) y verás en rojo dónde lo usaste.'}
 try{let _gw=0;new ResizeObserver(()=>{const w=Math.round($('#gmap').getBoundingClientRect().width);if(w===_gw)return;_gw=w;if(w&&GMA)try{drawGMap(...GMA)}catch(e){}}).observe($('#gmap'))}catch(e){}
+{const c=$('#gmap'),P=new Map();let d0=0,raf=0;const redo=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{try{GMA&&drawGMap(...GMA)}catch(e){}})};
+ const zoomAt=(f,px,py)=>{const W=c.clientWidth,H=c.clientHeight,k=Math.max(1,Math.min(60,GZ.k*f)),r=k/GZ.k;GZ.x=(px-W/2)-(px-W/2-GZ.x)*r;GZ.y=(py-H/2)-(py-H/2-GZ.y)*r;GZ.k=k;if(k===1){GZ.x=0;GZ.y=0}redo()};
+ c.addEventListener('wheel',e=>{e.preventDefault();const r=c.getBoundingClientRect();zoomAt(e.deltaY<0?1.3:1/1.3,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){const v=[...P.values()];d0=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])}});
+ c.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);if(P.size===1){GZ.x+=e.clientX-o[0];GZ.y+=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);redo()}else{P.set(e.pointerId,[e.clientX,e.clientY]);const v=[...P.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]),r=c.getBoundingClientRect();if(d0>0&&d>0)zoomAt(d/d0,(v[0][0]+v[1][0])/2-r.left,(v[0][1]+v[1][1])/2-r.top);d0=d}});
+ const up=e=>{P.delete(e.pointerId);d0=0};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ c.addEventListener('dblclick',e=>{const r=c.getBoundingClientRect();zoomAt(2,e.clientX-r.left,e.clientY-r.top)});
+ $('.gmz').addEventListener('click',e=>{const b=e.target.closest('[data-gz]');if(!b)return;const g=b.dataset.gz,W=c.clientWidth,H=c.clientHeight;if(g==='0'){GZ={k:1,x:0,y:0};redo()}else zoomAt(g==='in'?1.6:1/1.6,W/2,H/2)}) }
 window.BASEMAP&&window.BASEMAP.listen(()=>{try{if(GMA&&$('#gmap')&&$('#gmap').offsetParent)drawGMap(...GMA)}catch(e){}});
 $('#axhint').addEventListener('click',e=>{if(e.target.closest('#axclr')){S.fsel=null;renderPart()}});
 document.querySelectorAll('[data-ax]').forEach(b=>b.addEventListener('click',()=>{S.ax=b.dataset.ax;document.querySelectorAll('[data-ax]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPart()}));
@@ -3718,7 +3726,7 @@ function actions(){return'<div class="card" id="fddrive"><div class="fdrow"><but
 function statTxt(){const s=document.getElementById('fdstat');if(!s)return;const a=document.getElementById('fnst'),b=document.getElementById('fst');s.textContent=((a&&a.textContent)||(b&&b.textContent)||'').slice(0,160)}
 function empty(){const ok=OB()&&OB().isConnected();return'<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><h3 style="margin:0 0 8px">Aún no hay actividades</h3><p class="mut" style="margin:0 0 12px">Conecta Google Drive y lee tu historial para ver aquí tus salidas.</p><button type="button" id="fdgo">'+(ok?'Leer historial de Drive':'Conectar Google Drive')+'</button></div>'}
 let ZDATA=null,ZP=null,ZS='',ZBUSY=false,ZSTOP=false;const ZPASS=['Collserola','Penedès'],ZMINKM=3;const ZC=Object.create(null);
-function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.257').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
+function zload(){return ZP||(ZP=fetch('zonas-cat.json?v=3.258').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.z)return null;ZDATA=j.z.map(z=>({n:z.n,c:z.c,P:z.r.map(a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){if(a[i]<x0)x0=a[i];if(a[i]>x1)x1=a[i];if(a[i+1]<y0)y0=a[i+1];if(a[i+1]>y1)y1=a[i+1]}return{a,b:[x0,y0,x1,y1]}})}));return ZDATA}).catch(()=>null))}
 function zpin(a,x,y){let c=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function zat(x,y){for(const pass of[1,0])for(const z of ZDATA){if(z.c!==pass)continue;for(const p of z.P){const b=p.b;if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(zpin(p.a,x,y))return z.n}}return''}
 function zcalc(enc){const p=window.ZWAPI.hdec(enc);if(!p||p.length<4)return'';const acc={};let tot=0;for(let i=2;i<p.length;i+=2){const la=(p[i-2]+p[i])/2,lo=(p[i-1]+p[i+1])/2,d=Math.hypot((p[i+1]-p[i-1])*Math.cos(la*Math.PI/180),p[i]-p[i-2]);if(!(d>0))continue;const z=zat(lo,la)||'Fuera de Cataluña';acc[z]=(acc[z]||0)+d;tot+=d}
@@ -3812,7 +3820,7 @@ znPull().catch(()=>{});document.addEventListener('bd-connected',()=>setTimeout((
 let AZL=-1,AZS=0,AZA=0;setInterval(()=>{try{if(ZBUSY||document.hidden||!ZNOK)return;const d=D();if(!d||!d.ready())return;const n=d.metas().filter(zpend).length;if(!n){if(!AZA){AZA=1;zload().then(()=>loadRoutes()).then(()=>{for(const m of d.metas())zinfo(m)}).catch(()=>{})}return}if(n===AZL){if(++AZS>=2)return}else AZS=0;AZL=n;zrun()}catch(e){}},5000);
 })();
 </script>
-<script src="forma.js?v=3.257"></script>
+<script src="forma.js?v=3.258"></script>
 <footer id="bdlic" style="text-align:center;font-size:12px;color:#8a94a0;padding:18px 16px 28px">© 2026 José Fuentes Puig · Todos los derechos reservados · Bike Date inc.</footer>
 <script>(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
